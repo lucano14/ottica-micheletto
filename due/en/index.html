@@ -229,14 +229,13 @@ html { scroll-padding-bottom: var(--banner, 0px); }
 
 /* Mappa di Google sotto la riga di Dove, alta come le foto; si carica solo dopo il sì nella fascia in fondo o nel riquadro */
 /* la mappa ha subito la sua misura; prima del sì dentro c'è l'indirizzo, dopo lo scrive la mappa, così compare una volta sola */
-.mappa { display: flex; flex-direction: column; width: 100%; margin-top: 18px; aspect-ratio: 4 / 3; min-height: 320px; background: #f4efe9; }
+.mappa { display: flex; flex-direction: column; width: 100%; aspect-ratio: 4 / 3; min-height: 320px; background: #f4efe9; }
 /* almeno 320px di altezza: sotto i 300px Google non scrive l'indirizzo nella sua scheda */
 .mappa iframe { flex: 1; display: block; width: 100%; border: 0; }
 .senza { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px 20.5px 26px; }
 .senza address { margin-bottom: auto; padding-bottom: 18px; font-style: normal; }
 .senza[hidden] { display: none; }
 /* sotto i 400px di larghezza Google non scrive l'indirizzo, allora lo scriviamo sotto; più larga lo scrive lei */
-#dove { container-type: inline-size; }
 .sottomappa { display: none; margin-top: 12px; padding: 0 20.5px; color: var(--pieno); }
 @container (max-width: 399.98px) { .mappa:has(iframe) + .sottomappa { display: block; } }
 .senza .bottone { margin-top: 0; border: 0; cursor: pointer; font-family: inherit; }
@@ -254,22 +253,32 @@ body { padding-bottom: var(--banner, 0px); }
 @media (max-width: 749px) { .piede-basso { flex-direction: column; gap: 6px; } .piede-basso .link { justify-content: flex-start; } }
 .piede-basso button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; cursor: pointer; }
 
-/* Dove: la facciata prende tutta la riga; dai 1200px il testo le sta sopra in un riquadro bianco, più stretto il testo va sotto la foto per non coprire l'insegna ovale */
-/* l'insegna resta sempre intera: si taglia solo un po' di marciapiede in basso */
-.vetrina .foto img { width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; object-position: 50% 0; }
-.vetrina .testo { width: auto; background: var(--fondo); }
-.vetrina .frase { text-wrap: balance; }
+/* Apertura: la facciata a tutta larghezza; dai 750px la frase e Get directions le stanno sopra in basso a sinistra, sul filo della pagina,
+   su una sfumatura scura che lascia libere insegna e targa; sul telefono la foto è intera e il testo va sotto */
+.apertura { position: relative; margin-bottom: 9px; }
+.apertura img { display: block; width: 100%; height: auto; background: #f4efe9; }
+.apertura-testo { padding: 27px 34px 18px; }
+.apertura .frase { text-wrap: balance; }
+.apertura .frase + p { margin-top: 10px; }
 @media (min-width: 750px) {
-  .vetrina .foto { width: 100%; }
-  .vetrina .foto img { aspect-ratio: 16 / 9; }
-  .vetrina .testo { padding: 36px 0 0; }
+  .apertura { margin-bottom: 18px; }
+  .apertura img { height: clamp(420px, 52vw, 85svh); object-fit: cover; object-position: 50% 0; }
+  .apertura::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(28, 10, 13, .78), rgba(28, 10, 13, .42) 34%, rgba(28, 10, 13, 0) 60%); pointer-events: none; }
+  .apertura-testo { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; max-width: 1350px; margin: 0 auto; padding: 0 45px 54px; color: #fff; }
+  /* il testo resta sulla vetrina di sinistra: la targa ovale comincia al 43% della foto, che è larga quanto lo schermo */
+  .apertura-testo > *, .apertura-testo .frase + p { max-width: calc(41vw - max((100vw - 1350px) / 2, 0px) - 45px); }
+  .apertura .frase { color: #fff; font-size: clamp(26px, 2.6vw, 40px); text-shadow: 0 1px 18px rgba(28, 10, 13, .35); }
+  .apertura p:not(.frase) { text-shadow: 0 1px 12px rgba(28, 10, 13, .5); }
+  .apertura .bottone { background: #fff; color: var(--pieno); }
+  .apertura .bottone:hover::after { box-shadow: 0 0 0 1px var(--pieno), 0 0 0 2px #fff; }
 }
-@media (min-width: 1200px) {
-  /* la foto e il riquadro nella stessa cella: il riquadro a destra copre la porta, lascia libera l'insegna ovale e scende sotto la foto; la cella cresce se il testo è più alto */
-  .vetrina { display: grid; grid-template-columns: minmax(0, 1fr) 32% 45px; margin-bottom: 45px; }
-  .vetrina .foto { grid-area: 1 / 1 / 2 / 4; }
-  .vetrina .foto img { height: 100%; aspect-ratio: 20 / 11; }
-  .vetrina .testo { grid-area: 1 / 2 / 2 / 3; align-self: end; margin: 0 0 -45px; padding: 40px 40px 44px; }
+
+/* Find us: la mappa a destra, larga quanto il modulo di Write to us sotto e alta come le foto; gli orari a sinistra */
+.luogo { width: 100%; container-type: inline-size; }
+.quando .frase { margin-bottom: 14px; }
+@media (min-width: 750px) {
+  .luogo { flex: none; width: calc(var(--alta) * 5 / 3); }
+  .mappa { aspect-ratio: auto; min-height: max(320px, var(--alta)); }
 }
 
 /* Write to us: la frase a sinistra, il modulo a destra dove nelle altre righe c'è la foto */
@@ -287,7 +296,6 @@ body { padding-bottom: var(--banner, 0px); }
   .scrivici .testo { padding: 0 63px 63px 0; }
   .modulo { flex: none; width: calc(var(--alta) * 5 / 3); padding: 0; grid-template-columns: 1fr 1fr; column-gap: 18px; }
   .modulo > :nth-child(n+3) { grid-column: 1 / -1; }
-  .mappa { margin-top: 27px; aspect-ratio: auto; min-height: clamp(320px, 28vw, 380px); }
   .senza { padding: 36px 40px 40px; }
   .consenso { padding: 18px 45px; }
   .consenso-dentro { flex-direction: row; align-items: center; justify-content: space-between; gap: 36px; }
@@ -339,7 +347,6 @@ body { padding-bottom: var(--banner, 0px); }
   .marchio { justify-self: start; margin-left: -6.75px; }
   .voci { display: block; }
   #negozio, #dove, #orari, #scrivici { scroll-margin-top: 140px; }
-  .mappa { margin-top: 45px; }
   .frase { font-size: clamp(28px, 4.4vw - 16px, 40px); }
   :root { --alta: min(440px, 30vw); }
   .apri-menu, .cassetto, .velo { display: none; }
@@ -353,7 +360,6 @@ body { padding-bottom: var(--banner, 0px); }
 /* Disposizione C (scelta da Luca il 16/12): le tre foto una accanto all'altra, ognuna con la sua frase sotto;
    sul telefono restano una sotto l'altra. Gli orari stanno accanto alla facciata, sotto il bottone, e il piede tiene solo email e Instagram. */
 .fila .foto img { width: 100%; height: auto; }
-.quando { margin-top: 36px; }
 .quando p + p { margin-top: 4px; }
 .quando .adesso { margin-bottom: 10px; font-style: italic; }
 .quando .oggi { color: var(--pieno); font-weight: 500; }
@@ -384,7 +390,7 @@ body { padding-bottom: var(--banner, 0px); }
 <a class="salta" href="#contenuto">Skip to content</a>
 <div class="consenso" id="consenso" role="region" aria-label="Cookie choice" hidden>
   <div class="consenso-dentro">
-    <p>This page has a Google map. If you accept it, Google receives your IP address and may use its own cookies. You can read more on our <a href="../../privacy/en/">Privacy</a> page.</p>
+    <p>This site uses third-party cookies only with your consent, to show you the Google map. You can change your mind at any time from Cookie settings. Read our <a href="../../privacy/en/#mappa">cookie policy</a>.</p>
     <p class="scelte"><button class="bottone vuoto" type="button" data-mappa="no">Reject</button><button class="bottone vuoto" type="button" data-mappa="si">Accept</button></p>
   </div>
 </div>
@@ -426,6 +432,15 @@ body { padding-bottom: var(--banner, 0px); }
 </header>
 
 <main id="contenuto">
+  <div class="apertura">
+    <img src="../../foto/atelier-facciata-fondo-1600.webp" srcset="../../foto/atelier-facciata-fondo-800.webp 800w, ../../foto/atelier-facciata-fondo-1600.webp 1600w, ../../foto/atelier-facciata-fondo-2800.webp 2800w" sizes="100vw" width="2800" height="1540" fetchpriority="high" decoding="async" alt="The shop front, with the burgundy Ottica Micheletto sign, the medallion with the M, the oval plaque between the two windows and the black and white striped railing on the pavement">
+    <div class="apertura-testo">
+      <p class="frase">Optician and orthoptist in Pont Canavese.</p>
+      <p>Where the Orco and Soana valleys begin.</p>
+      <a class="bottone" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&amp;destination_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE">Get directions</a>
+    </div>
+  </div>
+
   <section class="riga sale" id="negozio" aria-labelledby="t-negozio">
     <h2 class="vh" id="t-negozio">The shop</h2>
     <div class="fila">
@@ -446,30 +461,27 @@ body { padding-bottom: var(--banner, 0px); }
   </section>
   <script>if (new URLSearchParams(location.search).has('recensioni')) document.getElementById('recensioni').hidden = false;</script>
 
-  <section class="riga sale" id="dove" aria-labelledby="t-dove">
+  <section class="riga inversa sale" id="dove" aria-labelledby="t-dove">
     <h2 class="vh" id="t-dove">Find us</h2>
-    <div class="vetrina">
-      <figure class="foto"><img src="../../foto/atelier-facciata-fondo-1600.webp" srcset="../../foto/atelier-facciata-fondo-800.webp 800w, ../../foto/atelier-facciata-fondo-1600.webp 1600w, ../../foto/atelier-facciata-fondo-2800.webp 2800w" sizes="(min-width: 1350px) 1260px, (min-width: 750px) calc(100vw - 90px), calc(109vw - 30px)" width="2800" height="1540" loading="lazy" decoding="async" alt="The shop front, with the burgundy Ottica Micheletto sign, the medallion with the M, the oval plaque between the two windows and the black and white striped railing on the pavement"></figure>
-      <div class="testo">
-        <p class="frase">Where the Orco and Soana valleys begin.</p>
-        <a class="bottone" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&amp;destination_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE">Get directions</a>
-        <div class="quando" id="orari">
-          <h2 class="vh">Opening hours</h2>
-          <p class="adesso" data-stato hidden></p>
-          <p data-giorni="1">Monday from 3pm to 7pm</p>
-          <p data-giorni="23456">Tuesday to Saturday <span class="unito">from 9.30am to 12.30pm</span> and <span class="unito">from 3pm to 7pm</span></p>
-          <p data-giorni="0">Closed on Sundays</p>
+    <div class="griglia">
+      <div class="luogo">
+        <div class="mappa" data-src="https://www.google.com/maps?q=Via+Caviglione+39,+10085+Pont+Canavese+TO&amp;z=17&amp;hl=en&amp;output=embed" data-titolo="The shop on Google Maps">
+          <div class="senza">
+            <address class="frase">Via Caviglione 39<br>10085 Pont Canavese (TO)<br>Italy</address>
+            <p>The Google map only appears if you accept its cookies.</p>
+            <button class="bottone" type="button" data-mappa="si" hidden>Show the map</button>
+          </div>
         </div>
+        <p class="sottomappa">Via Caviglione 39, 10085 Pont Canavese (TO)</p>
+      </div>
+      <div class="testo quando" id="orari">
+        <h2 class="vh">Opening hours</h2>
+        <p class="frase" data-stato>We're open from Monday afternoon to Saturday.</p>
+        <p data-giorni="1">Monday from 3pm to 7pm</p>
+        <p data-giorni="23456">Tuesday to Saturday <span class="unito">from 9.30am to 12.30pm</span> and <span class="unito">from 3pm to 7pm</span></p>
+        <p data-giorni="0">Closed on Sundays</p>
       </div>
     </div>
-    <div class="mappa" data-src="https://www.google.com/maps?q=Via+Caviglione+39,+10085+Pont+Canavese+TO&amp;z=17&amp;hl=en&amp;output=embed" data-titolo="The shop on Google Maps">
-      <div class="senza">
-        <address class="frase">Via Caviglione 39<br>10085 Pont Canavese (TO)<br>Italy</address>
-        <p>The Google map only appears if you accept its cookies.</p>
-        <button class="bottone" type="button" data-mappa="si" hidden>Show the map</button>
-      </div>
-    </div>
-    <p class="sottomappa">Via Caviglione 39, 10085 Pont Canavese (TO)</p>
   </section>
 
   <section class="riga sale" id="scrivici" aria-labelledby="t-scrivici">

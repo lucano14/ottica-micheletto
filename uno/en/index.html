@@ -180,8 +180,7 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 
 /* la volta: l'unica foto, con i servizi accanto */
 .scena{position:relative;height:100vh;height:100svh;overflow:hidden}
-.servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);font:400 clamp(2rem,3.4vw,3.8rem)/1.08 var(--serif);letter-spacing:-.01em;text-wrap:balance}
-.servizi li+li{margin-top:.38em}
+.servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);max-width:22em;font:400 clamp(1.6rem,2.3vw,2.6rem)/1.3 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
 /* L'arco è una finestra che si ingrandisce. Quello che c'è dentro si rimpicciolisce di altrettanto, quindi foto e scritte restano ferme
    e si scopre solo più foto. Si muovono soltanto due trasformazioni e un'opacità, che il browser anima fuori dal filo principale:
    scorrendo non deve né ricalcolare né ridisegnare niente. */
@@ -198,8 +197,9 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 /* alta quanto il suo contenuto, non uno schermo intero */
 .contatti{min-height:0;padding-bottom:6vh}
 .contatti h2{font-size:16px;font-weight:500;line-height:1.5;margin-bottom:1.8rem}
-.orari{grid-column:1/6}
-.dove{grid-column:7/12}
+.orari{grid-column:1/6;grid-row:1}
+.dove{grid-column:7/12;grid-row:1/3}
+.scrivici{grid-column:1/6;grid-row:2;margin-top:4.5rem}
 .orari .stato{max-width:14em}
 .unito{white-space:nowrap}
 .settimana{margin-top:.8em;font-size:16px;line-height:1.5;color:var(--keshi)}
@@ -214,11 +214,8 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .dove .valli{margin-top:1.2em;font-size:16px;color:var(--keshi)}
 .vie{display:flex;gap:2.4em;margin-top:1.8em;font-size:16px;font-weight:500}
 
-/* scrivici: la frase a sinistra come le altre sezioni, il modulo nella colonna di Dove */
-.scrivici{min-height:0;padding-top:4vh}
-.scrivici h2{font-size:16px;font-weight:500;line-height:1.5;margin-bottom:1.8rem}
-.invito{grid-column:1/6}
-.modulo{grid-column:7/12;display:grid;gap:1.4rem}
+/* scrivici: sotto gli orari, nella colonna di sinistra */
+.modulo{display:grid;gap:1.4rem;margin-top:1.8rem}
 .campo label{display:block;font-size:16px;font-weight:500;line-height:1.5;margin-bottom:.3rem}
 .campo input,.campo textarea{display:block;width:100%;padding:.55rem 0;border:0;border-bottom:1px solid #8F897F;border-radius:0;background:transparent;color:var(--sumi);font:inherit;line-height:1.5}
 .campo textarea{resize:vertical;min-height:6rem}
@@ -229,7 +226,7 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .modulo button:hover{background:var(--sumi);color:var(--carta)}
 .modulo button:active{transform:translateY(1px)}
 @media (min-width:1001px){.modulo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.6rem}.modulo>:nth-child(n+3){grid-column:1/-1}}
-@media (max-width:760px){.invito,.modulo{grid-column:1/-1}.modulo{margin-top:2rem}}
+
 
 /* piede */
 footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;border-top:1px solid var(--filetto);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem 2.4rem;font-size:13px;line-height:1.6;color:var(--keshi)}
@@ -313,10 +310,10 @@ body{padding-bottom:var(--banner, 0px)}
   .nome>.stato{grid-column:1/-1;grid-row:3;margin-top:1em;max-width:none}
   h1{grid-row:5}
   .azioni{display:none}
-  .servizi{left:var(--lato);font-size:1.8rem}
-  .arco{inset:calc(var(--binario) + 9.4rem) var(--lato) 0}
-  .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario) - 9.4rem);width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario) + 9.4rem);transform-origin:50% 100%}
-  .orari,.dove{grid-column:1/-1}
+  .servizi{left:var(--lato);font-size:1.35rem;line-height:1.35}
+  .arco{inset:calc(var(--binario) + 12rem) var(--lato) 0}
+  .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario) - 12rem);width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario) + 12rem);transform-origin:50% 100%}
+  .orari,.dove,.scrivici{grid-column:1/-1;grid-row:auto}
   .dove{margin-top:4.5rem}
   footer{flex-direction:column;align-items:start;padding-top:1.4rem}
   .consenso{flex-direction:column;align-items:stretch;padding-top:1rem}
@@ -340,7 +337,7 @@ body{padding-bottom:var(--banner, 0px)}
 </defs></svg>
 
 <div class="consenso" id="consenso" role="region" aria-label="Cookie choice" hidden>
-  <p>This page has a Google map. If you accept it, Google receives your IP address and may use its own cookies. You can read more on our <a href="../../privacy/en/">Privacy</a> page.</p>
+  <p>This site uses third-party cookies only with your consent, to show you the Google map. You can change your mind at any time from Cookie settings. Read our <a href="../../privacy/en/#mappa">cookie policy</a>.</p>
   <p class="scelte"><button type="button" data-mappa="no">Reject</button><button type="button" data-mappa="si">Accept</button></p>
 </div>
 
@@ -361,19 +358,13 @@ body{padding-bottom:var(--banner, 0px)}
   <section class="palco" aria-labelledby="t-servizi">
     <div class="scena">
       <h2 class="vh" id="t-servizi">What we do</h2>
-      <ul class="servizi">
-        <li>Eye tests</li>
-        <li>Glasses and sunglasses</li>
-      </ul>
+      <p class="servizi">A family shop under a brick vault. We test your eyes with modern equipment and do orthoptic checks for children, then we choose your glasses and sunglasses together.</p>
       <div class="arco"><div class="dentro">
         <picture>
           <source media="(max-width: 760px)" srcset="../../foto/volta-tel-760.webp 760w, ../../foto/volta-tel-1080.webp 1080w" sizes="105vw">
           <img src="../../foto/volta-1600.webp" srcset="../../foto/volta-1600.webp 1600w, ../../foto/volta-2800.webp 2800w" sizes="max(101vw, 160vh)" width="2800" height="1750" alt="The shop's exposed brick vaulted ceiling, seen from below">
         </picture>
-        <ul class="servizi" aria-hidden="true">
-          <li>Eye tests</li>
-          <li>Glasses and sunglasses</li>
-        </ul>
+        <p class="servizi" aria-hidden="true">A family shop under a brick vault. We test your eyes with modern equipment and do orthoptic checks for children, then we choose your glasses and sunglasses together.</p>
       </div></div>
     </div>
   </section>
@@ -411,24 +402,18 @@ body{padding-bottom:var(--banner, 0px)}
       </div>
       <p class="sottomappa">Via Caviglione 39, 10085 Pont Canavese (TO)</p>
       <p class="valli">Here since 2001, where the Orco and Soana valleys begin.</p>
-      <p class="vie">
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&amp;destination_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE">Get directions</a>
-      </p>
     </div>
-  </section>
-
-  <section class="schermo scrivici" id="scrivici" aria-labelledby="t-scrivici">
-    <div class="invito">
-      <h2 id="t-scrivici">Write to us</h2>
+    <div class="scrivici" id="scrivici">
+      <h2>Write to us</h2>
       <p class="frase">For a question or an appointment.</p>
+      <form class="modulo" id="modulo" action="mailto:info@otticamicheletto.com" method="post" enctype="text/plain">
+        <p class="campo"><label for="m-nome">Name</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></p>
+        <p class="campo"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></p>
+        <p class="campo"><label for="m-messaggio">Message</label><textarea id="m-messaggio" name="messaggio" rows="4" maxlength="1200" required></textarea></p>
+        <p><button type="submit">Prepare the email</button></p>
+        <p class="nota" id="m-esito" role="status"></p>
+      </form>
     </div>
-    <form class="modulo" id="modulo" action="mailto:info@otticamicheletto.com" method="post" enctype="text/plain">
-      <p class="campo"><label for="m-nome">Name</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></p>
-      <p class="campo"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></p>
-      <p class="campo"><label for="m-messaggio">Message</label><textarea id="m-messaggio" name="messaggio" rows="4" maxlength="1200" required></textarea></p>
-      <p><button type="submit">Prepare the email</button></p>
-      <p class="nota" id="m-esito" role="status"></p>
-    </form>
   </section>
 </main>
 
