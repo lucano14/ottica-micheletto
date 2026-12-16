@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ottica Micheletto</title>
+<meta name="description" content="Ottico e ortottista in via Caviglione 39 a Pont Canavese. Esame della vista, visite ortottiche per bambini, occhiali da vista e da sole. Telefono 0124 84713.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../marchio/favicon-arco.svg" type="image/svg+xml">
+<link rel="preload" href="../caratteri/HankenGrotesk-VF.ttf" as="font" type="font/ttf" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Optician",
+  "name": "Ottica Micheletto",
+  "legalName": "Eredi Ottica Micheletto Enrico di Micheletto Silvio & C. snc",
+  "vatID": "IT08426510015",
+  "description": "Ottico e ortottista a Pont Canavese: esame della vista, visite ortottiche per bambini, occhiali da vista e da sole.",
+  "telephone": "+39 0124 84713",
+  "image": "../foto/facciata.webp",
+  "address": { "@type": "PostalAddress", "streetAddress": "Via Caviglione 39", "postalCode": "10085", "addressLocality": "Pont Canavese", "addressRegion": "TO", "addressCountry": "IT" },
+  "geo": { "@type": "GeoCoordinates", "latitude": 45.4199685, "longitude": 7.5953576 },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "15:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:30", "closes": "12:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "15:00", "closes": "19:00" }
+  ],
+  "sameAs": ["https://www.instagram.com/otticamicheletto/"],
+  "areaServed": ["Pont Canavese", "Valle Orco", "Valle Soana", "Cuorgnè"]
+}
+</script>
+<style>
+/* Rifatta sulle misure della pagina dello studio di John Pawson (riferimenti/misure/pawson).
+   Al posto di Univers Next Pro Light, che è a pagamento, Hanken Grotesk in peso 300.
+   Al posto del nome in nero, l'arco a filo con la M e il nome nel bordeaux dell'insegna.
+   Come nel riferimento un solo carattere, un solo peso e due colori, inchiostro e grigio. Il grigio vale anche negli orari,
+   dove resta in inchiostro solo la riga di oggi, come la voce attiva nella testa del riferimento. */
+@font-face { font-family: "Hanken Grotesk"; src: url(../caratteri/HankenGrotesk-VF.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --fondo: #fff;
+  --testo: #1a1a1a;
+  --tenue: #767676;
+  --bordeaux: #6b1f2a;
+  --filo: rgba(128, 128, 128, .22);
+  --margine: max(30px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; scroll-padding-top: 80px; }
+body {
+  margin: 0; overflow-x: clip; background: var(--fondo); color: var(--testo);
+  font: 300 21px/26px "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+h1 { margin: 0; font: inherit; }
+p, ul { margin: 0; padding: 0; }
+li { list-style: none; }
+img, svg, picture { display: block; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--testo); outline-offset: 2px; }
+.salta { position: absolute; left: var(--margine); top: 0; z-index: 200; transform: translateY(-120%); background: var(--fondo); }
+.salta:focus-visible { transform: none; }
+
+/* Testa, attaccata in alto a ogni larghezza */
+/* 22 sopra e non 18 come nel riferimento: l'arco, più alto delle maiuscole, resta ad almeno 10 dal bordo */
+.testa { position: sticky; top: 0; z-index: 100; padding: 22px 0 18px; background: var(--fondo); }
+.riga-alta { display: flex; flex-wrap: wrap; align-items: center; }
+/* 9 px sopra e sotto per toccarlo su 44 senza cambiare la riga da 26 */
+.nome { position: relative; display: block; padding: 9px 0 9px calc(var(--margine) + 38px); margin: -9px 0; color: var(--bordeaux); }
+.nome:hover { opacity: .6; }
+/* l'arco a filo (marchio/arco-linea.svg) mai sotto 32 di altezza, fili ingrossati per restare netti a 1x.
+   I piedi poggiano sulla linea di base del nome: .27em è la distanza della base dal fondo della riga con Hanken (discesa .303) */
+.marchio { position: absolute; left: var(--margine); bottom: calc(9px + .27em); height: max(32px, 1.36em); width: auto; aspect-ratio: 100 / 114; }
+.figli-in-testa { display: none; }
+.voce { color: var(--tenue); transition: color .15s; }
+.voce:hover, .voce.attiva { color: var(--testo); }
+/* il più resta 14 px come nel riferimento, ma si tocca su 44 */
+.piu { position: absolute; right: calc(var(--margine) - 15px); top: 13px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--testo); cursor: pointer; }
+.piu svg { width: 14px; height: 14px; margin: 0 auto; }
+.piu .x, .aperto .piu .croce { display: none; }
+.aperto .piu .x { display: block; }
+
+.menu { display: none; margin: 4px 0 -18px; border-bottom: 1px solid var(--filo); }
+.aperto .menu { display: block; }
+.menu .voce { display: block; height: 44px; line-height: 44px; padding: 0 var(--margine); }
+
+/* La pagina compare in dissolvenza in 2 secondi */
+.pagina { animation: compare 2s linear forwards; }
+@keyframes compare { from { opacity: 0; } to { opacity: 1; } }
+
+/* Sotto la testa: sul telefono righe separate da filetti, sul computer niente */
+.figli { margin-bottom: 30px; }
+.figli .voce { display: block; height: 46px; line-height: 46px; padding: 0 var(--margine); border-top: 1px solid var(--filo); }
+.figli .voce:first-child { border-top: 0; }
+.figli .voce:last-child { height: 47px; border-bottom: 1px solid var(--filo); }
+.aperto ~ .pagina .figli .voce { display: none; }
+
+.studio { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 24px; margin-bottom: 60px; padding: 0 var(--margine); }
+.studio .foto { order: 1; }
+.studio .testo { order: 2; }
+/* Proposta A: sei foto una sopra l'altra nel posto della volta, se ne vede una.
+   Si passa alla successiva toccando la foto o trascinandola di lato, o con le due voci sotto. Niente si muove da solo. */
+.scatti { position: relative; aspect-ratio: 4 / 3; touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.scatto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; user-select: none; -webkit-user-drag: none; }
+.scatto.attiva { opacity: 1; }
+.pronta .scatto { transition: opacity .4s; }
+/* la volta resta centrata sull'arco e tagliata dall'alto, il fondo della foto sta sopra gli espositori */
+.scatto.volta { object-position: 50% 100%; }
+/* le due voci nel corpo piccolo e nel grigio dell'indirizzo e di Instagram, toccabili su 44 */
+.comandi { display: flex; gap: 30px; margin-top: 2px; font-size: 19px; line-height: 24px; }
+.comandi button { padding: 10px 0; border: 0; background: none; font: inherit; color: var(--tenue); cursor: pointer; transition: color .15s; }
+.comandi button:hover { color: var(--testo); }
+/* Il testo: tre blocchi e l'indirizzo al posto del credito della foto, subito sotto come nel riferimento.
+   L'indirizzo è piccolo ma in inchiostro, perché è l'informazione che si cerca. */
+.testo { font-size: 20px; line-height: 1.3; text-wrap: pretty; }
+.testo > p, .orari { margin-bottom: 1.3em; }
+/* ogni gruppo di giorni è una riga; se va a capo, il seguito rientra */
+.orari li { padding-left: .8em; text-indent: -.8em; color: var(--tenue); }
+.orari li span { white-space: nowrap; }
+.orari li.oggi { color: var(--testo); }
+.testo .credito { margin: 0; font-size: 19px; line-height: 24px; }
+
+.piede { padding: 0 var(--margine) 40px; font-size: 19px; line-height: 24px; color: var(--tenue); }
+.piede a { display: inline-block; padding: 10px 0; margin: -10px 0; transition: color .15s; }
+.piede a:hover { color: var(--testo); }
+
+@media (min-width: 761px) {
+  body { min-height: 100dvh; display: flex; flex-direction: column; }
+  .pagina { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .piede { margin-top: auto; }
+  .studio .testo { font-size: 21px; line-height: 26px; }
+  /* Due colonne da 761 come nel riferimento a 768: la foto resta 4:3 e parte dalle maiuscole della prima riga.
+     Con Hanken (ascesa 1, discesa .303, maiuscole .697) la distanza dal bordo della riga vale metà interlinea meno .3485em */
+  .studio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 30px; --cima: calc(13px - .3485 * 21px); }
+  .studio .foto, .studio .testo { order: 0; }
+  .studio .foto { grid-column: 2; grid-row: 1; position: relative; }
+  .studio .testo { grid-column: 1; grid-row: 1; }
+  .scatti { margin-top: var(--cima); }
+}
+/* Da 1000 la foto prende l'altezza del testo, dalle maiuscole della prima riga alla linea di base dell'indirizzo;
+   le due voci stanno subito sotto, nel margine che la pagina ha già sotto il testo */
+@media (min-width: 1000px) {
+  .scatti { position: absolute; top: var(--cima); left: 0; right: 0; height: calc(100% - var(--cima) - (12px - .3485 * 19px)); aspect-ratio: auto; margin-top: 0; }
+  .comandi { position: absolute; top: 100%; left: 0; margin-top: 6px; }
+}
+/* Da 1650 la colonna sarebbe quasi due volte più larga che alta: le foto restano 4:3, alte quanto il testo,
+   e stanno sul margine destro come la volta di oggi */
+@media (min-width: 1650px) {
+  .scatti { left: auto; aspect-ratio: 4 / 3; }
+  .comandi { left: auto; right: 0; }
+}
+@media (min-width: 1201px), (min-width: 1150px) and (pointer: fine) {
+  /* Come nel riferimento un corpo solo per nome, voci e testo: 21 a 1150, 26 da 1444 in su */
+  :root { --corpo: clamp(21px, 1.8vw, 26px); }
+  body { min-height: 100vh; }
+  .testa { padding: 22px var(--margine) 0; }
+  .riga-alta { flex-wrap: nowrap; align-items: baseline; gap: 80px; font-size: var(--corpo); line-height: 1.24; }
+  .nome { padding-left: max(38px, 1.6em); }
+  .marchio { left: 0; }
+  /* la pagina sta in una schermata: le voci delle sezioni non porterebbero da nessuna parte */
+  .piu, .aperto .menu, .figli { display: none; }
+  .figli-in-testa { display: flex; gap: 30px; align-items: baseline; white-space: nowrap; }
+  .studio { margin: 80px 0 90px; --cima: calc((.62 - .3485) * var(--corpo)); }
+  /* colonna di testo larga al massimo 647 come nel riferimento, circa 50 battute per riga a 26 */
+  .studio .testo { max-width: 647px; font-size: var(--corpo); line-height: 1.24; letter-spacing: -.005em; }
+  .testo > p, .orari { margin-bottom: 1.24em; }
+  .testo .credito { letter-spacing: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pagina { animation: none; }
+  .voce, .piede a, .comandi button, .pronta .scatto { transition: none; }
+}
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testa">
+  <div class="riga-alta">
+    <h1><a class="nome" href="#"><svg class="marchio" viewBox="0 0 100 114" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="5" d="M2.5 114V50A47.5 47.5 0 0 1 97.5 50V114"/><path stroke-width="4" d="M11.5 114V50A38.5 38.5 0 0 1 88.5 50V114"/></g><path transform="translate(50 74) scale(.76) translate(-50 -50)" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7.1 78C7.8 73.4 14.7 74.4 14 79C13.9 80.4 13.1 81.5 13.3 82.9C13.2 83.7 14.3 84.3 14.9 84.4C17.1 84.7 19.5 83.8 20.9 82.1C28.4 73.2 34.6 63.3 41.1 53.7C49.4 41.5 57.8 29.3 64.7 16.2C65.9 14 67 11.8 69.8 12C72.6 12.2 74 15.1 73.1 17.6C71.2 22.8 70.4 28.2 68.4 33.4C66.6 38.1 64.9 43 62.5 47.5C59.9 52.5 57.4 57.5 54.5 62.4C52.3 66.3 49.6 69.8 47.2 73.6C45.5 76.1 44.3 79 43.4 81.8C42.9 82.9 44.6 83.2 45.3 83.2C47 83.4 48.8 80.6 49.5 79.3C60.8 60 72.8 41.1 83.7 21.5C85 19 85.5 16 89 16C92.3 16 93.6 19.7 92.5 22.4C90.7 27.1 89 31.8 87.4 36.5C85.4 42.3 83.5 48.2 81.1 53.9C79.3 58.3 77.1 62.4 75.4 66.8C74.1 70.2 72.5 73.6 71.9 77.3C71.6 79 71.8 81.3 73 82.6C73.7 83.3 74.7 83.9 75.6 83.8C76.7 83.8 78.1 82.5 78.3 81.4C78.5 80.6 79 78.2 77.7 77.9C76.9 77.6 75.8 78.8 75.2 79.2C73 80.2 71.5 76.9 73.6 75.9C75.4 75.1 76.5 73.8 78.7 74.4C82.1 75.3 82.2 79.1 81.7 82C81.2 84.5 78.8 87 76.4 87.6C74.3 88.1 71.9 87.3 70.2 86C67.5 83.9 66.6 80.2 66.5 77C66.4 72.8 67.1 68.6 68 64.5C69.1 59.7 70.9 55 72.9 50.4C75.3 44.7 78.9 39.5 82 34C84.4 29.7 87.9 26 89.8 21.3C90.1 20.6 90.1 19 89 19C87.3 19 86.9 21.8 86.3 22.9C75.4 42.5 63.4 61.4 52.2 80.9C50.8 83.3 48.4 86.5 45.3 86.6C42.2 86.6 39.3 84.5 39.6 81.2C39.7 77.7 39.7 74 40.8 70.7C42.3 66.3 44.1 62.1 46 57.9C48.4 52.8 51.2 47.9 53.8 42.9C56.2 38.4 59.3 34.4 62 30.1C64.9 25.7 68.5 21.6 70.3 16.6C70.5 16 70.4 15.1 69.6 15C68.3 14.9 67.8 16.7 67.4 17.6C60.4 30.8 53.2 43.9 44.9 56.3C38.3 66 30.8 75.1 23.2 84.1C21.2 86.6 17.8 88.2 14.6 88C12.5 87.9 10.4 86.4 9.4 84.5C8.3 82.5 6.8 80.5 7.1 78ZM77 77.7C77 79.4 75.7 80.7 74 80.7C72.4 80.7 71 79.4 71 77.7C71 76.1 72.4 74.7 74 74.7C75.7 74.7 77 76.1 77 77.7Z"/></svg>Ottica Micheletto</a></h1>
+    <div class="figli-in-testa">
+      <a class="voce attiva" href="tel:+39012484713">0124&nbsp;84713</a>
+      <a class="voce attiva" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese">Come arrivare</a>
+    </div>
+    <button class="piu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
+      <svg class="croce" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.2" d="M7 0v14M0 7h14"/></svg>
+      <svg class="x" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.2" d="M1.5 1.5l11 11M12.5 1.5l-11 11"/></svg>
+    </button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Sezioni">
+    <a class="voce" href="#negozio">Il negozio</a>
+    <a class="voce" href="#servizi">Servizi</a>
+    <a class="voce" href="#orari">Orari</a>
+  </nav>
+</header>
+
+<main class="pagina" id="contenuto">
+  <nav class="figli" aria-label="Chiamare o venire in negozio">
+    <a class="voce attiva" href="tel:+39012484713">Chiama 0124&nbsp;84713</a>
+    <a class="voce attiva" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese">Come arrivare</a>
+  </nav>
+
+  <section class="studio" aria-label="Il negozio">
+    <div class="testo">
+      <p id="negozio">Ottico e ortottista a Pont Canavese, dove cominciano le valli Orco e Soana. Un negozio di famiglia sotto una volta di mattoni.</p>
+      <p id="servizi">Facciamo l’esame della vista e le visite ortottiche per bambini, e vi aiutiamo a scegliere occhiali da vista e da sole.</p>
+      <div class="orari" id="orari">
+        <p data-stato hidden></p>
+        <ul aria-label="Orari">
+          <li data-giorni="1">Lunedì dalle 15 alle 19</li>
+          <li data-giorni="23456"><span>Da martedì a sabato</span> <span>dalle 9.30 alle 12.30</span> <span>e dalle 15 alle 19</span></li>
+          <li data-giorni="0">Domenica chiuso</li>
+        </ul>
+      </div>
+      <p class="credito">Via Caviglione 39<br>10085 Pont Canavese (TO)</p>
+    </div>
+    <div class="foto">
+      <div class="scatti" id="scatti" role="group" aria-label="Foto del negozio">
+        <img class="scatto attiva" src="../foto/pawson-facciata-1400.webp" srcset="../foto/pawson-facciata-700.webp 700w, ../foto/pawson-facciata-1400.webp 1400w" sizes="(min-width: 1650px) 660px, (min-width: 761px) calc(50vw - 45px), calc(100vw - 60px)" width="1400" height="1050" fetchpriority="high" alt="La facciata del negozio in via Caviglione, con l’insegna Ottica Micheletto, la M e le due vetrine">
+        <img class="scatto volta" src="../foto/pawson-volta-1400.webp" srcset="../foto/pawson-volta-700.webp 700w, ../foto/pawson-volta-1400.webp 1400w" sizes="(min-width: 1650px) 660px, (min-width: 761px) calc(50vw - 45px), calc(100vw - 60px)" width="1400" height="1050" loading="lazy" aria-hidden="true" alt="La volta di mattoni del negozio, attraversata da un arco">
+        <img class="scatto" src="../foto/pawson-esame-1400.webp" srcset="../foto/pawson-esame-700.webp 700w, ../foto/pawson-esame-1400.webp 1400w" sizes="(min-width: 1650px) 660px, (min-width: 761px) calc(50vw - 45px), calc(100vw - 60px)" width="1400" height="1050" loading="lazy" aria-hidden="true" alt="La sala dell’esame della vista, con la poltrona blu e il forottero">
+        <img class="scatto" src="../foto/pawson-tavola-1040.webp" srcset="../foto/pawson-tavola-700.webp 700w, ../foto/pawson-tavola-1040.webp 1040w" sizes="(min-width: 1650px) 660px, (min-width: 761px) calc(50vw - 45px), calc(100vw - 60px)" width="1040" height="780" loading="lazy" aria-hidden="true" alt="Una tavola dell’occhio appesa nella sala delle visite">
+        <img class="scatto" src="../foto/pawson-vetrina-900.webp" srcset="../foto/pawson-vetrina-700.webp 700w, ../foto/pawson-vetrina-900.webp 900w" sizes="(min-width: 1650px) 660px, (min-width: 761px) calc(50vw - 45px), calc(100vw - 60px)" width="900" height="675" loading="lazy" aria-hidden="true" alt="Montature esposte in una vetrina di legno chiaro">
+        <img class="scatto" src="../foto/pawson-chiesa-1400.webp" srcset="../foto/pawson-chiesa-700.webp 700w, ../foto/pawson-chiesa-1400.webp 1400w" sizes="(min-width: 1650px) 660px, (min-width: 761px) calc(50vw - 45px), calc(100vw - 60px)" width="1400" height="1050" loading="lazy" aria-hidden="true" alt="La chiesa di Pont Canavese con il campanile, sotto le montagne">
+      </div>
+      <p class="comandi"><button type="button" data-passo="-1" aria-controls="scatti">Precedente</button><button type="button" data-passo="1" aria-controls="scatti">Successiva</button></p>
+    </div>
+  </section>
+
+  <footer class="piede">
+    <p><a href="https://www.instagram.com/otticamicheletto/">Instagram</a></p>
+  </footer>
+</main>
+
+<script type="module" src="../js/comune.js"></script>
+<script>
+{
+  const testa = document.querySelector('.testa'), piu = testa.querySelector('.piu'), menu = document.getElementById('menu');
+  const apri = si => {
+    testa.classList.toggle('aperto', si);
+    piu.setAttribute('aria-expanded', si);
+    piu.setAttribute('aria-label', si ? 'Chiudi il menu' : 'Apri il menu');
+  };
+  piu.addEventListener('click', () => apri(piu.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) apri(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && testa.classList.contains('aperto')) { apri(false); piu.focus(); } });
+}
+{
+  // le foto: ?foto=3 apre sulla terza
+  const scatti = document.getElementById('scatti'), foto = [...scatti.querySelectorAll('.scatto')];
+  let ora = 0;
+  const mostra = n => {
+    ora = (n + foto.length) % foto.length;
+    foto.forEach((f, i) => { f.classList.toggle('attiva', i === ora); f.toggleAttribute('aria-hidden', i !== ora); });
+  };
+  const chiesta = Math.round(+new URLSearchParams(location.search).get('foto'));
+  mostra(chiesta >= 1 && chiesta <= foto.length ? chiesta - 1 : 0);
+  requestAnimationFrame(() => scatti.classList.add('pronta'));
+  document.querySelectorAll('[data-passo]').forEach(b => b.addEventListener('click', () => mostra(ora + +b.dataset.passo)));
+  // un tocco o un clic sulla foto va avanti, una trascinata di lato va avanti o indietro
+  let x0 = null, y0 = 0;
+  scatti.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
+  scatti.addEventListener('pointercancel', () => { x0 = null; });
+  scatti.addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) mostra(ora + (dx < 0 ? 1 : -1));
+    else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) mostra(ora + 1);
+  });
+}
+</script>
+</body>
+</html>
