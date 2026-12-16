@@ -256,20 +256,26 @@ body{padding-bottom:var(--banner, 0px)}
 
 /* movimento legato allo scorrimento, solo se il browser lo sa fare */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-  /* la scena resta ferma mentre l'arco si apre; appena è aperto salgono i contatti, così non c'è un tratto fermo che sembri pagina bloccata */
+  /* la scena resta ferma mentre l'arco si apre, in un terzo di schermo di scorrimento */
   .js .palco{view-timeline:--palco block}
-  .js .contatti{margin-top:48vh;background:none}
+  .js .contatti{margin-top:16vh;background:none}
   .js .scena{position:sticky;top:0;height:100lvh}
   .js .arco,.js .dentro{will-change:transform}
   .js .apertura{animation:via linear both;animation-timeline:--palco;animation-range:contain 0% contain 12vh}
-  .js .arco{animation:apri linear both;animation-timeline:--palco;animation-range:contain 0% contain 60vh}
-  .js .dentro{animation:fermo linear both;animation-timeline:--palco;animation-range:contain 0% contain 60vh}
-  .js .dentro::after{will-change:opacity;animation:scurisci linear both;animation-timeline:--palco;animation-range:contain 0% contain 60vh}
+  .js .arco{animation:apri linear both;animation-timeline:--palco;animation-range:contain 0% contain 35vh}
+  .js .dentro{animation:fermo linear both;animation-timeline:--palco;animation-range:contain 0% contain 35vh}
+  .js .dentro::after{will-change:opacity;animation:scurisci linear both;animation-timeline:--palco;animation-range:contain 0% contain 35vh}
+  /* sul computer orari, scrivici e dove compaiono nella stessa schermata, sopra la foto appena aperta: niente da scorrere in più */
+  @media (min-width:761px) and (min-height:600px) and (orientation:landscape),(min-width:1101px) and (min-height:600px){
+    .js .palco{height:calc(100lvh + 45vh)}
+    .js .contatti{position:sticky;top:0;height:100lvh;margin-top:-100lvh;padding-top:var(--binario);animation:entra linear both;animation-timeline:--palco;animation-range:contain 28vh contain 40vh}
+  }
+  /* sul telefono i contatti sono più alti dello schermo: salgono sopra la foto mentre l'arco finisce di aprirsi */
   @media (max-width:760px),(max-width:1100px) and (orientation:portrait){
-    .js .arco{animation-name:apri-tel;animation-range:contain 0% contain 37vh}
-    .js .dentro{animation-name:fermo-tel;animation-range:contain 0% contain 37vh}
-    .js .dentro::after{animation-range:contain 0% contain 37vh}
-    .js .contatti{margin-top:25vh}
+    .js .arco{animation-name:apri-tel;animation-range:contain 0% contain 25vh}
+    .js .dentro{animation-name:fermo-tel;animation-range:contain 0% contain 25vh}
+    .js .dentro::after{animation-range:contain 0% contain 25vh}
+    .js .contatti{margin-top:0}
   }
 }}
 /* L'arco cresce fino a 5,2 volte (1,8 sul telefono): quanto basta per coprire tutto lo schermo.
@@ -280,6 +286,7 @@ body{padding-bottom:var(--banner, 0px)}
 @keyframes fermo-tel{0.000%{transform:scale(1.00000)}4.677%{transform:scale(0.96393)}9.530%{transform:scale(0.92916)}14.564%{transform:scale(0.89565)}19.787%{transform:scale(0.86334)}25.204%{transform:scale(0.83220)}30.825%{transform:scale(0.80218)}36.656%{transform:scale(0.77325)}42.705%{transform:scale(0.74536)}48.981%{transform:scale(0.71847)}55.491%{transform:scale(0.69256)}62.245%{transform:scale(0.66758)}69.252%{transform:scale(0.64350)}76.520%{transform:scale(0.62028)}84.061%{transform:scale(0.59791)}91.884%{transform:scale(0.57634)}100.000%{transform:scale(0.55556)}}
 @keyframes scurisci{to{opacity:.66}}
 @keyframes via{to{opacity:0}}
+@keyframes entra{from{opacity:0}}
 
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 
@@ -399,6 +406,9 @@ body{padding-bottom:var(--banner, 0px)}
 {
   // shortcut: nelle bozze il messaggio parte dal programma di posta di chi scrive; nel sito vero il modulo lo manderà da solo
   const f = document.getElementById('modulo');
+  // sul computer i contatti si vedono solo ad arco aperto: chi ci arriva con il tasto Tab prima viene portato lì
+  const palco = document.querySelector('.palco'), contatti = document.querySelector('.contatti');
+  contatti.addEventListener('focusin', () => { if (getComputedStyle(contatti).opacity < 1) scrollTo(0, palco.offsetTop + palco.offsetHeight - innerHeight); });
   f.addEventListener('submit', e => {
     e.preventDefault();
     if (!f.reportValidity()) return;
