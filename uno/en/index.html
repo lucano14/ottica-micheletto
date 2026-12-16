@@ -132,6 +132,8 @@ ul{list-style:none}
 a{color:inherit;text-decoration:underline 1px;text-underline-offset:.3em;text-decoration-color:#A39D93;transition:text-decoration-color .2s}
 a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--sumi);outline-offset:4px}
+/* con la fascia dei cookie aperta il fuoco da tastiera si ferma sopra di lei */
+html{scroll-padding-bottom:var(--banner, 0px)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .segno{display:block;width:max-content;color:var(--bordeaux)}
@@ -193,7 +195,8 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .dentro .servizi{z-index:1;color:var(--carta);text-shadow:0 0 .5em rgba(23,20,18,.6)}
 
 /* orari e dove */
-.contatti{min-height:calc(100svh - var(--piede))}
+/* alta quanto il suo contenuto, non uno schermo intero */
+.contatti{min-height:0;padding-bottom:6vh}
 .contatti h2{font-size:16px;font-weight:500;line-height:1.5;margin-bottom:1.8rem}
 .orari{grid-column:1/6}
 .dove{grid-column:7/12}
@@ -204,7 +207,11 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .settimana div+div{margin-top:.3em}
 .settimana .oggi{color:var(--sumi);font-weight:500}
 .dove address{font-style:normal}
-.dove .valli{margin-top:.8em;font-size:16px;color:var(--keshi)}
+/* sotto i 400px di larghezza Google non scrive l'indirizzo, allora lo scriviamo sotto; più larga lo scrive lei */
+.dove{container-type:inline-size}
+.sottomappa{display:none;margin-top:.9em;font-size:16px;color:var(--sumi)}
+@container (max-width:399.98px){.dove:has(iframe) .sottomappa{display:block}}
+.dove .valli{margin-top:1.2em;font-size:16px;color:var(--keshi)}
 .vie{display:flex;gap:2.4em;margin-top:1.8em;font-size:16px;font-weight:500}
 
 /* scrivici: la frase a sinistra come le altre sezioni, il modulo nella colonna di Dove */
@@ -214,24 +221,25 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .modulo{grid-column:7/12;display:grid;gap:1.4rem}
 .campo label{display:block;font-size:16px;font-weight:500;line-height:1.5;margin-bottom:.3rem}
 .campo input,.campo textarea{display:block;width:100%;padding:.55rem 0;border:0;border-bottom:1px solid #8F897F;border-radius:0;background:transparent;color:var(--sumi);font:inherit;line-height:1.5}
-.campo textarea{resize:vertical;min-height:7.5rem}
+.campo textarea{resize:vertical;min-height:6rem}
 .campo input:hover,.campo textarea:hover{border-bottom-color:var(--sumi)}
 .campo input:focus-visible,.campo textarea:focus-visible{outline:2px solid var(--sumi);outline-offset:4px;border-bottom-color:var(--sumi)}
 .modulo .nota{font-size:14px;line-height:1.5;color:var(--keshi)}
 .modulo button{min-height:48px;padding:0 2.2em;border:1px solid var(--sumi);border-radius:0;background:transparent;color:var(--sumi);font:500 16px/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
 .modulo button:hover{background:var(--sumi);color:var(--carta)}
 .modulo button:active{transform:translateY(1px)}
+@media (min-width:1001px){.modulo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.6rem}.modulo>:nth-child(n+3){grid-column:1/-1}}
 @media (max-width:760px){.invito,.modulo{grid-column:1/-1}.modulo{margin-top:2rem}}
 
 /* piede */
-footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;border-top:1px solid var(--filetto);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;gap:1.2rem 0;font-size:13px;line-height:1.6;color:var(--keshi)}
-.firma{grid-column:1/7;display:flex;align-items:center;gap:1.1rem}
+footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;border-top:1px solid var(--filetto);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem 2.4rem;font-size:13px;line-height:1.6;color:var(--keshi)}
+.firma{display:flex;align-items:center;gap:1.1rem}
 .firma .segno svg{height:70px}
 .firma p{font:500 22px/1.2 var(--serif);color:var(--sumi);text-wrap:balance}
 /* Instagram sta nel piede, dove di solito si cercano i social, con icona e nome scritto */
-.recapiti{grid-column:7/13;justify-self:end;display:flex;flex-wrap:wrap;justify-content:end;gap:.8rem 2.4em}
+.recapiti{display:flex;gap:.8rem 2.4em;white-space:nowrap}
 .social,.mail,.tel{display:flex;align-items:center;gap:.6em;font-size:16px;font-weight:500;color:var(--sumi);text-decoration-color:var(--sumi)}
-.legale{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem}
+.legale{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem}
 .legale .link{display:flex;flex-wrap:wrap;gap:.4rem 1.6em}
 .legale a,.legale button{color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:.2em}
 .legale button{padding:0;border:0;background:none;font:inherit;cursor:pointer}
@@ -245,18 +253,23 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
 .riquadro .vie a{white-space:nowrap}
 
 /* mappa di Google sotto l'indirizzo, come nella maggior parte dei siti; si carica solo dopo il sì nel banner o nel riquadro */
-.mappa{margin-top:2rem;aspect-ratio:4/3;max-width:34rem;background:#E8E4DA}
-.mappa iframe{display:block;width:100%;height:100%;border:0}
-.senza{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:1.1rem;padding:1.6rem;font-size:15px;line-height:1.5;color:var(--keshi)}
+/* la mappa ha subito la sua misura; prima del sì dentro c'è l'indirizzo, dopo lo scrive la mappa, così compare una volta sola */
+/* almeno 320px di altezza: sotto i 300px Google non scrive l'indirizzo nella sua scheda */
+.mappa{display:flex;flex-direction:column;width:100%;max-width:34rem;aspect-ratio:4/3;min-height:320px;background:#E8E4DA}
+.mappa iframe{flex:1;display:block;width:100%;border:0}
+.senza address{margin-bottom:auto;padding-bottom:1rem;color:var(--sumi)}
+.senza{flex:1;display:flex;flex-direction:column;align-items:start;gap:1rem;padding:1.4rem 1.5rem 1.5rem;font-size:15px;line-height:1.5;color:var(--keshi)}
 .senza[hidden]{display:none}
 
-/* scelta sui cookie: resta finché non si sceglie, Rifiuta e Accetta con lo stesso peso */
-.consenso{position:fixed;z-index:20;left:var(--lato);bottom:var(--lato);max-width:27rem;padding:1.4rem 1.5rem 1.5rem;background:var(--carta);border:1px solid var(--filetto);box-shadow:0 8px 30px rgba(39,34,31,.12);font-size:15px;line-height:1.5;color:var(--sumi)}
+/* scelta sui cookie: una fascia fissa in fondo finché non si sceglie, Rifiuta e Accetta con lo stesso peso; la pagina le lascia il suo spazio */
+.consenso{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:1rem 3rem;padding:1.1rem var(--lato) calc(1.1rem + env(safe-area-inset-bottom));background:var(--carta);border-top:1px solid var(--filetto);font-size:15px;line-height:1.5;color:var(--sumi)}
+.consenso[hidden]{display:none}
+.consenso p{max-width:64ch}
 .consenso a{color:inherit;text-decoration-color:currentColor;text-underline-offset:.2em}
-.consenso .scelte{display:flex;gap:.8rem;margin-top:1.1rem}
+.consenso .scelte{display:flex;flex:none;gap:.8rem}
 .nome{min-height:calc(100svh - var(--banner, 0px))}
 body{padding-bottom:var(--banner, 0px)}
-.consenso button,.senza button{flex:1;min-height:44px;padding:0 1.4em;border:1px solid var(--sumi);border-radius:0;background:transparent;color:var(--sumi);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
+.consenso button,.senza button{min-width:8.5rem;min-height:44px;padding:0 1.4em;border:1px solid var(--sumi);border-radius:0;background:transparent;color:var(--sumi);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
 .senza button{flex:none}
 .consenso button:hover,.senza button:hover{background:var(--sumi);color:var(--carta)}
 .consenso button:active,.senza button:active{transform:translateY(1px)}
@@ -305,9 +318,9 @@ body{padding-bottom:var(--banner, 0px)}
   .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario) - 9.4rem);width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario) + 9.4rem);transform-origin:50% 100%}
   .orari,.dove{grid-column:1/-1}
   .dove{margin-top:4.5rem}
-  footer{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:1.4rem}
-  .consenso{right:var(--lato);bottom:12px;max-width:none;padding:1.2rem 1.2rem 1.3rem}
-  .firma,.recapiti{grid-column:1/-1;justify-self:start}
+  footer{flex-direction:column;align-items:start;padding-top:1.4rem}
+  .consenso{flex-direction:column;align-items:stretch;padding-top:1rem}
+  .consenso .scelte button{flex:1}
   .recapiti{flex-direction:column;justify-content:start}
   .caselle{grid-template-columns:minmax(0,1fr)}
   .firma .segno svg{height:56px}
@@ -389,11 +402,15 @@ body{padding-bottom:var(--banner, 0px)}
     </div>
     <div class="dove" id="dove">
       <h2>Find us</h2>
-      <address class="frase">Via Caviglione 39<br>10085<br>Pont Canavese (TO)<br>Italy</address>
-      <p class="valli">Here since 2001, where the Orco and Soana valleys begin.</p>
       <div class="mappa" data-src="https://www.google.com/maps?q=Via+Caviglione+39,+10085+Pont+Canavese+TO&amp;z=17&amp;hl=en&amp;output=embed" data-titolo="The shop on Google Maps">
-        <div class="senza"><p>The Google map only appears if you accept its cookies.</p><button type="button" data-mappa="si" hidden>Show the map</button></div>
+        <div class="senza">
+          <address class="frase">Via Caviglione 39<br>10085 Pont Canavese (TO)<br>Italy</address>
+          <p>The Google map only appears if you accept its cookies.</p>
+          <button type="button" data-mappa="si" hidden>Show the map</button>
+        </div>
       </div>
+      <p class="sottomappa">Via Caviglione 39, 10085 Pont Canavese (TO)</p>
+      <p class="valli">Here since 2001, where the Orco and Soana valleys begin.</p>
       <p class="vie">
         <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&amp;destination_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE">Get directions</a>
       </p>
@@ -408,7 +425,7 @@ body{padding-bottom:var(--banner, 0px)}
     <form class="modulo" id="modulo" action="mailto:info@otticamicheletto.com" method="post" enctype="text/plain">
       <p class="campo"><label for="m-nome">Name</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></p>
       <p class="campo"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></p>
-      <p class="campo"><label for="m-messaggio">Message</label><textarea id="m-messaggio" name="messaggio" rows="5" maxlength="1200" required></textarea></p>
+      <p class="campo"><label for="m-messaggio">Message</label><textarea id="m-messaggio" name="messaggio" rows="4" maxlength="1200" required></textarea></p>
       <p><button type="submit">Prepare the email</button></p>
       <p class="nota" id="m-esito" role="status"></p>
     </form>
@@ -442,46 +459,7 @@ body{padding-bottom:var(--banner, 0px)}
   });
 }
 </script>
-<script>
-{
-  // Mappa di Google solo dopo un sì: prima la pagina non contatta Google. La scelta resta nel browser sei mesi, poi si richiede, come dicono le linee guida del Garante.
-  const CHIAVE = 'mappa-google', DURATA = 184 * 864e5; // sei mesi pieni anche quando ne contengono tre da 31 giorni
-  const valida = (v, ora) => v && (v.scelta === 'si' || v.scelta === 'no') && ora - v.quando < DURATA ? v.scelta : null;
-  console.assert(valida({ scelta: 'si', quando: 0 }, 1) === 'si' && valida({ scelta: 'no', quando: 0 }, DURATA + 1) === null && valida({ scelta: 'boh', quando: 0 }, 1) === null && valida(null, 0) === null);
-  const banner = document.getElementById('consenso'), mappa = document.querySelector('.mappa'), senza = mappa.querySelector('.senza'), pref = document.querySelector('.preferenze');
-  const carica = () => {
-    if (mappa.querySelector('iframe')) return;
-    const f = document.createElement('iframe');
-    Object.assign(f, { src: mappa.dataset.src, title: mappa.dataset.titolo, loading: 'lazy' });
-    const aveva = senza.contains(document.activeElement);
-    senza.hidden = true;
-    mappa.append(f);
-    if (aveva) f.focus({ preventScroll: true });
-  };
-  // il banner tiene libero il suo spazio in fondo, così non copre il nome all'apertura né il piede in fondo alla pagina
-  const riserva = () => document.documentElement.style.setProperty('--banner', banner.hidden ? '0px' : Math.ceil(innerHeight - banner.getBoundingClientRect().top + 16) + 'px');
-  const mostra = si => { banner.hidden = !si; riserva(); };
-  let daPref = false;
-  const scegli = s => {
-    try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: s, quando: Date.now() })); } catch {}
-    // si torna a Preferenze cookie solo se il banner è stato aperto da lì, e senza far saltare la pagina
-    if (daPref && banner.contains(document.activeElement)) pref.focus({ preventScroll: true });
-    daPref = false;
-    mostra(false);
-    if (s === 'si') carica();
-    else { mappa.querySelector('iframe')?.remove(); senza.hidden = false; }
-  };
-  let scelta = null;
-  try { scelta = valida(JSON.parse(localStorage.getItem(CHIAVE)), Date.now()); if (!scelta) localStorage.removeItem(CHIAVE); } catch {}
-  if (scelta === 'si') carica();
-  else if (!scelta) mostra(true);
-  addEventListener('resize', riserva, { passive: true });
-  senza.querySelector('button').hidden = false;
-  addEventListener('click', e => { const b = e.target.closest('[data-mappa]'); if (b) scegli(b.dataset.mappa); });
-  pref.hidden = false;
-  pref.addEventListener('click', () => { daPref = true; mostra(true); banner.querySelector('button').focus({ preventScroll: true }); });
-}
-</script>
+<script type="module" src="../../js/mappa.js"></script>
 <script type="module" src="../../js/comune.js"></script>
 <script>
 {
