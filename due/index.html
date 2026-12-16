@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ottica Micheletto</title>
-<meta name="description" content="Ottico e ortottista in via Caviglione 39 a Pont Canavese dal 2001. Esame della vista, occhiali da vista e da sole. Telefono 0124 84713.">
+<meta name="description" content="Ottico e ortottista in via Caviglione 39 a Pont Canavese dal 2001. Esame della vista, occhiali da vista e da sole. Telefono +39 0124 84713.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../marchio/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="../marchio/favicon-arco.svg" type="image/svg+xml">
@@ -137,7 +137,9 @@ body {
   font: 400 17px/28px Jost, sans-serif; letter-spacing: .3px;
   -webkit-font-smoothing: antialiased;
 }
-body.fermo { overflow: hidden; }
+html.fermo { overflow: hidden; }
+#negozio, #dove, #orari, #scrivici { scroll-margin-top: 125px; }
+.unito { white-space: nowrap; }
 a { color: inherit; }
 img, svg { display: block; }
 h1, h2, p, address { margin: 0; font: inherit; }
@@ -167,21 +169,20 @@ h1, h2, p, address { margin: 0; font: inherit; }
 .icona svg { width: 20px; height: 20px; flex-shrink: 0; transition: transform .1s; }
 .icona:hover svg { transform: scale(1.07); }
 .lati { grid-area: icone; justify-self: end; display: flex; align-items: center; gap: 8px; }
-.lati .lingua { display: none; }
-.chiama { margin-right: -12px; text-decoration: none; }
-.numero { display: none; }
+.lati .lingua { display: block; margin-right: -10.8px; padding: 13px 10.8px; font-size: 14px; line-height: 18px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.lati .lingua:hover { text-decoration: underline; text-underline-offset: 4px; }
 .apri-menu { grid-area: menu; justify-self: start; margin-left: -12px; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
 .apri-menu .chiudi, .aperto .apri-menu .tre { display: none; }
 .aperto .apri-menu .chiudi { display: block; }
 
 /* Cassetto del telefono: solo le voci, in maiuscolo, come l'originale */
 .cassetto {
-  position: absolute; left: 0; top: 100%; z-index: 3; width: 100%; height: calc(100dvh - var(--sotto, 117px));
+  position: absolute; left: 0; top: calc(100% - 1px); z-index: 3; width: 100%; height: calc(100dvh - var(--sotto, 117px));
   overflow-y: auto; background: var(--fondo);
   transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility .2s ease;
 }
-.aperto .cassetto { transform: none; visibility: visible; }
-.velo { position: absolute; left: 0; top: 100%; width: 100%; height: calc(100dvh - var(--sotto, 117px)); background: rgba(var(--inchiostro), .5); opacity: 0; visibility: hidden; }
+.aperto .cassetto { transform: none; visibility: visible; transition: transform .2s ease, visibility 0s; }
+.velo { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: calc(100dvh - var(--sotto, 117px)); background: rgba(var(--inchiostro), .5); opacity: 0; visibility: hidden; }
 .aperto .velo { opacity: 1; visibility: visible; }
 .cassetto ul { margin: 0; padding: 27px 0; list-style: none; }
 .cassetto li { margin-bottom: 2px; }
@@ -234,16 +235,17 @@ h1, h2, p, address { margin: 0; font: inherit; }
 /* Scrivici: la frase a sinistra, il modulo a destra dove nelle altre righe c'è la foto */
 .modulo { width: 100%; display: grid; gap: 22px; padding: 0 20.5px 18px; }
 .campo label { display: block; margin-bottom: 6px; color: var(--pieno); font-size: 15px; letter-spacing: .04em; }
-.campo input, .campo textarea { display: block; width: 100%; padding: 12px 14px; border: 1px solid rgba(var(--inchiostro), .3); border-radius: 0; background: var(--fondo); color: var(--pieno); font: inherit; }
+.campo input, .campo textarea { display: block; width: 100%; padding: 12px 14px; border: 1px solid rgba(var(--inchiostro), .55); border-radius: 0; background: var(--fondo); color: var(--pieno); font: inherit; }
 .campo textarea { resize: vertical; min-height: 150px; }
-.campo input:hover, .campo textarea:hover { border-color: rgba(var(--inchiostro), .6); }
+.campo input:hover, .campo textarea:hover { border-color: rgba(var(--inchiostro), .8); }
 .campo input:focus-visible, .campo textarea:focus-visible { border-color: var(--pieno); }
 .modulo .nota { font-size: 15px; }
 .modulo .bottone { margin-top: 0; border: 0; cursor: pointer; font-family: inherit; }
 .modulo .bottone:active { transform: translateY(1px); }
 @media (min-width: 750px) {
-  .scrivici .testo { flex: 0 0 38%; }
-  .modulo { flex: 1 1 0; min-width: 0; padding: 0; max-width: 640px; }
+  /* come la riga di Dove: la frase sul filo sinistro della pagina, il modulo largo quanto la facciata sopra e allineato a lei */
+  .scrivici .testo { padding: 0 63px 63px 0; }
+  .modulo { flex: none; width: calc(var(--alta) * 5 / 3); padding: 0; }
 }
 
 /* Entrata: i blocchi salgono di 18px in 600 ms quando entrano nello schermo */
@@ -282,26 +284,42 @@ h1, h2, p, address { margin: 0; font: inherit; }
 @media (min-width: 750px) and (max-width: 989px) {
   body { font-size: 17px; line-height: 28px; }
   .testo { padding: 0 0 54px 27px; }
-  .inversa .testo { padding: 0 27px 54px 0; }
+  .inversa .testo, .scrivici .testo { padding: 0 27px 54px 0; }
   .colonna { padding-left: 27px; }
 }
 @media (min-width: 990px) {
   .testa-dentro { grid-template-areas: "marchio voci icone"; grid-template-columns: auto auto 1fr; column-gap: 18px; padding: 20px 45px 8px; }
   .marchio { justify-self: start; margin-left: -6.75px; }
   .voci { display: block; }
-  .lati .lingua { display: block; padding: 13px 10.8px; font-size: 14px; line-height: 18px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
-  .lati .lingua:hover { text-decoration: underline; text-underline-offset: 4px; }
+  #negozio, #dove, #orari, #scrivici { scroll-margin-top: 140px; }
   .frase { font-size: clamp(28px, 4.4vw - 16px, 40px); }
   :root { --alta: min(440px, 30vw); }
   .apri-menu, .cassetto, .velo { display: none; }
-  .chiama { width: auto; gap: 10px; margin-right: 0; padding: 0 2px; font-size: 17px; letter-spacing: .04em; }
-  .numero { display: inline; }
-  .chiama:hover .numero { text-decoration: underline; text-underline-offset: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sale.fuori { opacity: 1; transform: none; }
   .sale.dentro { animation: none; }
   .testa.anima, .cassetto, .icona svg, .bottone::after { transition: none; }
+}
+
+/* Disposizione C (scelta da Luca il 16/12): le tre foto una accanto all'altra, ognuna con la sua frase sotto;
+   sul telefono restano una sotto l'altra. Gli orari stanno accanto alla facciata, sotto il bottone, e il piede tiene solo email e Instagram. */
+.fila .foto img { width: 100%; height: auto; }
+.quando { margin-top: 36px; }
+.quando p + p { margin-top: 4px; }
+.quando .adesso { margin-bottom: 10px; font-style: italic; }
+.quando .oggi { color: var(--pieno); font-weight: 500; }
+.quando p { text-wrap: pretty; }
+@media (min-width: 750px) {
+  .fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 27px; }
+  .fila .testo { padding: 22px 0 0; }
+  .fila .frase { font-size: clamp(19px, 2vw, 28px); }
+  .piede .colonna { padding-left: 0; display: grid; grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 90px; justify-content: start; }
+  .piede h2.dopo { margin-top: 0; }
+}
+@media (min-width: 990px) {
+  .fila { gap: 45px; }
+  #dove { margin-top: 36px; }
 }
 </style>
 <meta name="robots" content="noindex">
@@ -313,7 +331,6 @@ h1, h2, p, address { margin: 0; font: inherit; }
 <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M1.5 114V50A48.5 48.5 0 0 1 98.5 50V114"/><path stroke-width="1.65" d="M8.5 114V50A41.5 41.5 0 0 1 91.5 50V114"/></g>
 <path transform="translate(50 73) scale(.76) translate(-50 -50)" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7.1 78C7.8 73.4 14.7 74.4 14 79C13.9 80.4 13.1 81.5 13.3 82.9C13.2 83.7 14.3 84.3 14.9 84.4C17.1 84.7 19.5 83.8 20.9 82.1C28.4 73.2 34.6 63.3 41.1 53.7C49.4 41.5 57.8 29.3 64.7 16.2C65.9 14 67 11.8 69.8 12C72.6 12.2 74 15.1 73.1 17.6C71.2 22.8 70.4 28.2 68.4 33.4C66.6 38.1 64.9 43 62.5 47.5C59.9 52.5 57.4 57.5 54.5 62.4C52.3 66.3 49.6 69.8 47.2 73.6C45.5 76.1 44.3 79 43.4 81.8C42.9 82.9 44.6 83.2 45.3 83.2C47 83.4 48.8 80.6 49.5 79.3C60.8 60 72.8 41.1 83.7 21.5C85 19 85.5 16 89 16C92.3 16 93.6 19.7 92.5 22.4C90.7 27.1 89 31.8 87.4 36.5C85.4 42.3 83.5 48.2 81.1 53.9C79.3 58.3 77.1 62.4 75.4 66.8C74.1 70.2 72.5 73.6 71.9 77.3C71.6 79 71.8 81.3 73 82.6C73.7 83.3 74.7 83.9 75.6 83.8C76.7 83.8 78.1 82.5 78.3 81.4C78.5 80.6 79 78.2 77.7 77.9C76.9 77.6 75.8 78.8 75.2 79.2C73 80.2 71.5 76.9 73.6 75.9C75.4 75.1 76.5 73.8 78.7 74.4C82.1 75.3 82.2 79.1 81.7 82C81.2 84.5 78.8 87 76.4 87.6C74.3 88.1 71.9 87.3 70.2 86C67.5 83.9 66.6 80.2 66.5 77C66.4 72.8 67.1 68.6 68 64.5C69.1 59.7 70.9 55 72.9 50.4C75.3 44.7 78.9 39.5 82 34C84.4 29.7 87.9 26 89.8 21.3C90.1 20.6 90.1 19 89 19C87.3 19 86.9 21.8 86.3 22.9C75.4 42.5 63.4 61.4 52.2 80.9C50.8 83.3 48.4 86.5 45.3 86.6C42.2 86.6 39.3 84.5 39.6 81.2C39.7 77.7 39.7 74 40.8 70.7C42.3 66.3 44.1 62.1 46 57.9C48.4 52.8 51.2 47.9 53.8 42.9C56.2 38.4 59.3 34.4 62 30.1C64.9 25.7 68.5 21.6 70.3 16.6C70.5 16 70.4 15.1 69.6 15C68.3 14.9 67.8 16.7 67.4 17.6C60.4 30.8 53.2 43.9 44.9 56.3C38.3 66 30.8 75.1 23.2 84.1C21.2 86.6 17.8 88.2 14.6 88C12.5 87.9 10.4 86.4 9.4 84.5C8.3 82.5 6.8 80.5 7.1 78ZM77 77.7C77 79.4 75.7 80.7 74 80.7C72.4 80.7 71 79.4 71 77.7C71 76.1 72.4 74.7 74 74.7C75.7 74.7 77 76.1 77 77.7Z"/>
 </symbol>
-<symbol id="i-tel" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M5.2 2.8h2.6l1.4 3.8-1.9 1.2a9.6 9.6 0 0 0 4.9 4.9l1.2-1.9 3.8 1.4v2.6a1.8 1.8 0 0 1-1.8 1.8A13.6 13.6 0 0 1 3.4 4.6a1.8 1.8 0 0 1 1.8-1.8z"/></symbol>
 </defs></svg>
 
 <a class="salta" href="#contenuto">Vai al contenuto</a>
@@ -341,7 +358,6 @@ h1, h2, p, address { margin: 0; font: inherit; }
     </nav>
     <div class="lati">
       <a class="lingua" href="en/" hreflang="en" lang="en">English</a>
-      <a class="chiama icona" href="tel:+39012484713" aria-label="Chiama 0124 84713"><svg aria-hidden="true" focusable="false"><use href="#i-tel"/></svg><span class="numero">0124&nbsp;84713</span></a>
     </div>
   </div>
   <div class="velo"></div>
@@ -351,7 +367,6 @@ h1, h2, p, address { margin: 0; font: inherit; }
       <li><a href="#dove">Dove siamo</a></li>
       <li><a href="#orari">Orari</a></li>
       <li><a href="#scrivici">Scrivici</a></li>
-      <li><a class="lingua" href="en/" hreflang="en" lang="en">English</a></li>
     </ul>
   </nav>
 </header>
@@ -359,29 +374,10 @@ h1, h2, p, address { margin: 0; font: inherit; }
 <main id="contenuto">
   <section class="riga sale" id="negozio" aria-labelledby="t-negozio">
     <h2 class="vh" id="t-negozio">Il negozio</h2>
-    <div class="griglia">
-      <figure class="foto media"><img src="../foto/atelier-volta-45-720.webp" srcset="../foto/atelier-volta-45-720.webp 720w, ../foto/atelier-volta-45-1440.webp 1440w" sizes="(min-width: 990px) min(352px, 24vw), (min-width: 750px) 21.2vw, calc(100vw - 27px)" width="1440" height="1800" fetchpriority="high" alt="La volta di mattoni del negozio vista dal basso, attraversata da una fascia di mattoni più scuri e da una striscia di luce"></figure>
-      <div class="testo">
-        <p class="frase"><span>Ottica Micheletto</span> <span>è un negozio di famiglia</span> <span>sotto una volta di mattoni,</span> <span>aperto dal 2001.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="riga inversa sale" aria-label="L'esame della vista">
-    <div class="griglia">
-      <figure class="foto media"><img src="../foto/atelier-poltrona-nero-720.webp" srcset="../foto/atelier-poltrona-nero-720.webp 720w, ../foto/atelier-poltrona-nero-1440.webp 1440w" sizes="(min-width: 990px) min(352px, 24vw), (min-width: 750px) 21.2vw, calc(100vw - 27px)" width="1440" height="1800" loading="lazy" decoding="async" alt="La sala dell'esame della vista, con la poltrona blu davanti alle veneziane, il forottero sul suo braccio e il banco degli strumenti"></figure>
-      <div class="testo">
-        <p class="frase"><span>Esame della vista.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="riga sale" aria-label="Gli occhiali">
-    <div class="griglia">
-      <figure class="foto piccola"><img src="../foto/atelier-montature-11-720.webp" srcset="../foto/atelier-montature-11-720.webp 720w, ../foto/atelier-montature-11-873.webp 873w" sizes="(min-width: 990px) min(352px, 24vw), (min-width: 750px) 21.2vw, calc(100vw - 27px)" width="873" height="1091" loading="lazy" decoding="async" alt="Una vetrinetta di legno chiaro appesa al muro, con le montature in fila illuminate dall'alto"></figure>
-      <div class="testo">
-        <p class="frase"><span>Occhiali da vista</span> <span>e da sole.</span></p>
-      </div>
+    <div class="fila">
+      <div class="pezzo"><figure class="foto media"><img src="../foto/atelier-volta-45-720.webp" srcset="../foto/atelier-volta-45-720.webp 720w, ../foto/atelier-volta-45-1440.webp 1440w" sizes="(min-width: 990px) min(352px, 24vw), (min-width: 750px) 21.2vw, calc(100vw - 27px)" width="1440" height="1800" fetchpriority="high" alt="La volta di mattoni del negozio vista dal basso, attraversata da una fascia di mattoni più scuri e da una striscia di luce"></figure><div class="testo"><p class="frase"><span>Ottica Micheletto</span> <span>è un negozio di famiglia</span> <span>sotto una volta di mattoni,</span> <span>aperto dal 2001.</span></p></div></div>
+      <div class="pezzo"><figure class="foto media"><img src="../foto/atelier-poltrona-nero-720.webp" srcset="../foto/atelier-poltrona-nero-720.webp 720w, ../foto/atelier-poltrona-nero-1440.webp 1440w" sizes="(min-width: 990px) min(352px, 24vw), (min-width: 750px) 21.2vw, calc(100vw - 27px)" width="1440" height="1800" loading="lazy" decoding="async" alt="La sala dell'esame della vista, con la poltrona blu davanti alle veneziane, il forottero sul suo braccio e il banco degli strumenti"></figure><div class="testo"><p class="frase"><span>Esame della vista.</span></p></div></div>
+      <div class="pezzo"><figure class="foto piccola"><img src="../foto/atelier-montature-11-720.webp" srcset="../foto/atelier-montature-11-720.webp 720w, ../foto/atelier-montature-11-873.webp 873w" sizes="(min-width: 990px) min(352px, 24vw), (min-width: 750px) 21.2vw, calc(100vw - 27px)" width="873" height="1091" loading="lazy" decoding="async" alt="Una vetrinetta di legno chiaro appesa al muro, con le montature in fila illuminate dall'alto"></figure><div class="testo"><p class="frase"><span>Occhiali da vista</span> <span>e da sole.</span></p></div></div>
     </div>
   </section>
 
@@ -404,6 +400,13 @@ h1, h2, p, address { margin: 0; font: inherit; }
         <address class="frase">Via Caviglione 39<br>10085 Pont Canavese (TO)</address>
         <p>Dove cominciano le valli Orco e Soana.</p>
         <a class="bottone" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&amp;destination_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE">Come arrivare</a>
+        <div class="quando" id="orari">
+          <h2 class="vh">Orari</h2>
+          <p class="adesso" data-stato hidden></p>
+          <p data-giorni="1">Lunedì dalle 15 alle 19</p>
+          <p data-giorni="23456">Da martedì a sabato <span class="unito">dalle 9.30 alle 12.30</span> e <span class="unito">dalle 15 alle 19</span></p>
+          <p data-giorni="0">Domenica chiuso</p>
+        </div>
       </div>
     </div>
   </section>
@@ -417,8 +420,7 @@ h1, h2, p, address { margin: 0; font: inherit; }
       <form class="modulo" id="modulo" action="mailto:info@otticamicheletto.com" method="post" enctype="text/plain">
         <p class="campo"><label for="m-nome">Nome</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></p>
         <p class="campo"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></p>
-        <p class="campo"><label for="m-messaggio">Messaggio</label><textarea id="m-messaggio" name="messaggio" rows="5" maxlength="1500" required></textarea></p>
-        <p class="nota">Usiamo nome ed email solo per risponderti.</p>
+        <p class="campo"><label for="m-messaggio">Messaggio</label><textarea id="m-messaggio" name="messaggio" rows="5" maxlength="1200" required></textarea></p>
         <p><button class="bottone" type="submit">Prepara l'email</button></p>
         <p class="nota" id="m-esito" role="status"></p>
       </form>
@@ -429,15 +431,10 @@ h1, h2, p, address { margin: 0; font: inherit; }
 <footer class="piede">
   <div class="piede-alto">
     <div class="colonne">
-      <div class="orari sale" id="orari" style="--ordine:1">
-        <h2>Orari</h2>
-        <p class="adesso" data-stato hidden></p>
-        <p data-giorni="1">Lunedì dalle 15 alle 19</p>
-        <p data-giorni="23456">Da martedì a sabato dalle 9.30 alle 12.30 e dalle 15 alle 19</p>
-        <p data-giorni="0">Domenica chiuso</p>
-      </div>
       <div class="colonna sale" style="--ordine:2">
-        <h2>Email</h2>
+        <h2>Telefono</h2>
+        <a class="social" href="tel:+39012484713">+39&nbsp;0124&nbsp;84713</a>
+        <h2 class="dopo">Email</h2>
         <a class="social" href="mailto:info@otticamicheletto.com">info@otticamicheletto.com</a>
         <h2 class="dopo">Instagram</h2>
         <a class="social" href="https://www.instagram.com/otticamicheletto/">@otticamicheletto</a>
@@ -445,8 +442,8 @@ h1, h2, p, address { margin: 0; font: inherit; }
     </div>
   </div>
   <div class="piede-basso sale">
-    <p>© 2026 Ottica Micheletto</p>
-    <p><a class="lingua" href="en/" hreflang="en" lang="en">English</a></p>
+    <p>© 2026 Ottica Micheletto, P.&nbsp;IVA&nbsp;08426510015</p>
+    <p><a href="../privacy/">Privacy</a></p>
   </div>
 </footer>
 
@@ -459,9 +456,9 @@ h1, h2, p, address { margin: 0; font: inherit; }
     e.preventDefault();
     if (!f.reportValidity()) return;
     const d = new FormData(f);
-    const corpo = `${d.get('messaggio')}\r\n\r\n${d.get('nome')}\r\n${d.get('email')}`;
+    const corpo = `${d.get('messaggio').replace(/\r?\n/g, '\r\n')}\r\n\r\n${d.get('nome')}\r\n${d.get('email')}`;
     location.href = 'mailto:info@otticamicheletto.com?subject=' + encodeURIComponent('Messaggio dal sito') + '&body=' + encodeURIComponent(corpo);
-    document.getElementById('m-esito').innerHTML = 'Se il programma di posta non si è aperto, scrivici a <a href="mailto:info@otticamicheletto.com">info@otticamicheletto.com</a> o chiamaci allo <a href="tel:+39012484713">0124&nbsp;84713</a>.';
+    document.getElementById('m-esito').innerHTML = 'Se il programma di posta non si è aperto, scrivici a <a href="mailto:info@otticamicheletto.com">info@otticamicheletto.com</a> o chiamaci al <a href="tel:+39012484713">+39&nbsp;0124&nbsp;84713</a>.';
   });
 }
 </script>
@@ -490,7 +487,7 @@ h1, h2, p, address { margin: 0; font: inherit; }
     if (si) testa.style.setProperty('--sotto', testa.getBoundingClientRect().bottom + 'px');
     dietro.forEach(el => el.inert = si); // con il cassetto aperto il tasto Tab resta nel menu e nella testa
     testa.classList.toggle('aperto', si);
-    document.body.classList.toggle('fermo', si);
+    document.documentElement.classList.toggle('fermo', si);
     bott.setAttribute('aria-expanded', si);
     bott.setAttribute('aria-label', si ? 'Chiudi il menu' : 'Apri il menu');
     if (si) cassetto.querySelector('a').focus({ preventScroll: true });
@@ -499,6 +496,8 @@ h1, h2, p, address { margin: 0; font: inherit; }
   cassetto.addEventListener('click', e => { if (e.target.closest('a')) apri(false); });
   testa.querySelector('.velo').addEventListener('click', () => apri(false));
   addEventListener('keydown', e => { if (e.key === 'Escape' && testa.classList.contains('aperto')) { apri(false); bott.focus(); } });
+  // se il tablet si gira e la pagina passa alla testata del computer, il cassetto si chiude e la pagina torna cliccabile
+  matchMedia('(min-width: 990px)').addEventListener('change', e => { if (e.matches && testa.classList.contains('aperto')) apri(false); });
 
   // Entrata dei blocchi; senza script o con il movimento ridotto restano fermi e visibili
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

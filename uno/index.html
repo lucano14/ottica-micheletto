@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ottica Micheletto</title>
-<meta name="description" content="Ottico e ortottista in via Caviglione 39 a Pont Canavese dal 2001. Esame della vista, occhiali da vista e da sole. Telefono 0124 84713.">
+<meta name="description" content="Ottico e ortottista in via Caviglione 39 a Pont Canavese dal 2001. Esame della vista, occhiali da vista e da sole. Telefono +39 0124 84713.">
 <meta name="theme-color" content="#FBFAF5">
 <link rel="icon" href="../marchio/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="../marchio/favicon-arco.svg" type="image/svg+xml">
@@ -166,7 +166,7 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 [data-testa="d"] .nome>.stato{max-width:14em;font-size:clamp(1.5rem,2.05vw,2rem);line-height:1.4;letter-spacing:-.014em;color:var(--sumi)}
 @media (min-width:761px){
   /* il telefono sta in alto a destra, dove lo si cerca per abitudine */
-  [data-testa="a"] .azioni{grid-column:7/12;justify-self:end}
+  [data-testa="a"] .azioni{display:none}
   [data-testa="a"] .azioni a+a,[data-testa="a"] .voce{display:none}
   [data-testa="b"] .azioni,[data-testa="e"] .azioni{display:none}
   [data-testa="b"] .nome>.stato{grid-column:7/12;justify-self:end;max-width:none}
@@ -205,6 +205,7 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .orari{grid-column:1/6}
 .dove{grid-column:7/12}
 .orari .stato{max-width:14em}
+.unito{white-space:nowrap}
 .settimana{margin-top:.8em;font-size:16px;line-height:1.5;color:var(--keshi)}
 .settimana div{display:grid;grid-template-columns:11em minmax(0,1fr)}
 .settimana div+div{margin-top:.3em}
@@ -219,7 +220,7 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .invito{grid-column:1/6}
 .modulo{grid-column:7/12;display:grid;gap:1.4rem}
 .campo label{display:block;font-size:16px;font-weight:500;line-height:1.5;margin-bottom:.3rem}
-.campo input,.campo textarea{display:block;width:100%;padding:.55rem 0;border:0;border-bottom:1px solid #A39D93;border-radius:0;background:transparent;color:var(--sumi);font:inherit;line-height:1.5}
+.campo input,.campo textarea{display:block;width:100%;padding:.55rem 0;border:0;border-bottom:1px solid #8F897F;border-radius:0;background:transparent;color:var(--sumi);font:inherit;line-height:1.5}
 .campo textarea{resize:vertical;min-height:7.5rem}
 .campo input:hover,.campo textarea:hover{border-bottom-color:var(--sumi)}
 .campo input:focus-visible,.campo textarea:focus-visible{outline:2px solid var(--sumi);outline-offset:4px;border-bottom-color:var(--sumi)}
@@ -236,8 +237,12 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
 .firma p{font:500 22px/1.2 var(--serif);color:var(--sumi);text-wrap:balance}
 /* Instagram sta nel piede, dove di solito si cercano i social, con icona e nome scritto */
 .recapiti{grid-column:7/13;justify-self:end;display:flex;flex-wrap:wrap;justify-content:end;gap:.8rem 2.4em}
-.social,.mail{display:flex;align-items:center;gap:.6em;font-size:16px;font-weight:500;color:var(--sumi);text-decoration-color:var(--sumi)}
-.social svg,.mail svg{flex:none;width:22px;height:22px}
+.social,.mail,.tel{display:flex;align-items:center;gap:.6em;font-size:16px;font-weight:500;color:var(--sumi);text-decoration-color:var(--sumi)}
+.legale{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem}
+.legale .link{display:flex;flex-wrap:wrap;gap:.4rem 1.6em}
+.legale a,.legale button{color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:.2em}
+.legale button{padding:0;border:0;background:none;font:inherit;cursor:pointer}
+.social svg,.mail svg,.tel svg{flex:none;width:22px;height:22px}
 
 /* recensioni: un box che manda alla scheda Google del negozio, per leggerle e per lasciarne una; nascosto finché non si decide (si vede con ?recensioni) */
 .recensioni{padding:var(--binario) var(--lato) 0}
@@ -246,13 +251,22 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
 .riquadro .vie{margin-top:0;flex-wrap:wrap;gap:.8rem 2.4em}
 .riquadro .vie a{white-space:nowrap}
 
-/* mappa fissa sotto l'indirizzo: un'immagine sola salvata nel sito (dati © OpenStreetMap), niente di Google finché non la si tocca. */
-.mappa{position:relative;display:block;margin-top:2rem;aspect-ratio:4/3;max-width:34rem;background:#EFEBE2;overflow:hidden;text-decoration:none}
-.tessere{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.spillo{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--bordeaux);box-shadow:0 0 0 4px var(--carta)}
-.targa{position:absolute;left:50%;top:50%;margin:-.8rem 0 0 1rem;padding:.15rem .55rem;background:var(--carta);color:var(--sumi);font-size:13px;font-weight:500;line-height:1.5;white-space:nowrap}
-.mappa:hover .targa{text-decoration:underline 1px;text-underline-offset:.25em}
-.osm{margin-top:.5rem;font-size:12px;line-height:1.5;color:var(--keshi)}
+/* mappa di Google sotto l'indirizzo, come nella maggior parte dei siti; si carica solo dopo il sì nel banner o nel riquadro */
+.mappa{margin-top:2rem;aspect-ratio:4/3;max-width:34rem;background:#E8E4DA}
+.mappa iframe{display:block;width:100%;height:100%;border:0}
+.senza{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:1.1rem;padding:1.6rem;font-size:15px;line-height:1.5;color:var(--keshi)}
+.senza[hidden]{display:none}
+
+/* scelta sui cookie: resta finché non si sceglie, Rifiuta e Accetta con lo stesso peso */
+.consenso{position:fixed;z-index:20;left:var(--lato);bottom:var(--lato);max-width:27rem;padding:1.4rem 1.5rem 1.5rem;background:var(--carta);border:1px solid var(--filetto);box-shadow:0 8px 30px rgba(39,34,31,.12);font-size:15px;line-height:1.5;color:var(--sumi)}
+.consenso a{color:inherit;text-decoration-color:currentColor;text-underline-offset:.2em}
+.consenso .scelte{display:flex;gap:.8rem;margin-top:1.1rem}
+.nome{min-height:calc(100svh - var(--banner, 0px))}
+body{padding-bottom:var(--banner, 0px)}
+.consenso button,.senza button{flex:1;min-height:44px;padding:0 1.4em;border:1px solid var(--sumi);border-radius:0;background:transparent;color:var(--sumi);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
+.senza button{flex:none}
+.consenso button:hover,.senza button:hover{background:var(--sumi);color:var(--carta)}
+.consenso button:active,.senza button:active{transform:translateY(1px)}
 
 /* movimento legato allo scorrimento, solo se il browser lo sa fare */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
@@ -281,9 +295,9 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
 
 /* telefono */
 @media (max-width:760px){
-  :root{--lato:20px;--binario:12vh;--piede:10rem;--barra:60px}
-  body{font-size:17px;padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
-  .schermo{grid-template-columns:repeat(6,minmax(0,1fr));min-height:calc(100svh - var(--barra));padding-bottom:10vh}
+  :root{--lato:20px;--binario:12vh;--piede:10rem}
+  body{font-size:17px}
+  .schermo{grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:10vh}
   .frase{font-size:1.4rem;line-height:1.42}
   .nome{grid-template-rows:auto auto auto 1fr auto;padding-top:24px;padding-bottom:3vh}
   .nome .segno{grid-column:1/-1;margin-bottom:var(--binario)}
@@ -292,24 +306,22 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
   .cosa{grid-column:1/-1;grid-row:2;font-size:1.4rem;line-height:1.42;letter-spacing:-.014em}
   .nome>.stato{grid-column:1/-1;grid-row:3;margin-top:1em;max-width:none}
   h1{grid-row:5}
-  .azioni{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--carta);border-top:1px solid var(--filetto);padding-bottom:env(safe-area-inset-bottom);font-size:15px;line-height:1.25}
-  .azioni a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;padding:.4rem .3rem;text-align:center;text-decoration:none}
-  .azioni a+a{border-left:1px solid var(--filetto)}
-  .solo-grande{display:none}
+  .azioni{display:none}
   .servizi{left:var(--lato);font-size:1.8rem}
   .arco{inset:calc(var(--binario) + 9.4rem) var(--lato) 0}
   .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario) - 9.4rem);width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario) + 9.4rem);transform-origin:50% 100%}
-  .contatti{min-height:calc(100svh - var(--barra) - var(--piede))}
   .orari,.dove{grid-column:1/-1}
   .dove{margin-top:4.5rem}
-  .settimana div{grid-template-columns:10em minmax(0,1fr)}
   footer{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:1.4rem}
+  .consenso{right:var(--lato);bottom:12px;max-width:none;padding:1.2rem 1.2rem 1.3rem}
   .firma,.recapiti{grid-column:1/-1;justify-self:start}
   .recapiti{flex-direction:column;justify-content:start}
   .caselle{grid-template-columns:minmax(0,1fr)}
   .firma .segno svg{height:56px}
   .firma p{font-size:20px}
 }
+/* orari: dove la colonna è stretta il giorno va sopra le ore, così le fasce non escono e non vanno a capo (dopo le regole del telefono, che altrimenti la coprono) */
+@media (max-width:1000px){.settimana div{grid-template-columns:minmax(0,1fr)}.settimana div+div{margin-top:.7em}}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -321,17 +333,22 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
 </symbol>
 </defs></svg>
 
+<div class="consenso" id="consenso" role="region" aria-label="Scelta sui cookie" hidden>
+  <p>In questa pagina c'è una mappa di Google. Se la accetti, Google riceve il tuo indirizzo IP e può usare i suoi cookie. Ne parliamo nella pagina <a href="../privacy/">Privacy</a>.</p>
+  <p class="scelte"><button type="button" data-mappa="no">Rifiuta</button><button type="button" data-mappa="si">Accetta</button></p>
+</div>
+
 <header class="schermo nome">
   <span class="segno" aria-hidden="true"><svg viewBox="0 0 100 114" focusable="false"><use href="#marchio"/></svg></span>
   <p class="cosa">Ottico e ortottista<br>a Pont Canavese.</p>
   <p class="stato" data-stato hidden></p>
   <nav class="azioni" aria-label="Contatti rapidi">
-    <a href="tel:+39012484713"><span class="voce">Chiama</span> <span class="solo-grande">0124&nbsp;84713</span></a>
+    <a href="tel:+39012484713"><span class="voce">Chiama</span> <span class="solo-grande">+39&nbsp;0124&nbsp;84713</span></a>
     <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&amp;destination_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE">Come arrivare</a>
   </nav>
   <a class="lingua" href="en/" hreflang="en" lang="en">English</a>
   <h1><span class="ottica">Ottica</span> <span class="micheletto">Michelett<span class="occhio">o<span class="pupilla" aria-hidden="true"></span></span></span></h1>
-  <p class="sotto"><span>Via Caviglione 39, Pont Canavese</span> <span class="stato" data-stato></span> <a href="tel:+39012484713">0124&nbsp;84713</a></p>
+  <p class="sotto"><span>Via Caviglione 39, Pont Canavese</span> <span class="stato" data-stato></span> <a href="tel:+39012484713">+39&nbsp;0124&nbsp;84713</a></p>
 </header>
 
 <main>
@@ -343,7 +360,10 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
         <li>Occhiali da vista e da sole</li>
       </ul>
       <div class="arco"><div class="dentro">
-        <img src="../foto/volta-mattoni-1200.webp" width="1200" height="704" alt="La volta di mattoni a vista del negozio, vista da sotto">
+        <picture>
+          <source media="(max-width: 760px)" srcset="../foto/volta-tel-760.webp 760w, ../foto/volta-tel-1080.webp 1080w" sizes="105vw">
+          <img src="../foto/volta-1600.webp" srcset="../foto/volta-1600.webp 1600w, ../foto/volta-2800.webp 2800w" sizes="max(101vw, 160vh)" width="2800" height="1750" alt="La volta di mattoni a vista del negozio, vista da sotto">
+        </picture>
         <ul class="servizi" aria-hidden="true">
           <li>Esame della vista</li>
           <li>Occhiali da vista e da sole</li>
@@ -369,8 +389,8 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
       <!-- la frase fissa resta solo se lo script non parte -->
       <p class="frase stato" data-stato>Aperti dal lunedì pomeriggio al sabato.</p>
       <dl class="settimana">
-        <div data-giorni="1"><dt>Lunedì</dt><dd>dalle 15 alle 19</dd></div>
-        <div data-giorni="23456"><dt>Da martedì a sabato</dt><dd>dalle 9.30 alle 12.30 e dalle 15 alle 19</dd></div>
+        <div data-giorni="1"><dt>Lunedì</dt><dd><span class="unito">dalle 15 alle 19</span></dd></div>
+        <div data-giorni="23456"><dt>Da martedì a sabato</dt><dd><span class="unito">dalle 9.30 alle 12.30</span> e <span class="unito">dalle 15 alle 19</span></dd></div>
         <div data-giorni="0"><dt>Domenica</dt><dd>chiuso</dd></div>
       </dl>
     </div>
@@ -378,12 +398,9 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
       <h2>Dove</h2>
       <address class="frase">Via Caviglione 39<br>10085<br>Pont Canavese (TO)</address>
       <p class="valli">Dal 2001, dove cominciano le valli Orco e Soana.</p>
-      <a class="mappa" href="https://www.google.com/maps/search/?api=1&amp;query=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&amp;query_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE" aria-label="La mappa del negozio, si apre su Google Maps">
-        <img class="tessere" src="../foto/mappa-pont-640.webp" srcset="../foto/mappa-pont-640.webp 640w, ../foto/mappa-pont-1280.webp 1280w" sizes="(min-width: 600px) 34rem, 100vw" alt="" width="640" height="480" loading="lazy">
-        <span class="spillo" aria-hidden="true"></span>
-        <span class="targa" aria-hidden="true">Ottica Micheletto</span>
-      </a>
-      <p class="osm">Mappa di <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+      <div class="mappa" data-src="https://www.google.com/maps?q=Via+Caviglione+39,+10085+Pont+Canavese+TO&amp;z=17&amp;hl=it&amp;output=embed" data-titolo="Il negozio sulla mappa di Google">
+        <div class="senza"><p>La mappa di Google si vede solo se accetti i suoi cookie.</p><button type="button" data-mappa="si" hidden>Mostra la mappa</button></div>
+      </div>
       <p class="vie">
         <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&amp;destination_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE">Come arrivare</a>
       </p>
@@ -398,8 +415,7 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
     <form class="modulo" id="modulo" action="mailto:info@otticamicheletto.com" method="post" enctype="text/plain">
       <p class="campo"><label for="m-nome">Nome</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></p>
       <p class="campo"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></p>
-      <p class="campo"><label for="m-messaggio">Messaggio</label><textarea id="m-messaggio" name="messaggio" rows="5" maxlength="1500" required></textarea></p>
-      <p class="nota">Usiamo nome ed email solo per risponderti.</p>
+      <p class="campo"><label for="m-messaggio">Messaggio</label><textarea id="m-messaggio" name="messaggio" rows="5" maxlength="1200" required></textarea></p>
       <p><button type="submit">Prepara l'email</button></p>
       <p class="nota" id="m-esito" role="status"></p>
     </form>
@@ -412,9 +428,11 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
     <p>Ottica Micheletto, Pont Canavese</p>
   </div>
   <p class="recapiti">
+  <a class="tel" href="tel:+39012484713"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 2.8h2.6l1.4 3.8-1.9 1.2a9.6 9.6 0 0 0 4.9 4.9l1.2-1.9 3.8 1.4v2.6a1.8 1.8 0 0 1-1.8 1.8A13.6 13.6 0 0 1 3.4 4.6a1.8 1.8 0 0 1 1.8-1.8z"/></svg>+39&nbsp;0124&nbsp;84713</a>
   <a class="mail" href="mailto:info@otticamicheletto.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 7 12 13l8.2-6"/></svg>info@otticamicheletto.com</a>
   <a class="social" href="https://www.instagram.com/otticamicheletto/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Seguici su Instagram</a>
   </p>
+  <div class="legale"><p>© 2026 Ottica Micheletto, P.&nbsp;IVA&nbsp;08426510015</p><p class="link"><a href="../privacy/">Privacy</a><button type="button" class="preferenze" hidden>Preferenze cookie</button></p></div>
 </footer>
 
 <script>
@@ -425,10 +443,50 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
     e.preventDefault();
     if (!f.reportValidity()) return;
     const d = new FormData(f);
-    const corpo = `${d.get('messaggio')}\r\n\r\n${d.get('nome')}\r\n${d.get('email')}`;
+    const corpo = `${d.get('messaggio').replace(/\r?\n/g, '\r\n')}\r\n\r\n${d.get('nome')}\r\n${d.get('email')}`;
     location.href = 'mailto:info@otticamicheletto.com?subject=' + encodeURIComponent('Messaggio dal sito') + '&body=' + encodeURIComponent(corpo);
-    document.getElementById('m-esito').innerHTML = 'Se il programma di posta non si è aperto, scrivici a <a href="mailto:info@otticamicheletto.com">info@otticamicheletto.com</a> o chiamaci allo <a href="tel:+39012484713">0124&nbsp;84713</a>.';
+    document.getElementById('m-esito').innerHTML = 'Se il programma di posta non si è aperto, scrivici a <a href="mailto:info@otticamicheletto.com">info@otticamicheletto.com</a> o chiamaci al <a href="tel:+39012484713">+39&nbsp;0124&nbsp;84713</a>.';
   });
+}
+</script>
+<script>
+{
+  // Mappa di Google solo dopo un sì: prima la pagina non contatta Google. La scelta resta nel browser sei mesi, poi si richiede, come dicono le linee guida del Garante.
+  const CHIAVE = 'mappa-google', DURATA = 184 * 864e5; // sei mesi pieni anche quando ne contengono tre da 31 giorni
+  const valida = (v, ora) => v && (v.scelta === 'si' || v.scelta === 'no') && ora - v.quando < DURATA ? v.scelta : null;
+  console.assert(valida({ scelta: 'si', quando: 0 }, 1) === 'si' && valida({ scelta: 'no', quando: 0 }, DURATA + 1) === null && valida({ scelta: 'boh', quando: 0 }, 1) === null && valida(null, 0) === null);
+  const banner = document.getElementById('consenso'), mappa = document.querySelector('.mappa'), senza = mappa.querySelector('.senza'), pref = document.querySelector('.preferenze');
+  const carica = () => {
+    if (mappa.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    Object.assign(f, { src: mappa.dataset.src, title: mappa.dataset.titolo, loading: 'lazy' });
+    const aveva = senza.contains(document.activeElement);
+    senza.hidden = true;
+    mappa.append(f);
+    if (aveva) f.focus({ preventScroll: true });
+  };
+  // il banner tiene libero il suo spazio in fondo, così non copre il nome all'apertura né il piede in fondo alla pagina
+  const riserva = () => document.documentElement.style.setProperty('--banner', banner.hidden ? '0px' : Math.ceil(innerHeight - banner.getBoundingClientRect().top + 16) + 'px');
+  const mostra = si => { banner.hidden = !si; riserva(); };
+  let daPref = false;
+  const scegli = s => {
+    try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: s, quando: Date.now() })); } catch {}
+    // si torna a Preferenze cookie solo se il banner è stato aperto da lì, e senza far saltare la pagina
+    if (daPref && banner.contains(document.activeElement)) pref.focus({ preventScroll: true });
+    daPref = false;
+    mostra(false);
+    if (s === 'si') carica();
+    else { mappa.querySelector('iframe')?.remove(); senza.hidden = false; }
+  };
+  let scelta = null;
+  try { scelta = valida(JSON.parse(localStorage.getItem(CHIAVE)), Date.now()); if (!scelta) localStorage.removeItem(CHIAVE); } catch {}
+  if (scelta === 'si') carica();
+  else if (!scelta) mostra(true);
+  addEventListener('resize', riserva, { passive: true });
+  senza.querySelector('button').hidden = false;
+  addEventListener('click', e => { const b = e.target.closest('[data-mappa]'); if (b) scegli(b.dataset.mappa); });
+  pref.hidden = false;
+  pref.addEventListener('click', () => { daPref = true; mostra(true); banner.querySelector('button').focus({ preventScroll: true }); });
 }
 </script>
 <script type="module" src="../js/comune.js"></script>

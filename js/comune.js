@@ -57,7 +57,7 @@ function aggiorna() {
   const s = adesso(giorno, minuti, data, T);
   // scrive solo quando la frase cambia, così chi legge con lo screen reader non la risente ogni minuto
   document.querySelectorAll('[data-stato]').forEach(el => { if (el.textContent !== s) el.textContent = s; el.hidden = false; });
-  document.querySelectorAll('[data-giorni]').forEach(el => el.classList.toggle('oggi', el.dataset.giorni.includes(giorno)));
+  document.querySelectorAll('[data-giorni]').forEach(el => el.classList.toggle('oggi', el.dataset.giorni.includes(giorno) && !CHIUSI.includes(data)));
 }
 aggiorna();
 setInterval(aggiorna, 60000);
