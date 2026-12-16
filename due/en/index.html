@@ -357,22 +357,16 @@ body { padding-bottom: var(--banner, 0px); }
   .testa.anima, .cassetto, .icona svg, .bottone::after { transition: none; }
 }
 
-/* Disposizione C (scelta da Luca il 16/12): le tre foto una accanto all'altra, ognuna con la sua frase sotto;
-   sul telefono restano una sotto l'altra. Gli orari stanno accanto alla facciata, sotto il bottone, e il piede tiene solo email e Instagram. */
-.fila .foto img { width: 100%; height: auto; }
+/* Le tre foto del negozio stanno dopo orari e mappa, una per riga, con la frase a sinistra e la foto a destra larga quanto la mappa e il modulo. Gli orari stanno accanto alla facciata, sotto il bottone, e il piede tiene solo email e Instagram. */
 .quando p + p { margin-top: 4px; }
 .quando .adesso { margin-bottom: 10px; font-style: italic; }
 .quando .oggi { color: var(--pieno); font-weight: 500; }
 .quando p { text-wrap: pretty; }
 @media (min-width: 750px) {
-  .fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 27px; }
-  .fila .testo { padding: 22px 0 0; }
-  .fila .frase { font-size: clamp(19px, 2vw, 28px); }
   .piede .colonna { padding-left: 0; display: grid; grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 90px; justify-content: start; }
   .piede h2.dopo { margin-top: 0; }
 }
 @media (min-width: 990px) {
-  .fila { gap: 45px; }
   #dove { margin-top: 36px; }
 }
 </style>
@@ -410,9 +404,9 @@ body { padding-bottom: var(--banner, 0px); }
     </h1>
     <nav class="voci" aria-label="Sections">
       <ul>
-        <li><a href="#negozio"><span>The shop</span></a></li>
         <li><a href="#dove"><span>Find us</span></a></li>
         <li><a href="#orari"><span>Opening hours</span></a></li>
+        <li><a href="#negozio"><span>The shop</span></a></li>
         <li><a href="#scrivici"><span>Write to us</span></a></li>
       </ul>
     </nav>
@@ -423,9 +417,9 @@ body { padding-bottom: var(--banner, 0px); }
   <div class="velo"></div>
   <nav class="cassetto" id="cassetto" aria-label="Sections">
     <ul>
-      <li><a href="#negozio">The shop</a></li>
       <li><a href="#dove">Find us</a></li>
       <li><a href="#orari">Opening hours</a></li>
+      <li><a href="#negozio">The shop</a></li>
       <li><a href="#scrivici">Write to us</a></li>
     </ul>
   </nav>
@@ -440,15 +434,6 @@ body { padding-bottom: var(--banner, 0px); }
       <a class="bottone" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&amp;destination_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE">Get directions</a>
     </div>
   </div>
-
-  <section class="riga sale" id="negozio" aria-labelledby="t-negozio">
-    <h2 class="vh" id="t-negozio">The shop</h2>
-    <div class="fila">
-      <div class="pezzo"><figure class="foto media"><img src="../../foto/atelier-volta-45-720.webp" srcset="../../foto/atelier-volta-45-720.webp 720w, ../../foto/atelier-volta-45-1440.webp 1440w" sizes="(min-width: 990px) min(352px, 24vw), (min-width: 750px) 21.2vw, calc(100vw - 27px)" width="1440" height="1800" fetchpriority="high" alt="The shop's brick vaulted ceiling seen from below, crossed by a band of darker bricks and a strip of light"></figure><div class="testo"><p class="frase"><span>Ottica Micheletto</span> <span>is a family shop</span> <span>under a brick vault,</span> <span>here since 2001.</span></p></div></div>
-      <div class="pezzo"><figure class="foto media"><img src="../../foto/atelier-poltrona-nero-720.webp" srcset="../../foto/atelier-poltrona-nero-720.webp 720w, ../../foto/atelier-poltrona-nero-1440.webp 1440w" sizes="(min-width: 990px) min(352px, 24vw), (min-width: 750px) 21.2vw, calc(100vw - 27px)" width="1440" height="1800" loading="lazy" decoding="async" alt="The eye test room, with the blue chair in front of the venetian blinds, the phoropter on its arm and the instrument bench"></figure><div class="testo"><p class="frase"><span>Eye tests.</span></p></div></div>
-      <div class="pezzo"><figure class="foto piccola"><img src="../../foto/atelier-montature-11-720.webp" srcset="../../foto/atelier-montature-11-720.webp 720w, ../../foto/atelier-montature-11-873.webp 873w" sizes="(min-width: 990px) min(352px, 24vw), (min-width: 750px) 21.2vw, calc(100vw - 27px)" width="873" height="1091" loading="lazy" decoding="async" alt="A light wood display case on the wall, with frames in a row lit from above"></figure><div class="testo"><p class="frase"><span>Glasses</span> <span>and sunglasses.</span></p></div></div>
-    </div>
-  </section>
 
   <section class="riga sale recensioni" id="recensioni" aria-labelledby="t-recensioni" hidden>
     <div class="riquadro">
@@ -482,6 +467,22 @@ body { padding-bottom: var(--banner, 0px); }
         <p data-giorni="0">Closed on Sundays</p>
       </div>
     </div>
+  </section>
+
+  <section id="negozio" aria-labelledby="t-negozio">
+    <h2 class="vh" id="t-negozio">The shop</h2>
+    <div class="riga inversa sale"><div class="griglia">
+      <figure class="foto"><img src="../../foto/riga-volta-1600.webp" srcset="../../foto/riga-volta-800.webp 800w, ../../foto/riga-volta-1600.webp 1600w" sizes="(min-width: 990px) min(733px, 50vw), (min-width: 750px) 44.2vw, calc(100vw - 27px)" width="1600" height="960" loading="lazy" decoding="async" alt="The shop's brick vaulted ceiling with a strip of light, and the sunglasses displays below"></figure>
+      <div class="testo"><p class="frase"><span>Ottica Micheletto</span> <span>is a family shop</span> <span>under a brick vault,</span> <span>here since 2001.</span></p></div>
+    </div></div>
+    <div class="riga inversa sale"><div class="griglia">
+      <figure class="foto"><img src="../../foto/riga-poltrona-1600.webp" srcset="../../foto/riga-poltrona-800.webp 800w, ../../foto/riga-poltrona-1600.webp 1600w" sizes="(min-width: 990px) min(733px, 50vw), (min-width: 750px) 44.2vw, calc(100vw - 27px)" width="1600" height="960" loading="lazy" decoding="async" alt="The eye test room, with the blue chair, the phoropter on its arm and the instruments for testing your eyes"></figure>
+      <div class="testo"><p class="frase"><span>Eye tests</span> <span>and orthoptic checks</span> <span>for children.</span></p></div>
+    </div></div>
+    <div class="riga inversa sale"><div class="griglia">
+      <figure class="foto"><img src="../../foto/riga-montature-1600.webp" srcset="../../foto/riga-montature-800.webp 800w, ../../foto/riga-montature-1600.webp 1600w" sizes="(min-width: 990px) min(733px, 50vw), (min-width: 750px) 44.2vw, calc(100vw - 27px)" width="1600" height="960" loading="lazy" decoding="async" alt="A wall of the shop with a diploma, an old photo of the Albergo Corona Grossa and the wooden display case with the frames"></figure>
+      <div class="testo"><p class="frase"><span>Glasses</span> <span>and sunglasses.</span></p></div>
+    </div></div>
   </section>
 
   <section class="riga sale" id="scrivici" aria-labelledby="t-scrivici">
