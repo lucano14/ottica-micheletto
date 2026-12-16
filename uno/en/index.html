@@ -120,11 +120,11 @@
 :root{
   --carta:#FBFAF5; --sumi:#27221F; --keshi:#524E4D; --filetto:#DAD4C8; --bordeaux:#6B1F2A;
   --serif:"Cormorant", Garamond, serif; --sans:"Inter Tight", system-ui, sans-serif;
-  --lato:8vw; --binario:18vh; --piede:9rem;
+  --lato:8vw; --binario:18vh;
 }
 *{box-sizing:border-box}
 html{background:var(--carta);color:var(--sumi);-webkit-text-size-adjust:100%}
-body{margin:0;font:400 18px/1.7 var(--sans);font-kerning:normal;text-rendering:optimizeLegibility}
+body{margin:0;font:400 16px/1.65 var(--sans);font-kerning:normal;text-rendering:optimizeLegibility}
 h1,h2,p,ul,dl,dd,address{margin:0;padding:0;font:inherit}
 ul{list-style:none}
 ::selection{background:#EDE4CD;color:var(--sumi)}
@@ -142,17 +142,16 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 .frase{font-size:clamp(1.5rem,2.05vw,2rem);line-height:1.4;letter-spacing:-.014em;text-wrap:balance}
 
 /* il nome: in alto una fascia sulla griglia, come una carta intestata, e sotto solo il nome */
-.nome{grid-template-rows:auto 1fr auto;padding-top:0;padding-bottom:4vh;container-type:inline-size}
+.nome{min-height:0;grid-template-rows:auto auto;padding-top:0;padding-bottom:7vh;container-type:inline-size}
 /* la prima riga è una barra: marchio e lingua stanno sul filo, che va da un bordo all'altro dello schermo */
 .nome::before{content:"";grid-column:1/-1;grid-row:1;align-self:stretch;margin:0 calc(-1 * var(--lato));border-bottom:1px solid var(--filetto);pointer-events:none}
-.nome .segno,.lingua{align-self:center;margin:16px 0}
+.nome .segno,.lingua{align-self:center;margin:14px 0}
+.nome .segno svg{height:36px}
 .nome .segno{grid-column:1/3;grid-row:1}
 .vie a,.lingua{text-decoration-color:var(--sumi)}
-.lingua{grid-row:1;grid-column:-2/-1;justify-self:end;font-size:16px;line-height:1.5;font-weight:500}
-h1{grid-column:1/-1;grid-row:3;align-self:end;margin-top:8vh}
-h1 .ottica{display:block;font-size:13px;font-weight:500;line-height:1;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.1em}
-/* il nome sta tutto tra i due margini: è largo 4,05 volte il suo corpo */
-h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--serif);letter-spacing:-.018em;margin-left:-.03em;white-space:nowrap}
+.lingua{grid-row:1;grid-column:-2/-1;justify-self:end;font-size:15px;line-height:1.5;font-weight:500}
+/* il nome su una riga: sul telefono riempie la larghezza (è largo circa 6,6 volte il suo corpo), sul computer ne prende poco più di metà */
+h1{grid-column:1/-1;grid-row:2;margin-top:var(--binario);font:300 min(100cqw / 6.9,max(6.6vw,2.9rem),7.5rem)/1 var(--serif);letter-spacing:-.018em;margin-left:-.03em;white-space:nowrap}
 
 /* la o finale ha la pupilla, che guarda il puntatore */
 .occhio{position:relative}
@@ -160,7 +159,7 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 
 /* la volta: l'unica foto, con i servizi accanto */
 .scena{position:relative;height:100vh;height:100svh;overflow:hidden}
-.servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);max-width:18em;font:400 clamp(1.3rem,1.75vw,1.9rem)/1.35 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
+.servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);max-width:18em;font:400 clamp(1.15rem,1.4vw,1.55rem)/1.4 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
 /* L'arco è una finestra che si ingrandisce. Quello che c'è dentro si rimpicciolisce di altrettanto, quindi foto e scritte restano ferme
    e si scopre solo più foto. Si muovono soltanto due trasformazioni e un'opacità, che il browser anima fuori dal filo principale:
    scorrendo non deve né ricalcolare né ridisegnare niente. */
@@ -176,7 +175,7 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 /* orari, dove e scrivici: tre colonne piccole sulla stessa riga, con i titoli sulla stessa linea */
 .contatti{min-height:0;padding-top:12vh;padding-bottom:8vh;row-gap:3rem;font-size:16px;line-height:1.6}
 .contatti h2{font-size:14px;font-weight:500;line-height:1.5;margin-bottom:.9rem;color:var(--keshi)}
-.contatti .frase{font-size:18px;line-height:1.45;letter-spacing:0;font-weight:500;text-wrap:pretty}
+.contatti .frase{font-size:16px;line-height:1.65;letter-spacing:0;text-wrap:pretty}
 .orari{grid-column:1/5}
 .dove{grid-column:5/9}
 .scrivici{grid-column:9/13}
@@ -202,7 +201,7 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .senza button:hover{text-decoration-color:currentColor}
 
 /* scrivici */
-.modulo{display:grid;gap:1rem;margin-top:1rem}
+.modulo{display:grid;gap:1rem}
 .campo label{display:block;margin-bottom:6px;font-size:14px;font-weight:500;line-height:1.5;color:var(--keshi)}
 .campo input,.campo textarea{display:block;width:100%;padding:.4rem 0;border:0;border-bottom:1px solid #8F897F;border-radius:0;background:transparent;color:var(--sumi);font:inherit;line-height:1.5}
 .campo textarea{resize:vertical;min-height:4.8rem}
@@ -218,10 +217,7 @@ a,button,input,textarea{scroll-margin-bottom:10px}
 
 
 /* piede */
-footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;border-top:1px solid var(--filetto);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem 2.4rem;font-size:13px;line-height:1.6;color:var(--keshi)}
-.firma{display:flex;align-items:center;gap:1.1rem}
-.firma .segno svg{height:70px}
-.firma p{font:500 22px/1.2 var(--serif);color:var(--sumi);text-wrap:balance}
+footer{margin:0 var(--lato);padding:1.6rem 0 2.2rem;border-top:1px solid var(--filetto);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem 2.4rem;font-size:13px;line-height:1.6;color:var(--keshi)}
 /* Instagram sta nel piede, dove di solito si cercano i social, con icona e nome scritto */
 .recapiti{display:flex;gap:.8rem 2.4em;white-space:nowrap}
 .social,.mail,.tel{display:flex;align-items:center;gap:.6em;font-size:16px;font-weight:500;color:var(--sumi);text-decoration-color:var(--sumi)}
@@ -246,7 +242,6 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
 .consenso p{max-width:64ch}
 .consenso a{color:inherit;text-decoration-color:currentColor;text-underline-offset:.2em}
 .consenso .scelte{display:flex;flex:none;gap:.8rem}
-.nome{min-height:calc(100svh - var(--banner, 0px))}
 body{padding-bottom:var(--banner, 0px)}
 .consenso button{min-width:8.5rem;min-height:44px;padding:0 1.4em;border:1px solid var(--sumi);border-radius:0;background:transparent;color:var(--sumi);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
 .consenso button:hover{background:var(--sumi);color:var(--carta)}
@@ -279,15 +274,14 @@ body{padding-bottom:var(--banner, 0px)}
 
 /* volta sul telefono e sui tablet in verticale: la frase sopra e l'arco largo sotto, altrimenti l'arco diventa una striscia stretta e alta */
 @media (max-width:760px),(max-width:1100px) and (orientation:portrait){
-  .servizi{left:var(--lato);font-size:clamp(1.25rem,2.9vw,1.6rem);line-height:1.4}
+  .servizi{left:var(--lato);font-size:clamp(1.15rem,2.5vw,1.4rem);line-height:1.4}
   .arco{inset:calc(var(--binario) + 7rem) var(--lato) 0}
   .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario) - 7rem);width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario) + 7rem);transform-origin:50% 100%}
 }
 
 /* telefono */
 @media (max-width:760px){
-  :root{--lato:20px;--binario:12vh;--piede:10rem}
-  body{font-size:17px}
+  :root{--lato:20px;--binario:12vh}
   .schermo{grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:10vh}
   .frase{font-size:1.4rem;line-height:1.42}
   .nome{padding-bottom:3vh}
@@ -299,8 +293,6 @@ body{padding-bottom:var(--banner, 0px)}
   .consenso{flex-direction:column;align-items:stretch;padding-top:1rem}
   .consenso .scelte button{flex:1}
   .recapiti{flex-direction:column;justify-content:start}
-  .firma .segno svg{height:56px}
-  .firma p{font-size:20px}
 }
 </style>
 <meta name="robots" content="noindex">
@@ -321,7 +313,7 @@ body{padding-bottom:var(--banner, 0px)}
 <header class="schermo nome">
   <span class="segno" aria-hidden="true"><svg viewBox="0 0 100 114" focusable="false"><use href="#marchio"/></svg></span>
   <a class="lingua" href="../" hreflang="it" lang="it">Italiano</a>
-  <h1><span class="ottica">Ottica</span> <span class="micheletto">Michelett<span class="occhio">o<span class="pupilla" aria-hidden="true"></span></span></span></h1>
+  <h1>Ottica Michelett<span class="occhio">o<span class="pupilla" aria-hidden="true"></span></span></h1>
 </header>
 
 <main>
@@ -370,7 +362,6 @@ body{padding-bottom:var(--banner, 0px)}
     </div>
     <div class="scrivici" id="scrivici">
       <h2>Write to us</h2>
-      <p class="frase">For a question or an appointment.</p>
       <form class="modulo" id="modulo" action="mailto:info@otticamicheletto.com" method="post" enctype="text/plain">
         <p class="campo"><label for="m-nome">Name</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></p>
         <p class="campo"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></p>
@@ -383,10 +374,6 @@ body{padding-bottom:var(--banner, 0px)}
 </main>
 
 <footer>
-  <div class="firma">
-    <span class="segno" aria-hidden="true"><svg viewBox="0 0 100 114" focusable="false"><use href="#marchio"/></svg></span>
-    <p>Ottica Micheletto, Pont Canavese</p>
-  </div>
   <p class="recapiti">
   <a class="tel" href="tel:+39012484713"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 2.8h2.6l1.4 3.8-1.9 1.2a9.6 9.6 0 0 0 4.9 4.9l1.2-1.9 3.8 1.4v2.6a1.8 1.8 0 0 1-1.8 1.8A13.6 13.6 0 0 1 3.4 4.6a1.8 1.8 0 0 1 1.8-1.8z"/></svg>+39&nbsp;0124&nbsp;84713</a>
   <a class="mail" href="mailto:info@otticamicheletto.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 7 12 13l8.2-6"/></svg>info@otticamicheletto.com</a>
