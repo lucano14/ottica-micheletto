@@ -34,6 +34,7 @@ if (banner && mappa) {
   if (scelta === 'si') carica();
   else if (!scelta) mostra(true);
   addEventListener('resize', riserva, { passive: true });
+  new ResizeObserver(riserva).observe(banner);
   // con la fascia aperta un campo che finisce sotto di lei sale quanto basta: il browser per i campi di testo mostra solo il cursore
   addEventListener('focusin', e => { if (!banner.hidden && !banner.contains(e.target) && e.target.getBoundingClientRect().bottom + 8 > banner.getBoundingClientRect().top) e.target.scrollIntoView({ block: 'nearest' }); });
   senza.querySelector('button').hidden = false;

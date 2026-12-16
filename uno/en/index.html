@@ -127,13 +127,12 @@ html{background:var(--carta);color:var(--sumi);-webkit-text-size-adjust:100%}
 body{margin:0;font:400 16px/1.65 var(--sans);font-kerning:normal;text-rendering:optimizeLegibility}
 h1,h2,p,ul,dl,dd,address{margin:0;padding:0;font:inherit}
 ul{list-style:none}
-::selection{background:#EDE4CD;color:var(--sumi)}
+::selection{background:#EDE4CD;color:#27221F}
 a{color:inherit;text-decoration:underline 1px;text-underline-offset:.3em;text-decoration-color:#A39D93;transition:text-decoration-color .2s}
 a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--sumi);outline-offset:4px}
 /* con la fascia dei cookie aperta il fuoco da tastiera si ferma sopra di lei */
 html{scroll-padding-bottom:var(--banner, 0px)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .segno{display:block;width:max-content;color:var(--bordeaux)}
 .segno svg{display:block;width:auto;height:46px}
@@ -141,8 +140,8 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 .schermo{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:start;align-items:start;padding:var(--binario) var(--lato) 12vh}
 .frase{font-size:clamp(1.5rem,2.05vw,2rem);line-height:1.4;letter-spacing:-.014em;text-wrap:balance}
 
-/* il nome: in alto una fascia sulla griglia, come una carta intestata, e sotto solo il nome */
-.nome{min-height:0;grid-template-rows:auto auto;padding-top:0;padding-bottom:7vh;container-type:inline-size}
+/* in alto una barra sola, come una carta intestata: marchio e lingua */
+.nome{min-height:0;padding-top:0;padding-bottom:0}
 /* la prima riga è una barra: marchio e lingua stanno sul filo, che va da un bordo all'altro dello schermo */
 .nome::before{content:"";grid-column:1/-1;grid-row:1;align-self:stretch;margin:0 calc(-1 * var(--lato));border-bottom:1px solid var(--filetto);pointer-events:none}
 .nome .segno,.lingua{align-self:center;margin:14px 0}
@@ -150,43 +149,46 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 .nome .segno{grid-column:1/3;grid-row:1}
 .vie a,.lingua{text-decoration-color:var(--sumi)}
 .lingua{grid-row:1;grid-column:-2/-1;justify-self:end;font-size:15px;line-height:1.5;font-weight:500}
-/* il nome su una riga: sul telefono riempie la larghezza (è largo circa 6,6 volte il suo corpo), sul computer ne prende poco più di metà */
-h1{grid-column:1/-1;grid-row:2;margin-top:var(--binario);font:300 min(100cqw / 6.9,max(6.6vw,2.9rem),7.5rem)/1 var(--serif);letter-spacing:-.018em;margin-left:-.03em;white-space:nowrap}
+/* nome e frase a sinistra, alla stessa altezza della cima dell'arco; quando l'arco si apre la foto li copre */
+.apertura{position:absolute;top:var(--binario);left:var(--lato);right:47%}
+/* il nome su una riga: sul telefono riempie la larghezza (è largo circa 6,6 volte il suo corpo), sul computer ne prende meno di metà */
+h1{margin-top:-.09em;font:300 min((100vw - 2 * var(--lato)) / 6.9,max(6.6vw,2.9rem),7.5rem)/1 var(--serif);letter-spacing:-.018em;margin-left:-.03em;white-space:nowrap}
 
 /* la o finale ha la pupilla, che guarda il puntatore */
 .occhio{position:relative}
 .pupilla{position:absolute;left:50%;top:.705em;width:.118em;height:.118em;margin:-.059em 0 0 -.059em;border-radius:50%;background:currentColor;transform:translate(var(--px,0),var(--py,0));transition:transform .35s cubic-bezier(.2,.7,.3,1)}
 
-/* la volta: l'unica foto, con i servizi accanto */
+/* la volta: l'unica foto; aperta fa da fondo a orari, modulo e indirizzo */
 .scena{position:relative;height:100vh;height:100svh;overflow:hidden}
-.servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);max-width:18em;font:400 clamp(1.15rem,1.4vw,1.55rem)/1.4 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
+.servizi{max-width:22em;margin-top:1.1rem;font:400 clamp(1.1rem,1.3vw,1.4rem)/1.45 var(--serif);letter-spacing:-.005em;color:var(--keshi);text-wrap:pretty}
 /* L'arco è una finestra che si ingrandisce. Quello che c'è dentro si rimpicciolisce di altrettanto, quindi foto e scritte restano ferme
    e si scopre solo più foto. Si muovono soltanto due trasformazioni e un'opacità, che il browser anima fuori dal filo principale:
    scorrendo non deve né ricalcolare né ridisegnare niente. */
-.arco{position:absolute;inset:var(--binario) 57% 0 15%;overflow:hidden;border-radius:999px 999px 0 0;transform-origin:50% 100%}
-/* .dentro copre tutta la scena: 15 e 28 sono il margine sinistro e la larghezza dell'arco in centesimi di scena */
-.dentro{position:absolute;left:calc(-100% * 15 / 28);top:calc(-1 * var(--binario));width:calc(100% * 100 / 28);height:calc(100% + var(--binario));transform-origin:29% 100%}
+.arco{position:absolute;inset:var(--binario) 8% 0 57%;overflow:hidden;border-radius:999px 999px 0 0;transform-origin:50% 100%}
+/* .dentro copre tutta la scena: 57 e 35 sono il margine sinistro e la larghezza dell'arco in centesimi di scena */
+.dentro{position:absolute;left:calc(-100% * 57 / 35);top:calc(-1 * var(--binario));width:calc(100% * 100 / 35);height:calc(100% + var(--binario));transform-origin:74.5% 100%}
 /* foto e velo sbordano di 6px oltre la scena: con l'arco ingrandito il browser arrotonda le posizioni di un paio di pixel e ai bordi restava una riga di carta */
 .dentro img{position:absolute;left:-6px;top:-6px;width:calc(100% + 12px);height:calc(100% + 12px);object-fit:cover}
 .dentro::after{content:"";position:absolute;inset:-6px;background:#171412;opacity:0}
-/* la stessa lista in chiaro sta dentro l'arco: si vede solo dove c'è già la foto */
-.dentro .servizi{z-index:1;color:var(--carta);text-shadow:0 0 .5em rgba(23,20,18,.6)}
 
-/* orari, dove e scrivici: tre colonne piccole sulla stessa riga, con i titoli sulla stessa linea */
-.contatti{min-height:0;padding-top:12vh;padding-bottom:8vh;row-gap:3rem;font-size:16px;line-height:1.6}
+/* orari, scrivici e dove: tre colonne piccole sulla stessa riga, in chiaro sulla foto della volta aperta (senza movimento su un fondo scuro); i colori si scambiano solo qui dentro */
+.contatti{--sumi:#FBFAF5;--keshi:#E4DED4;--carta:#27221F;position:relative;z-index:1;min-height:0;padding-top:12vh;padding-bottom:8vh;row-gap:3rem;font-size:16px;line-height:1.6;color:var(--sumi);background:#211C19;text-shadow:0 0 .6em rgba(23,20,18,.55)}
+.contatti a,.contatti .senza button{text-decoration-color:rgba(251,250,245,.55)}
+.contatti .campo input,.contatti .campo textarea{border-bottom-color:rgba(251,250,245,.6)}
+.contatti .modulo button:hover{text-shadow:none}
 .contatti h2{font-size:14px;font-weight:500;line-height:1.5;margin-bottom:.9rem;color:var(--keshi)}
 .contatti .frase{font-size:16px;line-height:1.65;letter-spacing:0;text-wrap:pretty}
 .orari{grid-column:1/5}
-.dove{grid-column:5/9}
-.scrivici{grid-column:9/13}
+.scrivici{grid-column:5/9}
+.dove{grid-column:9/13}
 @media (min-width:761px){
   .contatti{column-gap:3rem;align-items:stretch}
   /* dopo il sì la mappa si allunga fino al bottone del modulo */
   .dove{display:flex;flex-direction:column}
   .mappa:has(iframe){flex:1 0 240px}
 }
-/* sui tablet stretti orari e dove affiancati, il modulo sotto per tutta la riga con nome ed email allineati alle due colonne */
-@media (min-width:761px) and (max-width:899px){.orari{grid-column:1/7}.dove{grid-column:7/13}.scrivici{grid-column:1/13}.scrivici .modulo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3rem}.modulo>:nth-child(n+3){grid-column:1/-1}}
+/* sui tablet stretti orari e scrivici affiancati, dove sotto */
+@media (min-width:761px) and (max-width:899px){.orari{grid-column:1/7}.scrivici{grid-column:7/13}.dove{grid-column:1/13}}
 .unito{white-space:nowrap}
 .settimana{margin-top:.7em;color:var(--keshi)}
 .settimana div+div{margin-top:.45em}
@@ -217,15 +219,20 @@ a,button,input,textarea{scroll-margin-bottom:10px}
 
 
 /* piede */
-footer{margin:0 var(--lato);padding:1.6rem 0 2.2rem;border-top:1px solid var(--filetto);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem 2.4rem;font-size:13px;line-height:1.6;color:var(--keshi)}
+footer{margin:0 var(--lato);padding:1.6rem 0 2.2rem;border-top:1px solid var(--filetto);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:3rem;row-gap:1.6rem;align-items:center;font-size:13px;line-height:1.6;color:var(--keshi)}
 /* Instagram sta nel piede, dove di solito si cercano i social, con icona e nome scritto */
-.recapiti{display:flex;gap:.8rem 2.4em;white-space:nowrap}
+.recapiti,.legale{display:contents}
+.recapiti a{white-space:nowrap;justify-self:start}
+.tel{grid-column:1/5}
+.mail{grid-column:5/9}
+.social,.legale .link{grid-column:9/13}
+.legale>p:first-child{grid-column:1/9}
+@media (min-width:761px) and (max-width:899px){.tel,.social,.legale>p:first-child{grid-column:1/7}.mail,.legale .link{grid-column:7/13}}
 .social,.mail,.tel{display:flex;align-items:center;gap:.6em;font-size:16px;font-weight:500;color:var(--sumi);text-decoration-color:var(--sumi)}
-.legale{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem}
 .legale .link{display:flex;flex-wrap:wrap;gap:.4rem 1.6em}
 .legale a,.legale button{color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:.2em}
 .legale button{padding:0;border:0;background:none;font:inherit;cursor:pointer}
-.social svg,.mail svg,.tel svg{flex:none;width:22px;height:22px}
+.social svg,.mail svg,.tel svg{flex:none;width:18px;height:18px}
 
 /* recensioni: un box che manda alla scheda Google del negozio, per leggerle e per lasciarne una; nascosto finché non si decide (si vede con ?recensioni) */
 .recensioni{padding:var(--binario) var(--lato) 0}
@@ -249,50 +256,56 @@ body{padding-bottom:var(--banner, 0px)}
 
 /* movimento legato allo scorrimento, solo se il browser lo sa fare */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-  /* la scena resta ferma solo finché l'arco si apre: con la rotella un tratto fermo a volta aperta dava l'idea di pagina bloccata */
-  .js .palco{height:160vh;height:160svh;view-timeline:--palco block}
-  .js .scena{position:sticky;top:0}
+  /* la scena resta ferma mentre l'arco si apre; appena è aperto salgono i contatti, così non c'è un tratto fermo che sembri pagina bloccata */
+  .js .palco{view-timeline:--palco block}
+  .js .contatti{margin-top:48vh;background:none}
+  .js .scena{position:sticky;top:0;height:100lvh}
   .js .arco,.js .dentro{will-change:transform}
-  .js .arco{animation:apri linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
-  .js .dentro{animation:fermo linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
-  .js .dentro::after{will-change:opacity;animation:scurisci linear both;animation-timeline:--palco;animation-range:contain 0% contain 80%}
+  .js .apertura{animation:via linear both;animation-timeline:--palco;animation-range:contain 0% contain 12vh}
+  .js .arco{animation:apri linear both;animation-timeline:--palco;animation-range:contain 0% contain 60vh}
+  .js .dentro{animation:fermo linear both;animation-timeline:--palco;animation-range:contain 0% contain 60vh}
+  .js .dentro::after{will-change:opacity;animation:scurisci linear both;animation-timeline:--palco;animation-range:contain 0% contain 60vh}
   @media (max-width:760px),(max-width:1100px) and (orientation:portrait){
-    .js .arco{animation-name:apri-tel;animation-range:contain 0% contain 62%}
-    .js .dentro{animation-name:fermo-tel;animation-range:contain 0% contain 62%}
-    .js .dentro::after{animation-range:contain 0% contain 50%}
+    .js .arco{animation-name:apri-tel;animation-range:contain 0% contain 37vh}
+    .js .dentro{animation-name:fermo-tel;animation-range:contain 0% contain 37vh}
+    .js .dentro::after{animation-range:contain 0% contain 37vh}
+    .js .contatti{margin-top:25vh}
   }
 }}
-/* L'arco cresce fino a 5,2 volte (1,7 sul telefono): quanto basta per coprire tutto lo schermo.
+/* L'arco cresce fino a 5,2 volte (1,8 sul telefono): quanto basta per coprire tutto lo schermo.
    Il contenuto si rimpicciolisce dell'inverso esatto a ogni tappa, così resta fermo (righe generate, non a mano). */
 @keyframes apri{to{transform:scale(5.2)}}
 @keyframes fermo{0.000%{transform:scale(1.00000)}0.832%{transform:scale(0.96624)}1.693%{transform:scale(0.93361)}2.584%{transform:scale(0.90209)}3.507%{transform:scale(0.87163)}4.461%{transform:scale(0.84220)}5.449%{transform:scale(0.81377)}6.471%{transform:scale(0.78629)}7.529%{transform:scale(0.75974)}8.625%{transform:scale(0.73409)}9.758%{transform:scale(0.70930)}10.931%{transform:scale(0.68536)}12.145%{transform:scale(0.66222)}13.401%{transform:scale(0.63986)}14.701%{transform:scale(0.61825)}16.047%{transform:scale(0.59738)}17.440%{transform:scale(0.57721)}18.881%{transform:scale(0.55772)}20.373%{transform:scale(0.53889)}21.917%{transform:scale(0.52069)}23.515%{transform:scale(0.50311)}25.169%{transform:scale(0.48613)}26.880%{transform:scale(0.46971)}28.651%{transform:scale(0.45385)}30.485%{transform:scale(0.43853)}32.382%{transform:scale(0.42372)}34.345%{transform:scale(0.40942)}36.377%{transform:scale(0.39559)}38.481%{transform:scale(0.38224)}40.657%{transform:scale(0.36933)}42.910%{transform:scale(0.35686)}45.241%{transform:scale(0.34481)}47.654%{transform:scale(0.33317)}50.152%{transform:scale(0.32192)}52.736%{transform:scale(0.31105)}55.411%{transform:scale(0.30055)}58.179%{transform:scale(0.29040)}61.044%{transform:scale(0.28060)}64.009%{transform:scale(0.27112)}67.078%{transform:scale(0.26197)}70.254%{transform:scale(0.25312)}73.541%{transform:scale(0.24458)}76.942%{transform:scale(0.23632)}80.463%{transform:scale(0.22834)}84.107%{transform:scale(0.22063)}87.878%{transform:scale(0.21318)}91.781%{transform:scale(0.20598)}95.820%{transform:scale(0.19903)}100.000%{transform:scale(0.19231)}}
-@keyframes apri-tel{to{transform:scale(1.7)}}
-@keyframes fermo-tel{0.000%{transform:scale(1.00000)}4.817%{transform:scale(0.96738)}9.797%{transform:scale(0.93582)}14.944%{transform:scale(0.90530)}20.265%{transform:scale(0.87577)}25.766%{transform:scale(0.84720)}31.452%{transform:scale(0.81956)}37.330%{transform:scale(0.79283)}43.406%{transform:scale(0.76696)}49.687%{transform:scale(0.74195)}56.179%{transform:scale(0.71774)}62.891%{transform:scale(0.69433)}69.829%{transform:scale(0.67168)}77.001%{transform:scale(0.64977)}84.414%{transform:scale(0.62858)}92.078%{transform:scale(0.60807)}100.000%{transform:scale(0.58824)}}
-@keyframes scurisci{to{opacity:.5}}
+@keyframes apri-tel{to{transform:scale(1.8)}}
+@keyframes fermo-tel{0.000%{transform:scale(1.00000)}4.677%{transform:scale(0.96393)}9.530%{transform:scale(0.92916)}14.564%{transform:scale(0.89565)}19.787%{transform:scale(0.86334)}25.204%{transform:scale(0.83220)}30.825%{transform:scale(0.80218)}36.656%{transform:scale(0.77325)}42.705%{transform:scale(0.74536)}48.981%{transform:scale(0.71847)}55.491%{transform:scale(0.69256)}62.245%{transform:scale(0.66758)}69.252%{transform:scale(0.64350)}76.520%{transform:scale(0.62028)}84.061%{transform:scale(0.59791)}91.884%{transform:scale(0.57634)}100.000%{transform:scale(0.55556)}}
+@keyframes scurisci{to{opacity:.66}}
+@keyframes via{to{opacity:0}}
 
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 
-/* volta sul telefono e sui tablet in verticale: la frase sopra e l'arco largo sotto, altrimenti l'arco diventa una striscia stretta e alta */
+/* volta sul telefono e sui tablet in verticale: nome e frase sopra e l'arco largo sotto, altrimenti l'arco diventa una striscia stretta e alta */
 @media (max-width:760px),(max-width:1100px) and (orientation:portrait){
-  .servizi{left:var(--lato);font-size:clamp(1.15rem,2.5vw,1.4rem);line-height:1.4}
-  .arco{inset:calc(var(--binario) + 7rem) var(--lato) 0}
-  .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario) - 7rem);width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario) + 7rem);transform-origin:50% 100%}
+  .scena{--sopra:10rem}
+  .apertura{right:var(--lato)}
+  .servizi{font-size:clamp(1.1rem,2.4vw,1.35rem);line-height:1.4}
+  .arco{inset:calc(var(--binario) + var(--sopra)) var(--lato) 0}
+  .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario) - var(--sopra));width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario) + var(--sopra));transform-origin:50% 100%}
 }
 
 /* telefono */
 @media (max-width:760px){
   :root{--lato:20px;--binario:12vh}
   .schermo{grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:10vh}
+  .nome{padding-bottom:0}
   .frase{font-size:1.4rem;line-height:1.42}
-  .nome{padding-bottom:3vh}
   .nome .segno{grid-column:1/-1;margin:12px 0}
   .lingua{grid-column:1/-1;margin:12px 0}
   .segno svg{height:38px}
   .orari,.dove,.scrivici{grid-column:1/-1;grid-row:auto}
-  footer{flex-direction:column;align-items:start;padding-top:1.4rem}
+  footer{grid-template-columns:minmax(0,1fr);row-gap:1rem;padding-top:1.4rem}
+  footer *{grid-column:1/-1 !important}
   .consenso{flex-direction:column;align-items:stretch;padding-top:1rem}
   .consenso .scelte button{flex:1}
-  .recapiti{flex-direction:column;justify-content:start}
 }
 </style>
 <meta name="robots" content="noindex">
@@ -313,23 +326,52 @@ body{padding-bottom:var(--banner, 0px)}
 <header class="schermo nome">
   <span class="segno" aria-hidden="true"><svg viewBox="0 0 100 114" focusable="false"><use href="#marchio"/></svg></span>
   <a class="lingua" href="../" hreflang="it" lang="it">Italiano</a>
-  <h1>Ottica Michelett<span class="occhio">o<span class="pupilla" aria-hidden="true"></span></span></h1>
 </header>
 
 <main>
-  <section class="palco" aria-labelledby="t-servizi">
+  <div class="palco">
     <div class="scena">
-      <h2 class="vh" id="t-servizi">What we do</h2>
-      <p class="servizi">Since 2001 we've been testing eyes, doing orthoptic checks for children and making glasses.</p>
+      <div class="apertura">
+        <h1>Ottica Michelett<span class="occhio">o<span class="pupilla" aria-hidden="true"></span></span></h1>
+        <p class="servizi">Since 2001 we've been testing eyes, doing orthoptic checks for children and making glasses.</p>
+      </div>
       <div class="arco"><div class="dentro">
         <picture>
           <source media="(max-width: 760px)" srcset="../../foto/volta-tel-760.webp 760w, ../../foto/volta-tel-1080.webp 1080w" sizes="105vw">
           <img src="../../foto/volta-1600.webp" srcset="../../foto/volta-1600.webp 1600w, ../../foto/volta-2800.webp 2800w" sizes="max(101vw, 160vh)" width="2800" height="1750" alt="The shop's exposed brick vaulted ceiling, seen from below">
         </picture>
-        <p class="servizi" aria-hidden="true">Since 2001 we've been testing eyes, doing orthoptic checks for children and making glasses.</p>
       </div></div>
     </div>
-  </section>
+    <section class="schermo contatti">
+      <div class="orari" id="orari">
+        <h2>Opening hours</h2>
+        <!-- la frase fissa resta solo se lo script non parte -->
+        <p class="frase stato" data-stato>We're open from Monday afternoon to Saturday.</p>
+        <dl class="settimana">
+          <div data-giorni="1"><dt>Monday</dt><dd><span class="unito">from 3pm to 7pm</span></dd></div>
+          <div data-giorni="23456"><dt>Tuesday to Saturday</dt><dd><span class="unito">from 9.30am to 12.30pm</span> and <span class="unito">from 3pm to 7pm</span></dd></div>
+          <div data-giorni="0"><dt>Sunday</dt><dd>closed</dd></div>
+        </dl>
+      </div>
+      <div class="scrivici" id="scrivici">
+        <h2>Write to us</h2>
+        <form class="modulo" id="modulo" action="mailto:info@otticamicheletto.com" method="post" enctype="text/plain">
+          <p class="campo"><label for="m-nome">Name</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></p>
+          <p class="campo"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></p>
+          <p class="campo"><label for="m-messaggio">Message</label><textarea id="m-messaggio" name="messaggio" rows="3" maxlength="1200" required></textarea></p>
+          <p><button type="submit">Prepare the email</button></p>
+          <p class="nota" id="m-esito" role="status"></p>
+        </form>
+      </div>
+      <div class="dove" id="dove">
+        <h2>Find us</h2>
+        <address class="frase">Via Caviglione 39<br>10085 Pont Canavese (TO)<br>Italy</address>
+        <div class="mappa" data-src="https://www.google.com/maps?q=Via+Caviglione+39,+10085+Pont+Canavese+TO&amp;z=17&amp;hl=en&amp;output=embed" data-titolo="The shop on Google Maps">
+          <div class="senza"><button type="button" data-mappa="si" hidden>Show the map</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <section class="recensioni" id="recensioni" aria-labelledby="t-recensioni" hidden>
     <div class="riquadro">
@@ -342,35 +384,6 @@ body{padding-bottom:var(--banner, 0px)}
   </section>
   <script>if (new URLSearchParams(location.search).has('recensioni')) document.getElementById('recensioni').hidden = false;</script>
 
-  <section class="schermo contatti">
-    <div class="orari" id="orari">
-      <h2>Opening hours</h2>
-      <!-- la frase fissa resta solo se lo script non parte -->
-      <p class="frase stato" data-stato>We're open from Monday afternoon to Saturday.</p>
-      <dl class="settimana">
-        <div data-giorni="1"><dt>Monday</dt><dd><span class="unito">from 3pm to 7pm</span></dd></div>
-        <div data-giorni="23456"><dt>Tuesday to Saturday</dt><dd><span class="unito">from 9.30am to 12.30pm</span> and <span class="unito">from 3pm to 7pm</span></dd></div>
-        <div data-giorni="0"><dt>Sunday</dt><dd>closed</dd></div>
-      </dl>
-    </div>
-    <div class="dove" id="dove">
-      <h2>Find us</h2>
-      <address class="frase">Via Caviglione 39<br>10085 Pont Canavese (TO)<br>Italy</address>
-      <div class="mappa" data-src="https://www.google.com/maps?q=Via+Caviglione+39,+10085+Pont+Canavese+TO&amp;z=17&amp;hl=en&amp;output=embed" data-titolo="The shop on Google Maps">
-        <div class="senza"><button type="button" data-mappa="si" hidden>Show the map</button></div>
-      </div>
-    </div>
-    <div class="scrivici" id="scrivici">
-      <h2>Write to us</h2>
-      <form class="modulo" id="modulo" action="mailto:info@otticamicheletto.com" method="post" enctype="text/plain">
-        <p class="campo"><label for="m-nome">Name</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></p>
-        <p class="campo"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></p>
-        <p class="campo"><label for="m-messaggio">Message</label><textarea id="m-messaggio" name="messaggio" rows="3" maxlength="1200" required></textarea></p>
-        <p><button type="submit">Prepare the email</button></p>
-        <p class="nota" id="m-esito" role="status"></p>
-      </form>
-    </div>
-  </section>
 </main>
 
 <footer>
