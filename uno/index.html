@@ -26,18 +26,8 @@
 <meta property="og:locale:alternate" content="en_GB">
 <script>
 {
-  // Prove da togliere a scelta fatta: ?testa=b|c|d|e cambia le scritte sopra il nome (senza niente vale la a), ?volta=ferma toglie il movimento della volta.
+  // Prova da togliere a scelta fatta: ?volta=ferma toglie il movimento della volta.
   const q = new URLSearchParams(location.search), h = document.documentElement;
-  h.dataset.testa = /^[a-e]$/.test(q.get('testa')) ? q.get('testa') : 'a';
-  // ?contatti=b|c|d sposta orari, mappa e Scrivici (senza niente vale la a); ?testo=2..5 cambia la frase accanto alla volta (senza niente vale la 1)
-  h.dataset.contatti = /^[a-d]$/.test(q.get('contatti')) ? q.get('contatti') : 'a';
-  const testi = {
-    '2': 'Dal 2001 il negozio è in via Caviglione, sotto una volta di mattoni, dove cominciano le valli Orco e Soana. Qui misuriamo la vista, facciamo le visite ortottiche ai bambini e vi aiutiamo a scegliere gli occhiali, da vista o da sole.',
-    '3': "Siamo un negozio di famiglia, a Pont Canavese dal 2001, dove cominciano le valli Orco e Soana. Da noi potete fare l'esame della vista, portare i bambini alla visita ortottica e scegliere gli occhiali da vista e da sole.",
-    '4': "Il negozio è sotto una volta di mattoni, dove cominciano le valli Orco e Soana, e ci siamo dal 2001. Venite per l'esame della vista, per la visita ortottica dei bambini o per un paio di occhiali, da vista o da sole.",
-    '5': "Dal 2001 a Pont Canavese facciamo l'esame della vista e le visite ortottiche ai bambini, e vendiamo occhiali da vista e da sole. Siamo dove cominciano le valli Orco e Soana."
-  };
-  if (h.lang === 'it' && testi[q.get('testo')]) addEventListener('DOMContentLoaded', () => document.querySelectorAll('.servizi').forEach(el => { el.textContent = testi[q.get('testo')]; }));
   if (q.get('volta') !== 'ferma' && !matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('js');
 }
 </script>
@@ -164,34 +154,12 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 .nome::before{content:"";grid-column:1/-1;grid-row:1;align-self:stretch;margin:0 calc(-1 * var(--lato));border-bottom:1px solid var(--filetto);pointer-events:none}
 .nome .segno,.lingua{align-self:center;margin:16px 0}
 .nome .segno{grid-column:1/3;grid-row:1}
-.cosa,.nome>.stato,.azioni{grid-row:1;font-size:16px;line-height:1.5}
-.cosa{grid-column:4/7}
-.nome>.stato{grid-column:7/10;max-width:15em;color:var(--keshi);text-wrap:balance}
-.azioni{grid-column:10/13;display:flex;flex-direction:column;align-items:start;font-weight:500}
-.azioni a,.vie a,.lingua{text-decoration-color:var(--sumi)}
+.vie a,.lingua{text-decoration-color:var(--sumi)}
 .lingua{grid-row:1;grid-column:-2/-1;justify-self:end;font-size:16px;line-height:1.5;font-weight:500}
 h1{grid-column:1/-1;grid-row:3;align-self:end;margin-top:8vh}
 h1 .ottica{display:block;font-size:13px;font-weight:500;line-height:1;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.1em}
 /* il nome sta tutto tra i due margini: è largo 4,05 volte il suo corpo */
 h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--serif);letter-spacing:-.018em;margin-left:-.03em;white-space:nowrap}
-/* Opzioni per le scritte sopra il nome, da scegliere con ?testa=. A scelta fatta resta solo quella. */
-.sotto{display:none}
-[data-testa] .cosa,[data-testa="a"] .nome>.stato,[data-testa="c"] .nome>.stato,[data-testa="e"] .nome>.stato{display:none}
-[data-testa="d"] .nome>.stato{max-width:14em;font-size:clamp(1.5rem,2.05vw,2rem);line-height:1.4;letter-spacing:-.014em;color:var(--sumi)}
-@media (min-width:761px){
-  /* il telefono sta in alto a destra, dove lo si cerca per abitudine */
-  [data-testa="a"] .azioni{display:none}
-  [data-testa="a"] .azioni a+a,[data-testa="a"] .voce{display:none}
-  [data-testa="b"] .azioni,[data-testa="e"] .azioni{display:none}
-  [data-testa="b"] .nome>.stato{grid-column:7/12;justify-self:end;max-width:none}
-  [data-testa="c"] .azioni{grid-column:7/12;justify-self:end;flex-direction:row;gap:2.4em}
-  [data-testa="d"] .nome>.stato{grid-column:7/12}
-  [data-testa="d"] .azioni{grid-column:7/12;grid-row:2;flex-direction:row;gap:2.4em;margin-top:2.2em}
-  [data-testa="e"] .sotto{display:grid;grid-column:1/-1;grid-row:4;grid-template-columns:1fr 1fr auto;margin-top:5vh;font-size:16px;line-height:1.5}
-  [data-testa="e"] .sotto .stato{color:var(--keshi)}
-  [data-testa="e"] .sotto a{font-weight:500;text-decoration-color:var(--sumi)}
-}
-@media (max-width:760px){[data-testa="d"] .nome>.stato{font-size:1.4rem;line-height:1.42}}
 
 /* la o finale ha la pupilla, che guarda il puntatore */
 .occhio{position:relative}
@@ -199,7 +167,7 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 
 /* la volta: l'unica foto, con i servizi accanto */
 .scena{position:relative;height:100vh;height:100svh;overflow:hidden}
-.servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);max-width:22em;font:400 clamp(1.6rem,2.3vw,2.6rem)/1.3 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
+.servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);max-width:18em;font:400 clamp(1.3rem,1.75vw,1.9rem)/1.35 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
 /* L'arco è una finestra che si ingrandisce. Quello che c'è dentro si rimpicciolisce di altrettanto, quindi foto e scritte restano ferme
    e si scopre solo più foto. Si muovono soltanto due trasformazioni e un'opacità, che il browser anima fuori dal filo principale:
    scorrendo non deve né ricalcolare né ridisegnare niente. */
@@ -212,67 +180,48 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 /* la stessa lista in chiaro sta dentro l'arco: si vede solo dove c'è già la foto */
 .dentro .servizi{z-index:1;color:var(--carta);text-shadow:0 0 .5em rgba(23,20,18,.6)}
 
-/* orari e dove */
-/* alta quanto il suo contenuto, non uno schermo intero */
-.contatti{min-height:0;padding-bottom:6vh}
-.contatti h2{font-size:16px;font-weight:500;line-height:1.5;margin-bottom:1.8rem}
-.scrivici{margin-top:4.5rem}
+/* orari, dove e scrivici: tre colonne piccole sulla stessa riga, con i titoli sulla stessa linea */
+.contatti{min-height:0;padding-top:12vh;padding-bottom:8vh;row-gap:3rem;font-size:16px;line-height:1.6}
+.contatti h2{font-size:14px;font-weight:500;line-height:1.5;margin-bottom:.9rem;color:var(--keshi)}
+.contatti .frase{font-size:18px;line-height:1.45;letter-spacing:0;font-weight:500;text-wrap:pretty}
+.orari{grid-column:1/5}
+.dove{grid-column:5/9}
+.scrivici{grid-column:9/13}
 @media (min-width:761px){
-  .contatti{align-items:stretch;grid-template-rows:auto 1fr}
-  .dove,.scrivici{display:flex;flex-direction:column}
-  .dove .mappa{flex:1 0 auto;max-width:none;aspect-ratio:auto}
-  .modulo .nota:empty{display:none}
-  /* a: a sinistra orari e Scrivici, a destra la mappa alta fino al bottone del modulo (c sotto i 1200px fa come a) */
-  [data-contatti="a"] .orari,[data-contatti="c"] .orari{grid-column:1/6;grid-row:1}
-  [data-contatti="a"] .scrivici,[data-contatti="c"] .scrivici{grid-column:1/6;grid-row:2}
-  [data-contatti="a"] .dove,[data-contatti="c"] .dove{grid-column:7/13;grid-row:1/3}
-  /* b: a sinistra Scrivici, a destra gli orari e sotto la mappa fino in fondo */
-  [data-contatti="b"] .scrivici{grid-column:1/6;grid-row:1/3;margin-top:0}
-  [data-contatti="b"] .orari{grid-column:7/13;grid-row:1}
-  [data-contatti="b"] .dove{grid-column:7/13;grid-row:2;margin-top:3.6rem}
-  /* d: a sinistra orari e mappa, a destra Scrivici; in b e d il messaggio si allunga fino in fondo alla mappa */
-  [data-contatti="d"] .orari{grid-column:1/7;grid-row:1}
-  [data-contatti="d"] .dove{grid-column:1/7;grid-row:2;margin-top:3.6rem}
-  [data-contatti="d"] .scrivici{grid-column:8/13;grid-row:1/3;margin-top:0}
-  [data-contatti="b"] .modulo,[data-contatti="d"] .modulo{flex:1;display:flex;flex-direction:column}
-  [data-contatti="b"] .campo:has(textarea),[data-contatti="d"] .campo:has(textarea){flex:1;display:flex;flex-direction:column}
-  [data-contatti="b"] .campo textarea,[data-contatti="d"] .campo textarea{flex:1}
+  .contatti{column-gap:3rem;align-items:stretch}
+  /* dopo il sì la mappa si allunga fino al bottone del modulo */
+  .dove{display:flex;flex-direction:column}
+  .mappa:has(iframe){flex:1 0 240px}
 }
-/* c: tre colonne affiancate, orari, mappa e Scrivici, tutte alte quanto il modulo */
-@media (min-width:1200px){
-  [data-contatti="c"] .contatti{column-gap:3rem;grid-template-rows:auto}
-  [data-contatti="c"] .orari{grid-column:1/5}
-  [data-contatti="c"] .dove{grid-column:5/9;grid-row:1}
-  [data-contatti="c"] .scrivici{grid-column:9/13;grid-row:1;margin-top:0}
-  [data-contatti="c"] .settimana div{grid-template-columns:minmax(0,1fr)}
-  [data-contatti="c"] .settimana div+div{margin-top:.7em}
-}
-.orari .stato{max-width:14em}
+/* sui tablet stretti orari e dove affiancati, il modulo sotto per tutta la riga con nome ed email allineati alle due colonne */
+@media (min-width:761px) and (max-width:899px){.orari{grid-column:1/7}.dove{grid-column:7/13}.scrivici{grid-column:1/13}.scrivici .modulo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3rem}.modulo>:nth-child(n+3){grid-column:1/-1}}
 .unito{white-space:nowrap}
-.settimana{margin-top:.8em;font-size:16px;line-height:1.5;color:var(--keshi)}
-.settimana div{display:grid;grid-template-columns:11em minmax(0,1fr)}
-.settimana div+div{margin-top:.3em}
+.settimana{margin-top:.7em;color:var(--keshi)}
+.settimana div+div{margin-top:.45em}
 .settimana .oggi{color:var(--sumi);font-weight:500}
 .dove address{font-style:normal}
-/* sotto i 400px di larghezza Google non scrive l'indirizzo, allora lo scriviamo sotto; più larga lo scrive lei */
-.dove{container-type:inline-size}
-.sottomappa{display:none;margin-top:.9em;font-size:16px;color:var(--sumi)}
-@container (max-width:399.98px){.dove:has(iframe) .sottomappa{display:block}}
-.vie{display:flex;gap:2.4em;margin-top:1.8em;font-size:16px;font-weight:500}
+/* la mappa di Google compare sotto l'indirizzo solo dopo il sì, prima c'è solo il bottone per mostrarla.
+   Resta larga meno di 400px: così Google non riscrive l'indirizzo nella sua scheda */
+.mappa{display:flex;flex-direction:column;max-width:380px;margin-top:1rem}
+.mappa iframe{flex:1;display:block;width:100%;min-height:240px;border:0}
+.senza[hidden]{display:none}
+.senza button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--sumi);font:500 16px/1.5 var(--sans);text-decoration:underline 1px;text-underline-offset:.3em;text-decoration-color:#A39D93;cursor:pointer;transition:text-decoration-color .2s}
+.senza button:hover{text-decoration-color:currentColor}
 
-/* scrivici: sotto gli orari, nella colonna di sinistra */
-.modulo{display:grid;gap:1.4rem;margin-top:1.8rem}
-.campo label{display:block;font-size:16px;font-weight:500;line-height:1.5;margin-bottom:.3rem}
-.campo input,.campo textarea{display:block;width:100%;padding:.55rem 0;border:0;border-bottom:1px solid #8F897F;border-radius:0;background:transparent;color:var(--sumi);font:inherit;line-height:1.5}
-.campo textarea{resize:vertical;min-height:6rem}
+/* scrivici */
+.modulo{display:grid;gap:1rem;margin-top:1rem}
+.campo label{display:block;margin-bottom:6px;font-size:14px;font-weight:500;line-height:1.5;color:var(--keshi)}
+.campo input,.campo textarea{display:block;width:100%;padding:.4rem 0;border:0;border-bottom:1px solid #8F897F;border-radius:0;background:transparent;color:var(--sumi);font:inherit;line-height:1.5}
+.campo textarea{resize:vertical;min-height:4.8rem}
+/* tutto quello che prende il fuoco resta 10px sopra la fascia dei cookie, anello compreso */
+a,button,input,textarea{scroll-margin-bottom:10px}
 .campo input:hover,.campo textarea:hover{border-bottom-color:var(--sumi)}
 .campo input:focus-visible,.campo textarea:focus-visible{outline:2px solid var(--sumi);outline-offset:4px;border-bottom-color:var(--sumi)}
 .modulo .nota{font-size:14px;line-height:1.5;color:var(--keshi)}
-.modulo button{min-height:48px;padding:0 2.2em;border:1px solid var(--sumi);border-radius:0;background:transparent;color:var(--sumi);font:500 16px/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
+.modulo .nota:empty{display:none}
+.modulo button{min-height:44px;padding:0 1.6em;border:1px solid var(--sumi);border-radius:0;background:transparent;color:var(--sumi);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
 .modulo button:hover{background:var(--sumi);color:var(--carta)}
 .modulo button:active{transform:translateY(1px)}
-@media (min-width:1001px){html:not([data-contatti="c"]) .modulo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.6rem}html:not([data-contatti="c"]) .modulo>:nth-child(n+3){grid-column:1/-1}}
-@media (min-width:1001px) and (max-width:1199px){[data-contatti="c"] .modulo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.6rem}[data-contatti="c"] .modulo>:nth-child(n+3){grid-column:1/-1}}
 
 
 /* piede */
@@ -293,17 +242,10 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
 .recensioni{padding:var(--binario) var(--lato) 0}
 .riquadro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.6rem 4rem;padding:2.4rem 2.6rem;border:1px solid var(--filetto)}
 .riquadro h2{font-size:16px;font-weight:500;line-height:1.5;margin-bottom:1rem}
+.vie{display:flex;gap:2.4em;margin-top:1.8em;font-size:16px;font-weight:500}
 .riquadro .vie{margin-top:0;flex-wrap:wrap;gap:.8rem 2.4em}
 .riquadro .vie a{white-space:nowrap}
 
-/* mappa di Google sotto l'indirizzo, come nella maggior parte dei siti; si carica solo dopo il sì nel banner o nel riquadro */
-/* la mappa ha subito la sua misura; prima del sì dentro c'è l'indirizzo, dopo lo scrive la mappa, così compare una volta sola */
-/* almeno 320px di altezza: sotto i 300px Google non scrive l'indirizzo nella sua scheda */
-.mappa{display:flex;flex-direction:column;width:100%;max-width:34rem;aspect-ratio:4/3;min-height:320px;background:#E8E4DA}
-.mappa iframe{flex:1;display:block;width:100%;border:0}
-.senza address{margin-bottom:auto;padding-bottom:1rem;color:var(--sumi)}
-.senza{flex:1;display:flex;flex-direction:column;align-items:start;gap:1rem;padding:1.4rem 1.5rem 1.5rem;font-size:15px;line-height:1.5;color:var(--keshi)}
-.senza[hidden]{display:none}
 
 /* scelta sui cookie: una fascia fissa in fondo finché non si sceglie, Rifiuta e Accetta con lo stesso peso; la pagina le lascia il suo spazio */
 .consenso{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:1rem 3rem;padding:1.1rem var(--lato) calc(1.1rem + env(safe-area-inset-bottom));background:var(--carta);border-top:1px solid var(--filetto);font-size:15px;line-height:1.5;color:var(--sumi)}
@@ -313,10 +255,9 @@ footer{min-height:var(--piede);margin:0 var(--lato);padding:1.6rem 0 2.2rem;bord
 .consenso .scelte{display:flex;flex:none;gap:.8rem}
 .nome{min-height:calc(100svh - var(--banner, 0px))}
 body{padding-bottom:var(--banner, 0px)}
-.consenso button,.senza button{min-width:8.5rem;min-height:44px;padding:0 1.4em;border:1px solid var(--sumi);border-radius:0;background:transparent;color:var(--sumi);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
-.senza button{flex:none}
-.consenso button:hover,.senza button:hover{background:var(--sumi);color:var(--carta)}
-.consenso button:active,.senza button:active{transform:translateY(1px)}
+.consenso button{min-width:8.5rem;min-height:44px;padding:0 1.4em;border:1px solid var(--sumi);border-radius:0;background:transparent;color:var(--sumi);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
+.consenso button:hover{background:var(--sumi);color:var(--carta)}
+.consenso button:active{transform:translateY(1px)}
 
 /* movimento legato allo scorrimento, solo se il browser lo sa fare */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
@@ -327,7 +268,7 @@ body{padding-bottom:var(--banner, 0px)}
   .js .arco{animation:apri linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
   .js .dentro{animation:fermo linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
   .js .dentro::after{will-change:opacity;animation:scurisci linear both;animation-timeline:--palco;animation-range:contain 0% contain 80%}
-  @media (max-width:760px){
+  @media (max-width:760px),(max-width:1100px) and (orientation:portrait){
     .js .arco{animation-name:apri-tel;animation-range:contain 0% contain 62%}
     .js .dentro{animation-name:fermo-tel;animation-range:contain 0% contain 62%}
     .js .dentro::after{animation-range:contain 0% contain 50%}
@@ -343,36 +284,31 @@ body{padding-bottom:var(--banner, 0px)}
 
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 
+/* volta sul telefono e sui tablet in verticale: la frase sopra e l'arco largo sotto, altrimenti l'arco diventa una striscia stretta e alta */
+@media (max-width:760px),(max-width:1100px) and (orientation:portrait){
+  .servizi{left:var(--lato);font-size:clamp(1.25rem,2.9vw,1.6rem);line-height:1.4}
+  .arco{inset:calc(var(--binario) + 7rem) var(--lato) 0}
+  .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario) - 7rem);width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario) + 7rem);transform-origin:50% 100%}
+}
+
 /* telefono */
 @media (max-width:760px){
   :root{--lato:20px;--binario:12vh;--piede:10rem}
   body{font-size:17px}
   .schermo{grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:10vh}
   .frase{font-size:1.4rem;line-height:1.42}
-  .nome{grid-template-rows:auto auto auto 1fr auto;padding-top:0;padding-bottom:3vh}
+  .nome{padding-bottom:3vh}
   .nome .segno{grid-column:1/-1;margin:12px 0}
   .lingua{grid-column:1/-1;margin:12px 0}
-  .cosa{margin-top:var(--binario)}
   .segno svg{height:38px}
-  .cosa{grid-column:1/-1;grid-row:2;font-size:1.4rem;line-height:1.42;letter-spacing:-.014em}
-  .nome>.stato{grid-column:1/-1;grid-row:3;margin-top:1em;max-width:none}
-  h1{grid-row:5}
-  .azioni{display:none}
-  .servizi{left:var(--lato);font-size:1.35rem;line-height:1.35}
-  .arco{inset:calc(var(--binario) + 12rem) var(--lato) 0}
-  .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario) - 12rem);width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario) + 12rem);transform-origin:50% 100%}
   .orari,.dove,.scrivici{grid-column:1/-1;grid-row:auto}
-  .dove{margin-top:4.5rem}
   footer{flex-direction:column;align-items:start;padding-top:1.4rem}
   .consenso{flex-direction:column;align-items:stretch;padding-top:1rem}
   .consenso .scelte button{flex:1}
   .recapiti{flex-direction:column;justify-content:start}
-  .caselle{grid-template-columns:minmax(0,1fr)}
   .firma .segno svg{height:56px}
   .firma p{font-size:20px}
 }
-/* orari: dove la colonna è stretta il giorno va sopra le ore, così le fasce non escono e non vanno a capo (dopo le regole del telefono, che altrimenti la coprono) */
-@media (max-width:1000px){.settimana div{grid-template-columns:minmax(0,1fr)}.settimana div+div{margin-top:.7em}}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -391,28 +327,21 @@ body{padding-bottom:var(--banner, 0px)}
 
 <header class="schermo nome">
   <span class="segno" aria-hidden="true"><svg viewBox="0 0 100 114" focusable="false"><use href="#marchio"/></svg></span>
-  <p class="cosa">Ottico e ortottista<br>a Pont Canavese.</p>
-  <p class="stato" data-stato hidden></p>
-  <nav class="azioni" aria-label="Contatti rapidi">
-    <a href="tel:+39012484713"><span class="voce">Chiama</span> <span class="solo-grande">+39&nbsp;0124&nbsp;84713</span></a>
-    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&amp;destination_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE">Come arrivare</a>
-  </nav>
   <a class="lingua" href="en/" hreflang="en" lang="en">English</a>
   <h1><span class="ottica">Ottica</span> <span class="micheletto">Michelett<span class="occhio">o<span class="pupilla" aria-hidden="true"></span></span></span></h1>
-  <p class="sotto"><span>Via Caviglione 39, Pont Canavese</span> <span class="stato" data-stato></span> <a href="tel:+39012484713">+39&nbsp;0124&nbsp;84713</a></p>
 </header>
 
 <main>
   <section class="palco" aria-labelledby="t-servizi">
     <div class="scena">
       <h2 class="vh" id="t-servizi">Cosa facciamo</h2>
-      <p class="servizi">Siamo a Pont Canavese dal 2001, dove cominciano le valli Orco e Soana. Sotto la volta di mattoni del negozio facciamo l'esame della vista e le visite ortottiche per i bambini, e vendiamo occhiali da vista e da sole.</p>
+      <p class="servizi">Dal 2001 facciamo l'esame della vista, le visite ortottiche ai bambini e gli occhiali.</p>
       <div class="arco"><div class="dentro">
         <picture>
           <source media="(max-width: 760px)" srcset="../foto/volta-tel-760.webp 760w, ../foto/volta-tel-1080.webp 1080w" sizes="105vw">
           <img src="../foto/volta-1600.webp" srcset="../foto/volta-1600.webp 1600w, ../foto/volta-2800.webp 2800w" sizes="max(101vw, 160vh)" width="2800" height="1750" alt="La volta di mattoni a vista del negozio, vista da sotto">
         </picture>
-        <p class="servizi" aria-hidden="true">Siamo a Pont Canavese dal 2001, dove cominciano le valli Orco e Soana. Sotto la volta di mattoni del negozio facciamo l'esame della vista e le visite ortottiche per i bambini, e vendiamo occhiali da vista e da sole.</p>
+        <p class="servizi" aria-hidden="true">Dal 2001 facciamo l'esame della vista, le visite ortottiche ai bambini e gli occhiali.</p>
       </div></div>
     </div>
   </section>
@@ -441,14 +370,10 @@ body{padding-bottom:var(--banner, 0px)}
     </div>
     <div class="dove" id="dove">
       <h2>Dove</h2>
+      <address class="frase">Via Caviglione 39<br>10085 Pont Canavese (TO)</address>
       <div class="mappa" data-src="https://www.google.com/maps?q=Via+Caviglione+39,+10085+Pont+Canavese+TO&amp;z=17&amp;hl=it&amp;output=embed" data-titolo="Il negozio sulla mappa di Google">
-        <div class="senza">
-          <address class="frase">Via Caviglione 39<br>10085 Pont Canavese (TO)</address>
-          <p>La mappa di Google si vede solo se accetti i suoi cookie.</p>
-          <button type="button" data-mappa="si" hidden>Mostra la mappa</button>
-        </div>
+        <div class="senza"><button type="button" data-mappa="si" hidden>Mostra la mappa</button></div>
       </div>
-      <p class="sottomappa">Via Caviglione 39, 10085 Pont Canavese (TO)</p>
     </div>
     <div class="scrivici" id="scrivici">
       <h2>Scrivici</h2>
@@ -456,7 +381,7 @@ body{padding-bottom:var(--banner, 0px)}
       <form class="modulo" id="modulo" action="mailto:info@otticamicheletto.com" method="post" enctype="text/plain">
         <p class="campo"><label for="m-nome">Nome</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></p>
         <p class="campo"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></p>
-        <p class="campo"><label for="m-messaggio">Messaggio</label><textarea id="m-messaggio" name="messaggio" rows="4" maxlength="1200" required></textarea></p>
+        <p class="campo"><label for="m-messaggio">Messaggio</label><textarea id="m-messaggio" name="messaggio" rows="3" maxlength="1200" required></textarea></p>
         <p><button type="submit">Prepara l'email</button></p>
         <p class="nota" id="m-esito" role="status"></p>
       </form>
