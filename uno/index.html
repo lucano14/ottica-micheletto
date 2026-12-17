@@ -132,7 +132,7 @@
 *{box-sizing:border-box}
 html{background:var(--carta);color:var(--sumi);-webkit-text-size-adjust:100%}
 body{margin:0;font:400 18px/1.7 var(--sans);font-kerning:normal;text-rendering:optimizeLegibility}
-h1,h2,p,ul,dl,dd,address{margin:0;padding:0;font:inherit}
+h1,h2,h3,p,ul,dl,dd,address{margin:0;padding:0;font:inherit}
 ul{list-style:none}
 ::selection{background:#EDE4CD;color:#27221F}
 a{color:inherit;text-decoration:underline 1px;text-underline-offset:.3em;text-decoration-color:#A39D93;transition:text-decoration-color .2s}
@@ -163,10 +163,13 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .occhio{position:relative}
 .pupilla{position:absolute;left:50%;top:.705em;width:.118em;height:.118em;margin:-.059em 0 0 -.059em;border-radius:50%;background:currentColor;transform:translate(var(--px,0),var(--py,0));transition:transform .35s cubic-bezier(.2,.7,.3,1)}
 
-/* la volta: l'unica foto, con i servizi accanto */
+/* la volta: l'unica foto, con i servizi accanto (sul telefono stanno sotto il nome) */
 .scena{position:relative;height:100vh;height:100svh;overflow:hidden}
-.servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);font:400 clamp(2rem,3.4vw,3.8rem)/1.08 var(--serif);letter-spacing:-.01em;text-wrap:balance}
-.servizi li+li{margin-top:.38em}
+.scena .servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);max-width:34rem}
+.servizi h3{font:400 clamp(1.8rem,2.8vw,3.2rem)/1.08 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.servizi p{max-width:30em;margin-top:.7rem;font-size:16px;line-height:1.6;color:var(--keshi);text-wrap:pretty}
+.servizi li+li{margin-top:2.2rem}
+.servizi-tel{display:none}
 /* L'arco è una finestra che si ingrandisce. Quello che c'è dentro si rimpicciolisce di altrettanto, quindi foto e scritte restano ferme
    e si scopre solo più foto. Si muovono soltanto due trasformazioni e un'opacità, che il browser anima fuori dal filo principale:
    scorrendo non deve né ricalcolare né ridisegnare niente. */
@@ -177,7 +180,7 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .dentro img{position:absolute;left:-6px;top:-6px;width:calc(100% + 12px);height:calc(100% + 12px);object-fit:cover}
 .dentro::after{content:"";position:absolute;inset:-6px;background:#171412;opacity:0}
 /* la stessa lista in chiaro sta dentro l'arco: si vede solo dove c'è già la foto */
-.dentro .servizi{z-index:1;color:var(--carta);text-shadow:0 0 .5em rgba(23,20,18,.6)}
+.dentro .servizi,.dentro .servizi p{z-index:1;color:var(--carta);text-shadow:0 0 .5em rgba(23,20,18,.6)}
 
 /* orari, dove e scrivici sulla stessa riga */
 .contatti{min-height:calc(100svh - var(--piede));column-gap:3rem;row-gap:4.5rem}
@@ -278,11 +281,13 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 
-/* volta sul telefono e sui tablet in verticale: la lista sopra e l'arco largo sotto */
+/* volta sul telefono e sui tablet in verticale: i servizi sotto il nome e l'arco largo, da solo */
 @media (max-width:760px),(max-width:1100px) and (orientation:portrait){
-  .servizi{left:var(--lato);font-size:clamp(1.8rem,4.4vw,2.6rem)}
-  .arco{inset:calc(var(--binario) + 9.4rem) var(--lato) 0}
-  .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario) - 9.4rem);width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario) + 9.4rem);transform-origin:50% 100%}
+  .scena .servizi{display:none}
+  .servizi-tel{display:block;padding:var(--binario) var(--lato) 0}
+  .servizi-tel h3{font-size:clamp(1.8rem,4.4vw,2.6rem)}
+  .arco{inset:var(--binario) var(--lato) 0}
+  .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario));width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario));transform-origin:50% 100%}
 }
 
 /* telefono */
@@ -330,12 +335,22 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 </header>
 
 <main>
+  <section class="servizi-tel" aria-labelledby="t-servizi-tel">
+    <h2 class="vh" id="t-servizi-tel">Cosa facciamo</h2>
+    <ul class="servizi">
+      <li><h3>Esame della vista</h3><p>Un controllo approfondito della vista, con strumenti moderni, per trovare la correzione adatta a come usi gli occhi ogni giorno.</p></li>
+      <li><h3>Lenti a contatto</h3><p>Scegliamo insieme le lenti adatte ai tuoi occhi e alle tue abitudini, giornaliere, mensili o toriche per l'astigmatismo, e ci occupiamo noi dell'applicazione.</p></li>
+      <li><h3>Occhiali da vista e da sole</h3><p>Ti aiutiamo a scegliere la montatura guardando la forma del viso, i tuoi colori, il peso dell'occhiale e le lenti da montare, perché ti stia bene e sia comoda.</p></li>
+    </ul>
+  </section>
+
   <section class="palco" aria-labelledby="t-servizi">
     <div class="scena">
       <h2 class="vh" id="t-servizi">Cosa facciamo</h2>
       <ul class="servizi">
-        <li>Esame della vista</li>
-        <li>Occhiali da vista e da sole</li>
+        <li><h3>Esame della vista</h3><p>Un controllo approfondito della vista, con strumenti moderni, per trovare la correzione adatta a come usi gli occhi ogni giorno.</p></li>
+        <li><h3>Lenti a contatto</h3><p>Scegliamo insieme le lenti adatte ai tuoi occhi e alle tue abitudini, giornaliere, mensili o toriche per l'astigmatismo, e ci occupiamo noi dell'applicazione.</p></li>
+        <li><h3>Occhiali da vista e da sole</h3><p>Ti aiutiamo a scegliere la montatura guardando la forma del viso, i tuoi colori, il peso dell'occhiale e le lenti da montare, perché ti stia bene e sia comoda.</p></li>
       </ul>
       <div class="arco"><div class="dentro">
         <picture>
@@ -343,8 +358,9 @@ html{scroll-padding-bottom:var(--banner, 0px)}
           <img src="../foto/volta-1600.webp" srcset="../foto/volta-1600.webp 1600w, ../foto/volta-2800.webp 2800w" sizes="max(101vw, 160vh)" width="2800" height="1750" alt="La volta di mattoni a vista del negozio, vista da sotto">
         </picture>
         <ul class="servizi" aria-hidden="true">
-          <li>Esame della vista</li>
-          <li>Occhiali da vista e da sole</li>
+          <li><h3>Esame della vista</h3><p>Un controllo approfondito della vista, con strumenti moderni, per trovare la correzione adatta a come usi gli occhi ogni giorno.</p></li>
+          <li><h3>Lenti a contatto</h3><p>Scegliamo insieme le lenti adatte ai tuoi occhi e alle tue abitudini, giornaliere, mensili o toriche per l'astigmatismo, e ci occupiamo noi dell'applicazione.</p></li>
+          <li><h3>Occhiali da vista e da sole</h3><p>Ti aiutiamo a scegliere la montatura guardando la forma del viso, i tuoi colori, il peso dell'occhiale e le lenti da montare, perché ti stia bene e sia comoda.</p></li>
         </ul>
       </div></div>
     </div>
