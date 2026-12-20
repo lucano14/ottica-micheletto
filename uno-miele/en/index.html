@@ -134,16 +134,18 @@
   --carta:#FBFAF5; --sumi:#27221F; --keshi:#524E4D; --filetto:#DAD4C8; --bordeaux:#6B1F2A;
   --serif:"Cormorant", Garamond, serif; --sans:"Inter Tight", system-ui, sans-serif;
   --lato:8vw; --binario:18vh; --piede:6.2rem;
-  /* il colore pieno del nome, della volta e del piede, come l'ocra di Del Cambio: qui il bordeaux dell'insegna.
-     La variante miele (uno-miele/, generata da strumenti/inglese.py) mette solo la classe miele su html e cambia queste righe */
-  --campo:var(--bordeaux); --su-campo:var(--carta); --su-campo-2:rgba(251,250,245,.78); --azione:var(--bordeaux); --su-azione:var(--carta);
-  /* la volta: nel bordeaux sta sul colore pieno, nel miele torna sulla carta (il miele resta solo in apertura e nel piede) */
-  --scena:var(--campo); --su-scena:var(--su-campo); --su-scena-2:var(--su-campo-2);
+  /* il colore pieno del nome e del piede, come l'ocra di Del Cambio. La pagina è una sola in tre tavolozze:
+     uno/ è bordeaux, uno-miele/ e uno-pulita/ sono generate da strumenti/inglese.py con la classe miele o pulita su html */
+  --campo:var(--bordeaux); --su-campo:var(--carta); --azione:var(--bordeaux); --su-azione:var(--carta);
+  /* la volta e i servizi stanno sempre sulla carta, in tutte e tre */
+  --scena:var(--carta); --su-scena:var(--sumi);
 }
-.miele{--campo:#C99440; --su-campo:#231C17; --su-campo-2:#3B2D20; --azione:#231C17; --su-azione:var(--carta); --scena:var(--carta); --su-scena:var(--sumi); --su-scena-2:var(--keshi)}
+.miele{--campo:#C99440; --su-campo:#231C17; --azione:#231C17; --su-azione:var(--carta)}
+.pulita{--campo:var(--carta); --su-campo:var(--sumi); --azione:var(--sumi); --su-azione:var(--carta)}
 *{box-sizing:border-box}
 html{background:var(--carta);color:var(--sumi);-webkit-text-size-adjust:100%}
-body{margin:0;font:400 18px/1.7 var(--sans);font-kerning:normal;text-rendering:optimizeLegibility}
+/* una sola voce, come Café Cecilia, Chez Panisse e Septime: tutto il testo nel carattere del nome, la gerarchia la fanno misura e peso */
+body{margin:0;font:500 21px/1.55 var(--serif);font-variant-numeric:lining-nums;font-kerning:normal;text-rendering:optimizeLegibility}
 h1,h2,h3,p,ul,dl,dd,address{margin:0;padding:0;font:inherit}
 ul{list-style:none}
 ::selection{background:#EDE4CD;color:#27221F}
@@ -156,7 +158,7 @@ a:hover{text-decoration-color:currentColor}
 .segno svg{display:block;width:auto;height:46px}
 
 .schermo{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:start;align-items:start;padding:var(--binario) var(--lato) 12vh}
-.frase{font-size:clamp(1.5rem,2.05vw,2rem);line-height:1.4;letter-spacing:-.014em;text-wrap:balance}
+.frase{font-size:clamp(1.9rem,2.4vw,2.4rem);font-weight:400;line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
 
 /* il nome: in alto una fascia sulla griglia, come una carta intestata, e sotto solo il nome */
 .nome{grid-template-rows:auto 1fr auto;padding-bottom:4vh;container-type:inline-size}
@@ -167,10 +169,10 @@ a:hover{text-decoration-color:currentColor}
 .nome{background:var(--campo);color:var(--su-campo)}
 .palco,.scena,.servizi-tel{background:var(--scena);color:var(--su-scena)}
 .nome .segno{color:var(--su-campo)}
-.scena>.servizi p,.servizi-tel .servizi p{color:var(--su-scena-2)}
+
 .vie a{text-decoration-color:var(--sumi)}
 h1{grid-column:1/-1;grid-row:3;align-self:end;margin-top:8vh}
-h1 .ottica{display:block;font-size:13px;font-weight:500;line-height:1;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.1em}
+h1 .ottica{display:block;font-family:var(--sans);font-size:13px;font-weight:500;line-height:1;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.1em}
 /* il nome sta tutto tra i due margini: è largo 4,05 volte il suo corpo */
 h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--serif);letter-spacing:-.018em;margin-left:-.03em;white-space:nowrap}
 
@@ -179,14 +181,17 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .pupilla{position:absolute;left:50%;top:.705em;width:.118em;height:.118em;margin:-.059em 0 0 -.059em;border-radius:50%;background:currentColor;transform:translate(var(--px,0),var(--py,0));transition:transform .35s cubic-bezier(.2,.7,.3,1)}
 
 /* la volta: l'unica foto, con i servizi accanto (sul telefono stanno sotto il nome).
-   I servizi sono un indice come quello di Auerbach & Steele accanto al disegno del negozio: un filetto sopra ogni voce,
-   le tre voci distribuite dall'imposta dell'arco fino in basso, così il testo segue l'altezza della volta */
+   Il paragrafo comincia all'altezza della cima dell'arco; aprendosi, la foto lo copre con la sua copia chiara */
 .scena{position:relative;height:100vh;height:100svh;overflow:hidden}
-.scena .servizi{position:absolute;top:var(--binario);bottom:10vh;left:50%;right:var(--lato);max-width:30rem;display:flex;flex-direction:column;justify-content:space-between}
-.servizi h3{font:400 clamp(1.7rem,2.3vw,2.6rem)/1.08 var(--serif);letter-spacing:-.01em;text-wrap:balance}
-.servizi p{max-width:36ch;margin-top:.7rem;font-size:16px;line-height:1.6;color:var(--keshi);text-wrap:pretty}
-.servizi li{padding-top:1rem;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
-.servizi li+li{margin-top:2.2rem}
+.scena .servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);max-width:33.25rem;hyphens:auto}
+/* giustificato solo quando la colonna ha la sua larghezza piena: misura e corpo sono scelti perché in italiano e in inglese le righe vadano a capo senza buchi anche dove il browser non sillaba */
+@media (min-width:1270px){.scena .servizi{text-align:justify}}
+/* i tre servizi sono un solo paragrafo con il titolo in apertura, come la colonna di testo accanto alla foto di Via Carota */
+.servizi li,.servizi h3,.servizi p{display:inline}
+.servizi h3,.servizi p{font-size:1.3rem;line-height:1.5}
+.servizi h3{font-weight:700}
+.servizi h3::after{content:". "}
+.servizi p::after{content:" "}
 .servizi-tel{display:none}
 /* L'arco è una finestra che si ingrandisce. Quello che c'è dentro si rimpicciolisce di altrettanto, quindi foto e scritte restano ferme
    e si scopre solo più foto. Si muovono soltanto due trasformazioni e un'opacità, che il browser anima fuori dal filo principale:
@@ -202,36 +207,36 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 
 /* orari, dove e contatti sulla stessa riga; nei contatti telefono, email e Instagram come nella colonna Contact di Monmouth, poi il modulo */
 .contatti{min-height:calc(100svh - var(--piede));column-gap:3rem;row-gap:4.5rem}
-.contatti h2{padding-top:1rem;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:16px;font-weight:500;line-height:1.5;margin-bottom:1.8rem}
+.contatti h2{font-weight:700;line-height:1.4;margin-bottom:1.2rem}
 .modulo{margin-top:-.4rem}
 .orari{grid-column:1/5}
 .dove{grid-column:5/9}
 .scrivici{grid-column:9/13}
 .unito{white-space:nowrap}
 .orari .stato{max-width:14em}
-.settimana{margin-top:.8em;font-size:16px;line-height:1.5;color:var(--keshi)}
-.settimana div{display:grid;grid-template-columns:11em minmax(0,1fr)}
+.settimana{margin-top:1rem;line-height:1.45;color:var(--keshi)}
+.settimana div{display:grid;grid-template-columns:9.5em minmax(0,1fr)}
 .settimana div+div{margin-top:.3em}
-.settimana .oggi{color:var(--sumi);font-weight:500}
+.settimana .oggi{color:var(--sumi);font-weight:700}
 .dove address{font-style:normal}
-.dove .valli{margin-top:.8em;font-size:16px;color:var(--keshi)}
+.dove .valli{margin-top:1rem;line-height:1.45;color:var(--keshi);text-wrap:pretty}
 /* la mappa di Google compare sotto l'indirizzo solo dopo il sì: prima c'è solo il collegamento per mostrarla */
 .mappa{display:flex;flex-direction:column;max-width:380px;margin-top:1.2rem}
 .mappa iframe{flex:1;display:block;width:100%;min-height:240px;border:0}
 .senza[hidden]{display:none}
-.senza button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--sumi);font:500 16px/1.5 var(--sans);text-decoration:underline 1px;text-underline-offset:.3em;text-decoration-color:#A39D93;cursor:pointer;transition:text-decoration-color .2s}
+.senza button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--sumi);font:inherit;line-height:1.5;text-decoration:underline 1px;text-underline-offset:.3em;text-decoration-color:#A39D93;cursor:pointer;transition:text-decoration-color .2s}
 .senza button:hover{text-decoration-color:currentColor}
 /* il modulo: campi a riga, etichette piccole */
 .modulo{display:grid;gap:1rem}
-.campo label{display:block;margin-bottom:6px;font-size:14px;font-weight:500;line-height:1.5;color:var(--keshi)}
+.campo label{display:block;margin-bottom:6px;font-size:18px;font-weight:600;line-height:1.5;color:var(--keshi)}
 .campo input,.campo textarea{display:block;width:100%;padding:.4rem 0;border:0;border-bottom:1px solid #8F897F;border-radius:0;background:transparent;color:var(--sumi);font:inherit;line-height:1.5}
 .campo textarea{resize:vertical;min-height:4.8rem}
 a,button,input,textarea{scroll-margin-bottom:10px}
 .campo input:hover,.campo textarea:hover{border-bottom-color:var(--sumi)}
 .campo input:focus-visible,.campo textarea:focus-visible{outline:2px solid var(--sumi);outline-offset:4px;border-bottom-color:var(--sumi)}
-.modulo .nota{font-size:14px;line-height:1.5;color:var(--keshi)}
+.modulo .nota{font-size:18px;line-height:1.5;color:var(--keshi)}
 .modulo .nota:empty{display:none}
-.modulo button{min-height:44px;padding:0 1.6em;border:1px solid var(--azione);border-radius:0;background:transparent;color:var(--azione);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
+.modulo button{min-height:44px;padding:0 1.6em;border:1px solid var(--azione);border-radius:0;background:transparent;color:var(--azione);font:600 18px/1 var(--serif);cursor:pointer;transition:background-color .2s,color .2s}
 .modulo button:hover{background:var(--azione);color:var(--su-azione)}
 .modulo button:active{transform:translateY(1px)}
 /* sui tablet orari e dove affiancati, il modulo sotto per tutta la riga con nome ed email allineati alle due colonne */
@@ -239,7 +244,7 @@ a,button,input,textarea{scroll-margin-bottom:10px}
 .vie{display:flex;gap:2.4em;margin-top:1.8em;font-size:16px;font-weight:500}
 
 /* piede: come nei siti curati (Kinfolk, Lindberg, Labour and Wait) una fascia a parte nel colore pieno della pagina, con solo marchio, riga legale e link di servizio */
-footer{min-height:var(--piede);padding:1.6rem var(--lato) calc(1.6rem + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2.4rem;background:var(--campo);color:var(--su-campo);font-size:14px;line-height:1.6}
+footer{min-height:var(--piede);padding:1.6rem var(--lato) calc(1.6rem + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2.4rem;background:var(--campo);color:var(--su-campo);font-size:17px;line-height:1.6}
 footer .segno{color:var(--su-campo)}
 footer .segno svg{height:40px}
 footer .link{margin-left:auto;display:flex;flex-wrap:wrap;gap:.4rem 1.8em}
@@ -250,7 +255,7 @@ footer :focus-visible{outline-color:var(--su-campo)}
 /* contatti: telefono, email e Instagram in colonna sopra il modulo */
 .scrivici .recapiti{display:grid;gap:.7rem;margin-bottom:2.4rem}
 @media (min-width:761px) and (max-width:1100px){.scrivici .recapiti{display:flex;flex-wrap:wrap;gap:.8rem 2.4em}}
-.social,.mail,.tel{display:inline-flex;align-items:center;gap:.6em;font-size:16px;font-weight:500;color:var(--sumi);text-decoration-color:var(--sumi);white-space:nowrap}
+.social,.mail,.tel{display:inline-flex;align-items:center;gap:.6em;color:var(--sumi);text-decoration-color:var(--sumi);white-space:nowrap}
 .social svg,.mail svg,.tel svg{flex:none;width:22px;height:22px}
 
 /* recensioni: un box che manda alla scheda Google del negozio, per leggerle e per lasciarne una; nascosto finché non si decide (si vede con ?recensioni) */
@@ -262,12 +267,12 @@ footer :focus-visible{outline-color:var(--su-campo)}
 .riquadro .vie a{white-space:nowrap}
 
 /* scelta sui cookie: come Monmouth, Labour and Wait e Auerbach & Steele un riquadro piccolo in un angolo, testo corto con il link alla cookie policy, Rifiuta e Accetta uguali nel colore delle azioni; la pagina gli lascia il suo spazio */
-.consenso{position:fixed;z-index:20;left:24px;bottom:24px;width:min(400px,calc(100% - 48px));display:grid;gap:1.1rem;padding:1.4rem 1.5rem 1.5rem;background:var(--carta);border:1px solid var(--filetto);box-shadow:0 12px 40px rgba(39,34,31,.14);font-size:15px;line-height:1.55;color:var(--sumi)}
+.consenso{position:fixed;z-index:20;left:24px;bottom:24px;width:min(400px,calc(100% - 48px));display:grid;gap:1.1rem;padding:1.4rem 1.5rem 1.5rem;background:var(--carta);border:1px solid var(--filetto);box-shadow:0 12px 40px rgba(39,34,31,.14);font-size:18px;line-height:1.55;color:var(--sumi)}
 .consenso[hidden]{display:none}
 .consenso a{color:inherit;text-decoration-color:currentColor;text-underline-offset:.2em}
 .consenso .scelte{display:flex;gap:.6rem}
 footer{padding-bottom:calc(1.6rem + env(safe-area-inset-bottom) + var(--banner, 0px))}
-.consenso button{flex:1;min-height:44px;padding:0 1.2em;border:0;border-radius:0;background:var(--azione);color:var(--su-azione);font:500 15px/1 var(--sans);cursor:pointer;transition:background-color .2s}
+.consenso button{flex:1;min-height:44px;padding:0 1.2em;border:0;border-radius:0;background:var(--azione);color:var(--su-azione);font:600 18px/1 var(--serif);cursor:pointer;transition:background-color .2s}
 .consenso button:hover{background:color-mix(in srgb,var(--azione) 82%,var(--su-azione))}
 .consenso button:active{transform:translateY(1px)}
 html{scroll-padding-bottom:var(--banner, 0px)}
@@ -277,8 +282,6 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   /* la scena resta ferma solo finché l'arco si apre: con la rotella un tratto fermo a volta aperta dava l'idea di pagina bloccata */
   .js .palco{height:160vh;height:160svh;view-timeline:--palco block;view-timeline-inset:0}
   .js .scena{position:sticky;top:0}
-  /* fuori dalla foto le descrizioni tengono il loro posto ma non si vedono: le scopre la foto aprendosi, così le due copie restano allineate */
-  .js .scena>.servizi p{opacity:0}
   .js .arco,.js .dentro{will-change:transform}
   .js .arco{animation:apri linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
   .js .dentro{animation:fermo linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
@@ -303,7 +306,9 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 @media (max-width:760px),(max-width:1100px) and (orientation:portrait){
   .scena .servizi{display:none}
   .servizi-tel{display:block;padding:var(--binario) var(--lato) 0}
-  .servizi-tel h3{font-size:clamp(1.8rem,4.4vw,2.6rem)}
+  /* sul telefono la colonna è stretta: a bandiera, senza i buchi della giustificazione */
+  .servizi-tel .servizi{max-width:34rem}
+  .servizi-tel h3,.servizi-tel p{font-size:1.35rem}
   .arco{inset:var(--binario) var(--lato) 0}
   .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario));width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario));transform-origin:50% 100%}
 }
@@ -311,9 +316,9 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 /* telefono */
 @media (max-width:760px){
   :root{--lato:20px;--binario:12vh;--piede:11rem}
-  body{font-size:17px}
+  body{font-size:20px}
   .schermo{grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:10vh}
-  .frase{font-size:1.4rem;line-height:1.42}
+  .frase{font-size:1.75rem;line-height:1.22}
   .nome{padding-top:24px;padding-bottom:3vh}
   .nome .segno{grid-column:1/4}
   .segno svg{height:38px}

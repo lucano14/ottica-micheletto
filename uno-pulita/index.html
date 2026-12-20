@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="it" class="pulita">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+{
+  // Lingua: chi arriva da fuori con il browser in un'altra lingua va alla versione inglese; chi sceglie con il link in fondo resta dove ha scelto.
+  let scelta = null;
+  try { scelta = localStorage.getItem('lingua'); } catch (e) {}
+  const lingue = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'it'];
+  const vuole = scelta || (lingue.some(l => /^it\b/i.test(l)) ? 'it' : 'en');
+  let interno = false;
+  try { interno = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  if (document.documentElement.lang === 'it' && vuole === 'en' && !interno && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace('en/' + location.search + location.hash);
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.lingua'); if (a) try { localStorage.setItem('lingua', a.hreflang); } catch (e) {} });
+}
+</script>
+<title>Ottica Micheletto</title>
+<meta name="description" content="Ottico e ortottista in via Caviglione 39 a Pont Canavese dal 2001. Esame della vista, occhiali da vista e da sole. Telefono +39 0124 84713.">
+<meta name="theme-color" content="#FBFAF5">
+<link rel="icon" href="../marchio/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../marchio/favicon-arco.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../marchio/apple-touch-icon.png">
+<link rel="canonical" href="https://otticamicheletto.com/">
+<link rel="alternate" hreflang="it" href="https://otticamicheletto.com/">
+<link rel="alternate" hreflang="en" href="https://otticamicheletto.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://otticamicheletto.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ottica Micheletto">
+<meta property="og:title" content="Ottica Micheletto">
+<meta property="og:description" content="Ottico e ortottista a Pont Canavese dal 2001. Esame della vista, occhiali da vista e da sole.">
+<meta property="og:url" content="https://otticamicheletto.com/">
+<meta property="og:image" content="https://otticamicheletto.com/foto/condivisione-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La facciata del negozio con l'insegna Ottica Micheletto">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<script>
+{
+  // Prova da togliere a scelta fatta: ?volta=ferma toglie il movimento della volta.
+  const q = new URLSearchParams(location.search), h = document.documentElement;
+  if (q.get('volta') !== 'ferma' && !matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('js');
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://otticamicheletto.com/#sito",
+      "url": "https://otticamicheletto.com/",
+      "name": "Ottica Micheletto",
+      "inLanguage": "it"
+    },
+    {
+      "@type": "Optician",
+      "@id": "https://otticamicheletto.com/#negozio",
+      "name": "Ottica Micheletto",
+      "legalName": "Eredi Ottica Micheletto Enrico di Micheletto Silvio & C. snc",
+      "vatID": "IT08426510015",
+      "url": "https://otticamicheletto.com/",
+      "image": "https://otticamicheletto.com/foto/condivisione-1200x630.jpg",
+      "logo": "https://otticamicheletto.com/marchio/favicon-192.png",
+      "description": "Ottico e ortottista a Pont Canavese dal 2001. Esame della vista, occhiali da vista e da sole.",
+      "foundingDate": "2001",
+      "email": "info@otticamicheletto.com",
+      "telephone": "+39 0124 84713",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Via Caviglione 39",
+        "postalCode": "10085",
+        "addressLocality": "Pont Canavese",
+        "addressRegion": "TO",
+        "addressCountry": "IT"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 45.4199685,
+        "longitude": 7.5953576
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&query_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Monday",
+          "opens": "15:00",
+          "closes": "19:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "09:30",
+          "closes": "12:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "15:00",
+          "closes": "19:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "00:00",
+          "closes": "00:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/otticamicheletto/"
+      ],
+      "areaServed": [
+        "Pont Canavese",
+        "Valle Orco",
+        "Valle Soana",
+        "Cuorgnè"
+      ]
+    }
+  ]
+}
+</script>
+<style>
+@font-face{font-family:"Cormorant";src:url("../caratteri/CormorantGaramond-VF.ttf") format("truetype");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("../caratteri/InterTight-VF.ttf") format("truetype");font-weight:100 900;font-display:swap}
+
+:root{
+  --carta:#FBFAF5; --sumi:#27221F; --keshi:#524E4D; --filetto:#DAD4C8; --bordeaux:#6B1F2A;
+  --serif:"Cormorant", Garamond, serif; --sans:"Inter Tight", system-ui, sans-serif;
+  --lato:8vw; --binario:18vh; --piede:6.2rem;
+  /* il colore pieno del nome e del piede, come l'ocra di Del Cambio. La pagina è una sola in tre tavolozze:
+     uno/ è bordeaux, uno-miele/ e uno-pulita/ sono generate da strumenti/inglese.py con la classe miele o pulita su html */
+  --campo:var(--bordeaux); --su-campo:var(--carta); --azione:var(--bordeaux); --su-azione:var(--carta);
+  /* la volta e i servizi stanno sempre sulla carta, in tutte e tre */
+  --scena:var(--carta); --su-scena:var(--sumi);
+}
+.miele{--campo:#C99440; --su-campo:#231C17; --azione:#231C17; --su-azione:var(--carta)}
+.pulita{--campo:var(--carta); --su-campo:var(--sumi); --azione:var(--sumi); --su-azione:var(--carta)}
+*{box-sizing:border-box}
+html{background:var(--carta);color:var(--sumi);-webkit-text-size-adjust:100%}
+/* una sola voce, come Café Cecilia, Chez Panisse e Septime: tutto il testo nel carattere del nome, la gerarchia la fanno misura e peso */
+body{margin:0;font:500 21px/1.55 var(--serif);font-variant-numeric:lining-nums;font-kerning:normal;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,dl,dd,address{margin:0;padding:0;font:inherit}
+ul{list-style:none}
+::selection{background:#EDE4CD;color:#27221F}
+a{color:inherit;text-decoration:underline 1px;text-underline-offset:.3em;text-decoration-color:#A39D93;transition:text-decoration-color .2s}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--sumi);outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.segno{display:block;width:max-content;color:var(--bordeaux)}
+.segno svg{display:block;width:auto;height:46px}
+
+.schermo{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:start;align-items:start;padding:var(--binario) var(--lato) 12vh}
+.frase{font-size:clamp(1.9rem,2.4vw,2.4rem);font-weight:400;line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+
+/* il nome: in alto una fascia sulla griglia, come una carta intestata, e sotto solo il nome */
+.nome{grid-template-rows:auto 1fr auto;padding-bottom:4vh;container-type:inline-size}
+/* con la fascia dei cookie aperta il nome resta tutto sopra di lei */
+.nome{min-height:calc(100svh - var(--banner, 0px))}
+.nome .segno{grid-column:1/3;grid-row:1}
+/* il nome sta sul colore pieno; servizi e volta sul colore della scena */
+.nome{background:var(--campo);color:var(--su-campo)}
+.palco,.scena,.servizi-tel{background:var(--scena);color:var(--su-scena)}
+.nome .segno{color:var(--su-campo)}
+
+.vie a{text-decoration-color:var(--sumi)}
+h1{grid-column:1/-1;grid-row:3;align-self:end;margin-top:8vh}
+h1 .ottica{display:block;font-family:var(--sans);font-size:13px;font-weight:500;line-height:1;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.1em}
+/* il nome sta tutto tra i due margini: è largo 4,05 volte il suo corpo */
+h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--serif);letter-spacing:-.018em;margin-left:-.03em;white-space:nowrap}
+
+/* la o finale ha la pupilla, che guarda il puntatore */
+.occhio{position:relative}
+.pupilla{position:absolute;left:50%;top:.705em;width:.118em;height:.118em;margin:-.059em 0 0 -.059em;border-radius:50%;background:currentColor;transform:translate(var(--px,0),var(--py,0));transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+
+/* la volta: l'unica foto, con i servizi accanto (sul telefono stanno sotto il nome).
+   Il paragrafo comincia all'altezza della cima dell'arco; aprendosi, la foto lo copre con la sua copia chiara */
+.scena{position:relative;height:100vh;height:100svh;overflow:hidden}
+.scena .servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);max-width:33.25rem;hyphens:auto}
+/* giustificato solo quando la colonna ha la sua larghezza piena: misura e corpo sono scelti perché in italiano e in inglese le righe vadano a capo senza buchi anche dove il browser non sillaba */
+@media (min-width:1270px){.scena .servizi{text-align:justify}}
+/* i tre servizi sono un solo paragrafo con il titolo in apertura, come la colonna di testo accanto alla foto di Via Carota */
+.servizi li,.servizi h3,.servizi p{display:inline}
+.servizi h3,.servizi p{font-size:1.3rem;line-height:1.5}
+.servizi h3{font-weight:700}
+.servizi h3::after{content:". "}
+.servizi p::after{content:" "}
+.servizi-tel{display:none}
+/* L'arco è una finestra che si ingrandisce. Quello che c'è dentro si rimpicciolisce di altrettanto, quindi foto e scritte restano ferme
+   e si scopre solo più foto. Si muovono soltanto due trasformazioni e un'opacità, che il browser anima fuori dal filo principale:
+   scorrendo non deve né ricalcolare né ridisegnare niente. */
+.arco{position:absolute;inset:var(--binario) 57% 0 15%;overflow:hidden;border-radius:999px 999px 0 0;transform-origin:50% 100%}
+/* .dentro copre tutta la scena: 15 e 28 sono il margine sinistro e la larghezza dell'arco in centesimi di scena */
+.dentro{position:absolute;left:calc(-100% * 15 / 28);top:calc(-1 * var(--binario));width:calc(100% * 100 / 28);height:calc(100% + var(--binario));transform-origin:29% 100%}
+/* foto e velo sbordano di 6px oltre la scena: con l'arco ingrandito il browser arrotonda le posizioni di un paio di pixel e ai bordi restava una riga di carta */
+.dentro img{position:absolute;left:-6px;top:-6px;width:calc(100% + 12px);height:calc(100% + 12px);object-fit:cover}
+.dentro::after{content:"";position:absolute;inset:-6px;background:#171412;opacity:0}
+/* la stessa lista in chiaro sta dentro l'arco: si vede solo dove c'è già la foto */
+.dentro .servizi,.dentro .servizi p{z-index:1;color:var(--carta);text-shadow:0 0 .5em rgba(23,20,18,.6)}
+
+/* orari, dove e contatti sulla stessa riga; nei contatti telefono, email e Instagram come nella colonna Contact di Monmouth, poi il modulo */
+.contatti{min-height:calc(100svh - var(--piede));column-gap:3rem;row-gap:4.5rem}
+.contatti h2{font-weight:700;line-height:1.4;margin-bottom:1.2rem}
+.modulo{margin-top:-.4rem}
+.orari{grid-column:1/5}
+.dove{grid-column:5/9}
+.scrivici{grid-column:9/13}
+.unito{white-space:nowrap}
+.orari .stato{max-width:14em}
+.settimana{margin-top:1rem;line-height:1.45;color:var(--keshi)}
+.settimana div{display:grid;grid-template-columns:9.5em minmax(0,1fr)}
+.settimana div+div{margin-top:.3em}
+.settimana .oggi{color:var(--sumi);font-weight:700}
+.dove address{font-style:normal}
+.dove .valli{margin-top:1rem;line-height:1.45;color:var(--keshi);text-wrap:pretty}
+/* la mappa di Google compare sotto l'indirizzo solo dopo il sì: prima c'è solo il collegamento per mostrarla */
+.mappa{display:flex;flex-direction:column;max-width:380px;margin-top:1.2rem}
+.mappa iframe{flex:1;display:block;width:100%;min-height:240px;border:0}
+.senza[hidden]{display:none}
+.senza button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--sumi);font:inherit;line-height:1.5;text-decoration:underline 1px;text-underline-offset:.3em;text-decoration-color:#A39D93;cursor:pointer;transition:text-decoration-color .2s}
+.senza button:hover{text-decoration-color:currentColor}
+/* il modulo: campi a riga, etichette piccole */
+.modulo{display:grid;gap:1rem}
+.campo label{display:block;margin-bottom:6px;font-size:18px;font-weight:600;line-height:1.5;color:var(--keshi)}
+.campo input,.campo textarea{display:block;width:100%;padding:.4rem 0;border:0;border-bottom:1px solid #8F897F;border-radius:0;background:transparent;color:var(--sumi);font:inherit;line-height:1.5}
+.campo textarea{resize:vertical;min-height:4.8rem}
+a,button,input,textarea{scroll-margin-bottom:10px}
+.campo input:hover,.campo textarea:hover{border-bottom-color:var(--sumi)}
+.campo input:focus-visible,.campo textarea:focus-visible{outline:2px solid var(--sumi);outline-offset:4px;border-bottom-color:var(--sumi)}
+.modulo .nota{font-size:18px;line-height:1.5;color:var(--keshi)}
+.modulo .nota:empty{display:none}
+.modulo button{min-height:44px;padding:0 1.6em;border:1px solid var(--azione);border-radius:0;background:transparent;color:var(--azione);font:600 18px/1 var(--serif);cursor:pointer;transition:background-color .2s,color .2s}
+.modulo button:hover{background:var(--azione);color:var(--su-azione)}
+.modulo button:active{transform:translateY(1px)}
+/* sui tablet orari e dove affiancati, il modulo sotto per tutta la riga con nome ed email allineati alle due colonne */
+@media (min-width:761px) and (max-width:1100px){.orari{grid-column:1/7}.dove{grid-column:7/13}.scrivici{grid-column:1/13}.scrivici .modulo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3rem}.modulo>:nth-child(n+3){grid-column:1/-1}.settimana div{grid-template-columns:minmax(0,1fr)}}
+.vie{display:flex;gap:2.4em;margin-top:1.8em;font-size:16px;font-weight:500}
+
+/* piede: come nei siti curati (Kinfolk, Lindberg, Labour and Wait) una fascia a parte nel colore pieno della pagina, con solo marchio, riga legale e link di servizio */
+footer{min-height:var(--piede);padding:1.6rem var(--lato) calc(1.6rem + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2.4rem;background:var(--campo);color:var(--su-campo);font-size:17px;line-height:1.6}
+footer .segno{color:var(--su-campo)}
+footer .segno svg{height:40px}
+footer .link{margin-left:auto;display:flex;flex-wrap:wrap;gap:.4rem 1.8em}
+footer a,footer button{color:inherit;text-decoration:underline 1px;text-decoration-color:currentColor;text-underline-offset:.25em}
+footer a:hover,footer button:hover{text-decoration-thickness:2px}
+footer button{padding:0;border:0;background:none;font:inherit;cursor:pointer}
+footer :focus-visible{outline-color:var(--su-campo)}
+/* contatti: telefono, email e Instagram in colonna sopra il modulo */
+.scrivici .recapiti{display:grid;gap:.7rem;margin-bottom:2.4rem}
+@media (min-width:761px) and (max-width:1100px){.scrivici .recapiti{display:flex;flex-wrap:wrap;gap:.8rem 2.4em}}
+.social,.mail,.tel{display:inline-flex;align-items:center;gap:.6em;color:var(--sumi);text-decoration-color:var(--sumi);white-space:nowrap}
+.social svg,.mail svg,.tel svg{flex:none;width:22px;height:22px}
+
+/* recensioni: un box che manda alla scheda Google del negozio, per leggerle e per lasciarne una; nascosto finché non si decide (si vede con ?recensioni) */
+.recensioni{padding:var(--binario) var(--lato) 0}
+.riquadro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.6rem 4rem;padding:2.4rem 2.6rem;border:1px solid var(--filetto)}
+.riquadro h2{font-size:16px;font-weight:500;line-height:1.5;margin-bottom:1rem}
+.vie{display:flex;gap:2.4em;margin-top:1.8em;font-size:16px;font-weight:500}
+.riquadro .vie{margin-top:0;flex-wrap:wrap;gap:.8rem 2.4em}
+.riquadro .vie a{white-space:nowrap}
+
+/* scelta sui cookie: come Monmouth, Labour and Wait e Auerbach & Steele un riquadro piccolo in un angolo, testo corto con il link alla cookie policy, Rifiuta e Accetta uguali nel colore delle azioni; la pagina gli lascia il suo spazio */
+.consenso{position:fixed;z-index:20;left:24px;bottom:24px;width:min(400px,calc(100% - 48px));display:grid;gap:1.1rem;padding:1.4rem 1.5rem 1.5rem;background:var(--carta);border:1px solid var(--filetto);box-shadow:0 12px 40px rgba(39,34,31,.14);font-size:18px;line-height:1.55;color:var(--sumi)}
+.consenso[hidden]{display:none}
+.consenso a{color:inherit;text-decoration-color:currentColor;text-underline-offset:.2em}
+.consenso .scelte{display:flex;gap:.6rem}
+footer{padding-bottom:calc(1.6rem + env(safe-area-inset-bottom) + var(--banner, 0px))}
+.consenso button{flex:1;min-height:44px;padding:0 1.2em;border:0;border-radius:0;background:var(--azione);color:var(--su-azione);font:600 18px/1 var(--serif);cursor:pointer;transition:background-color .2s}
+.consenso button:hover{background:color-mix(in srgb,var(--azione) 82%,var(--su-azione))}
+.consenso button:active{transform:translateY(1px)}
+html{scroll-padding-bottom:var(--banner, 0px)}
+
+/* movimento legato allo scorrimento, solo se il browser lo sa fare */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  /* la scena resta ferma solo finché l'arco si apre: con la rotella un tratto fermo a volta aperta dava l'idea di pagina bloccata */
+  .js .palco{height:160vh;height:160svh;view-timeline:--palco block;view-timeline-inset:0}
+  .js .scena{position:sticky;top:0}
+  .js .arco,.js .dentro{will-change:transform}
+  .js .arco{animation:apri linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
+  .js .dentro{animation:fermo linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
+  .js .dentro::after{will-change:opacity;animation:scurisci linear both;animation-timeline:--palco;animation-range:contain 0% contain 80%}
+  @media (max-width:760px),(max-width:1100px) and (orientation:portrait){
+    .js .arco{animation-name:apri-tel;animation-range:contain 0% contain 62%}
+    .js .dentro{animation-name:fermo-tel;animation-range:contain 0% contain 62%}
+    .js .dentro::after{animation-range:contain 0% contain 50%}
+  }
+}}
+/* L'arco cresce fino a 5,2 volte (1,8 sul telefono): quanto basta per coprire tutto lo schermo.
+   Il contenuto si rimpicciolisce dell'inverso esatto a ogni tappa, così resta fermo (righe generate, non a mano). */
+@keyframes apri{to{transform:scale(5.2)}}
+@keyframes fermo{0.000%{transform:scale(1.00000)}0.832%{transform:scale(0.96624)}1.693%{transform:scale(0.93361)}2.584%{transform:scale(0.90209)}3.507%{transform:scale(0.87163)}4.461%{transform:scale(0.84220)}5.449%{transform:scale(0.81377)}6.471%{transform:scale(0.78629)}7.529%{transform:scale(0.75974)}8.625%{transform:scale(0.73409)}9.758%{transform:scale(0.70930)}10.931%{transform:scale(0.68536)}12.145%{transform:scale(0.66222)}13.401%{transform:scale(0.63986)}14.701%{transform:scale(0.61825)}16.047%{transform:scale(0.59738)}17.440%{transform:scale(0.57721)}18.881%{transform:scale(0.55772)}20.373%{transform:scale(0.53889)}21.917%{transform:scale(0.52069)}23.515%{transform:scale(0.50311)}25.169%{transform:scale(0.48613)}26.880%{transform:scale(0.46971)}28.651%{transform:scale(0.45385)}30.485%{transform:scale(0.43853)}32.382%{transform:scale(0.42372)}34.345%{transform:scale(0.40942)}36.377%{transform:scale(0.39559)}38.481%{transform:scale(0.38224)}40.657%{transform:scale(0.36933)}42.910%{transform:scale(0.35686)}45.241%{transform:scale(0.34481)}47.654%{transform:scale(0.33317)}50.152%{transform:scale(0.32192)}52.736%{transform:scale(0.31105)}55.411%{transform:scale(0.30055)}58.179%{transform:scale(0.29040)}61.044%{transform:scale(0.28060)}64.009%{transform:scale(0.27112)}67.078%{transform:scale(0.26197)}70.254%{transform:scale(0.25312)}73.541%{transform:scale(0.24458)}76.942%{transform:scale(0.23632)}80.463%{transform:scale(0.22834)}84.107%{transform:scale(0.22063)}87.878%{transform:scale(0.21318)}91.781%{transform:scale(0.20598)}95.820%{transform:scale(0.19903)}100.000%{transform:scale(0.19231)}}
+@keyframes apri-tel{to{transform:scale(1.8)}}
+@keyframes fermo-tel{0.000%{transform:scale(1.00000)}4.677%{transform:scale(0.96393)}9.530%{transform:scale(0.92916)}14.564%{transform:scale(0.89565)}19.787%{transform:scale(0.86334)}25.204%{transform:scale(0.83220)}30.825%{transform:scale(0.80218)}36.656%{transform:scale(0.77325)}42.705%{transform:scale(0.74536)}48.981%{transform:scale(0.71847)}55.491%{transform:scale(0.69256)}62.245%{transform:scale(0.66758)}69.252%{transform:scale(0.64350)}76.520%{transform:scale(0.62028)}84.061%{transform:scale(0.59791)}91.884%{transform:scale(0.57634)}100.000%{transform:scale(0.55556)}}
+@keyframes scurisci{to{opacity:.5}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+/* volta sul telefono e sui tablet in verticale: i servizi sotto il nome e l'arco largo, da solo */
+@media (max-width:760px),(max-width:1100px) and (orientation:portrait){
+  .scena .servizi{display:none}
+  .servizi-tel{display:block;padding:var(--binario) var(--lato) 0}
+  /* sul telefono la colonna è stretta: a bandiera, senza i buchi della giustificazione */
+  .servizi-tel .servizi{max-width:34rem}
+  .servizi-tel h3,.servizi-tel p{font-size:1.35rem}
+  .arco{inset:var(--binario) var(--lato) 0}
+  .dentro{left:calc(-1 * var(--lato));top:calc(-1 * var(--binario));width:calc(100% + 2 * var(--lato));height:calc(100% + var(--binario));transform-origin:50% 100%}
+}
+
+/* telefono */
+@media (max-width:760px){
+  :root{--lato:20px;--binario:12vh;--piede:11rem}
+  body{font-size:20px}
+  .schermo{grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:10vh}
+  .frase{font-size:1.75rem;line-height:1.22}
+  .nome{padding-top:24px;padding-bottom:3vh}
+  .nome .segno{grid-column:1/4}
+  .segno svg{height:38px}
+  .contatti{row-gap:4rem}
+  .orari,.dove,.scrivici{grid-column:1/-1}
+  .settimana div{grid-template-columns:10em minmax(0,1fr)}
+  footer{flex-direction:column;align-items:start}
+  footer .link{margin-left:0}
+  .consenso{left:12px;bottom:12px;width:calc(100% - 24px)}
+}
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="marchio" viewBox="0 0 100 114">
+<g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="4.4" d="M2.2 114V50A47.8 47.8 0 0 1 97.8 50V114"/><path stroke-width="2.4" d="M9.6 114V50A40.4 40.4 0 0 1 90.4 50V114"/></g>
+<path transform="translate(50 73) scale(.76) translate(-50 -50)" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7.1 78C7.8 73.4 14.7 74.4 14 79C13.9 80.4 13.1 81.5 13.3 82.9C13.2 83.7 14.3 84.3 14.9 84.4C17.1 84.7 19.5 83.8 20.9 82.1C28.4 73.2 34.6 63.3 41.1 53.7C49.4 41.5 57.8 29.3 64.7 16.2C65.9 14 67 11.8 69.8 12C72.6 12.2 74 15.1 73.1 17.6C71.2 22.8 70.4 28.2 68.4 33.4C66.6 38.1 64.9 43 62.5 47.5C59.9 52.5 57.4 57.5 54.5 62.4C52.3 66.3 49.6 69.8 47.2 73.6C45.5 76.1 44.3 79 43.4 81.8C42.9 82.9 44.6 83.2 45.3 83.2C47 83.4 48.8 80.6 49.5 79.3C60.8 60 72.8 41.1 83.7 21.5C85 19 85.5 16 89 16C92.3 16 93.6 19.7 92.5 22.4C90.7 27.1 89 31.8 87.4 36.5C85.4 42.3 83.5 48.2 81.1 53.9C79.3 58.3 77.1 62.4 75.4 66.8C74.1 70.2 72.5 73.6 71.9 77.3C71.6 79 71.8 81.3 73 82.6C73.7 83.3 74.7 83.9 75.6 83.8C76.7 83.8 78.1 82.5 78.3 81.4C78.5 80.6 79 78.2 77.7 77.9C76.9 77.6 75.8 78.8 75.2 79.2C73 80.2 71.5 76.9 73.6 75.9C75.4 75.1 76.5 73.8 78.7 74.4C82.1 75.3 82.2 79.1 81.7 82C81.2 84.5 78.8 87 76.4 87.6C74.3 88.1 71.9 87.3 70.2 86C67.5 83.9 66.6 80.2 66.5 77C66.4 72.8 67.1 68.6 68 64.5C69.1 59.7 70.9 55 72.9 50.4C75.3 44.7 78.9 39.5 82 34C84.4 29.7 87.9 26 89.8 21.3C90.1 20.6 90.1 19 89 19C87.3 19 86.9 21.8 86.3 22.9C75.4 42.5 63.4 61.4 52.2 80.9C50.8 83.3 48.4 86.5 45.3 86.6C42.2 86.6 39.3 84.5 39.6 81.2C39.7 77.7 39.7 74 40.8 70.7C42.3 66.3 44.1 62.1 46 57.9C48.4 52.8 51.2 47.9 53.8 42.9C56.2 38.4 59.3 34.4 62 30.1C64.9 25.7 68.5 21.6 70.3 16.6C70.5 16 70.4 15.1 69.6 15C68.3 14.9 67.8 16.7 67.4 17.6C60.4 30.8 53.2 43.9 44.9 56.3C38.3 66 30.8 75.1 23.2 84.1C21.2 86.6 17.8 88.2 14.6 88C12.5 87.9 10.4 86.4 9.4 84.5C8.3 82.5 6.8 80.5 7.1 78ZM77 77.7C77 79.4 75.7 80.7 74 80.7C72.4 80.7 71 79.4 71 77.7C71 76.1 72.4 74.7 74 74.7C75.7 74.7 77 76.1 77 77.7Z"/>
+</symbol>
+</defs></svg>
+
+<div class="consenso" id="consenso" role="region" aria-label="Scelta sui cookie" hidden>
+  <p>Usiamo cookie di terze parti solo per mostrarti la mappa di Google. <a href="../privacy/#mappa">Cookie policy</a></p>
+  <p class="scelte"><button type="button" data-mappa="no">Rifiuta</button><button type="button" data-mappa="si">Accetta</button></p>
+</div>
+
+<header class="schermo nome">
+  <span class="segno" aria-hidden="true"><svg viewBox="0 0 100 114" focusable="false"><use href="#marchio"/></svg></span>
+  <h1><span class="ottica">Ottica</span> <span class="micheletto">Michelett<span class="occhio">o<span class="pupilla" aria-hidden="true"></span></span></span></h1>
+</header>
+
+<main>
+  <section class="servizi-tel" aria-labelledby="t-servizi-tel">
+    <h2 class="vh" id="t-servizi-tel">Cosa facciamo</h2>
+    <ul class="servizi">
+      <li><h3>Esame della vista</h3><p>Un controllo approfondito della vista, con strumenti moderni, per trovare la correzione adatta a come usi gli occhi ogni giorno.</p></li>
+      <li><h3>Lenti a contatto</h3><p>Scegliamo insieme le lenti adatte ai tuoi occhi e alle tue abitudini, giornaliere, mensili o toriche per l'astigmatismo, e ci occupiamo noi dell'applicazione.</p></li>
+      <li><h3>Occhiali da vista e da sole</h3><p>Ti aiutiamo a scegliere la montatura guardando la forma del viso, i tuoi colori, il peso dell'occhiale e le lenti da montare, perché ti stia bene e sia comoda.</p></li>
+    </ul>
+  </section>
+
+  <section class="palco" aria-labelledby="t-servizi">
+    <div class="scena">
+      <h2 class="vh" id="t-servizi">Cosa facciamo</h2>
+      <ul class="servizi">
+        <li><h3>Esame della vista</h3><p>Un controllo approfondito della vista, con strumenti moderni, per trovare la correzione adatta a come usi gli occhi ogni giorno.</p></li>
+        <li><h3>Lenti a contatto</h3><p>Scegliamo insieme le lenti adatte ai tuoi occhi e alle tue abitudini, giornaliere, mensili o toriche per l'astigmatismo, e ci occupiamo noi dell'applicazione.</p></li>
+        <li><h3>Occhiali da vista e da sole</h3><p>Ti aiutiamo a scegliere la montatura guardando la forma del viso, i tuoi colori, il peso dell'occhiale e le lenti da montare, perché ti stia bene e sia comoda.</p></li>
+      </ul>
+      <div class="arco"><div class="dentro">
+        <picture>
+          <source media="(max-width: 760px)" srcset="../foto/volta-tel-760.webp 760w, ../foto/volta-tel-1080.webp 1080w" sizes="105vw">
+          <img src="../foto/volta-1600.webp" srcset="../foto/volta-1600.webp 1600w, ../foto/volta-2800.webp 2800w" sizes="max(101vw, 160vh)" width="2800" height="1750" alt="La volta di mattoni a vista del negozio, vista da sotto">
+        </picture>
+        <ul class="servizi" aria-hidden="true">
+          <li><h3>Esame della vista</h3><p>Un controllo approfondito della vista, con strumenti moderni, per trovare la correzione adatta a come usi gli occhi ogni giorno.</p></li>
+          <li><h3>Lenti a contatto</h3><p>Scegliamo insieme le lenti adatte ai tuoi occhi e alle tue abitudini, giornaliere, mensili o toriche per l'astigmatismo, e ci occupiamo noi dell'applicazione.</p></li>
+          <li><h3>Occhiali da vista e da sole</h3><p>Ti aiutiamo a scegliere la montatura guardando la forma del viso, i tuoi colori, il peso dell'occhiale e le lenti da montare, perché ti stia bene e sia comoda.</p></li>
+        </ul>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="recensioni" id="recensioni" aria-labelledby="t-recensioni" hidden>
+    <div class="riquadro">
+      <div>
+        <h2 id="t-recensioni">Cosa dicono di noi</h2>
+        <p class="frase">Le recensioni dei nostri clienti sono su Google.</p>
+      </div>
+      <p class="vie"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ottica+Micheletto+Via+Caviglione+39+Pont+Canavese&amp;query_place_id=ChIJm4IYUKH0iEcREu1BfaQkxdE">Leggi le recensioni</a> <a href="https://search.google.com/local/writereview?placeid=ChIJm4IYUKH0iEcREu1BfaQkxdE">Lascia una recensione</a></p>
+    </div>
+  </section>
+  <script>if (new URLSearchParams(location.search).has('recensioni')) document.getElementById('recensioni').hidden = false;</script>
+
+  <section class="schermo contatti">
+    <div class="orari" id="orari">
+      <h2>Orari</h2>
+      <!-- la frase fissa resta solo se lo script non parte -->
+      <p class="frase stato" data-stato>Aperti dal lunedì pomeriggio al sabato.</p>
+      <dl class="settimana">
+        <div data-giorni="1"><dt>Lunedì</dt><dd><span class="unito">dalle 15 alle 19</span></dd></div>
+        <div data-giorni="23456"><dt>Da martedì a sabato</dt><dd><span class="unito">dalle 9.30 alle 12.30</span> e <span class="unito">dalle 15 alle 19</span></dd></div>
+        <div data-giorni="0"><dt>Domenica</dt><dd>chiuso</dd></div>
+      </dl>
+    </div>
+    <div class="dove" id="dove">
+      <h2>Dove</h2>
+      <address class="frase">Via Caviglione 39<br>10085<br>Pont Canavese (TO)</address>
+      <p class="valli">Dal 2001, dove cominciano le valli Orco e Soana.</p>
+      <div class="mappa" data-src="https://www.google.com/maps?q=Via+Caviglione+39,+10085+Pont+Canavese+TO&amp;z=17&amp;hl=it&amp;output=embed" data-titolo="Il negozio sulla mappa di Google">
+        <div class="senza"><button type="button" data-mappa="si" hidden>Mostra la mappa</button></div>
+      </div>
+    </div>
+    <div class="scrivici" id="scrivici">
+      <h2>Contatti</h2>
+      <ul class="recapiti">
+        <li><a class="tel" href="tel:+39012484713"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 2.8h2.6l1.4 3.8-1.9 1.2a9.6 9.6 0 0 0 4.9 4.9l1.2-1.9 3.8 1.4v2.6a1.8 1.8 0 0 1-1.8 1.8A13.6 13.6 0 0 1 3.4 4.6a1.8 1.8 0 0 1 1.8-1.8z"/></svg>+39&nbsp;0124&nbsp;84713</a></li>
+        <li><a class="mail" href="mailto:info@otticamicheletto.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 7 12 13l8.2-6"/></svg>info@otticamicheletto.com</a></li>
+        <li><a class="social" href="https://www.instagram.com/otticamicheletto/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@otticamicheletto</a></li>
+      </ul>
+      <form class="modulo" id="modulo" action="mailto:info@otticamicheletto.com" method="post" enctype="text/plain">
+        <p class="campo"><label for="m-nome">Nome</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></p>
+        <p class="campo"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required></p>
+        <p class="campo"><label for="m-messaggio">Messaggio</label><textarea id="m-messaggio" name="messaggio" rows="3" maxlength="1200" required></textarea></p>
+        <p><button type="submit">Prepara l'email</button></p>
+        <p class="nota" id="m-esito" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="segno" aria-hidden="true"><svg viewBox="0 0 100 114" focusable="false"><use href="#marchio"/></svg></span>
+  <p>© 2026 Ottica Micheletto, P.&nbsp;IVA&nbsp;08426510015</p>
+  <p class="link"><a href="../privacy/">Privacy</a>
+    <button type="button" class="preferenze" hidden>Cookie</button>
+    <a class="lingua" href="en/" hreflang="en" lang="en">English</a>
+  </p>
+</footer>
+
+
+<script>
+{
+  // shortcut: nelle bozze il messaggio parte dal programma di posta di chi scrive; nel sito vero il modulo lo manderà da solo
+  const f = document.getElementById('modulo');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const d = new FormData(f);
+    const corpo = `${d.get('messaggio').replace(/\r?\n/g, '\r\n')}\r\n\r\n${d.get('nome')}\r\n${d.get('email')}`;
+    location.href = 'mailto:info@otticamicheletto.com?subject=' + encodeURIComponent('Messaggio dal sito') + '&body=' + encodeURIComponent(corpo);
+    document.getElementById('m-esito').innerHTML = 'Se il programma di posta non si è aperto, scrivici a <a href="mailto:info@otticamicheletto.com">info@otticamicheletto.com</a> o chiamaci al <a href="tel:+39012484713">+39&nbsp;0124&nbsp;84713</a>.';
+  });
+}
+</script>
+<script type="module" src="../js/mappa.js"></script>
+<script type="module" src="../js/comune.js"></script>
+<script>
+{
+  // La o di Micheletto guarda il puntatore. Si muove solo quando si muove chi guarda.
+  const occhio = document.querySelector('.occhio');
+  // spostamento della pupilla in em, su un'ellisse dentro l'occhiello della o, più corto se il puntatore è vicino
+  const sguardo = (dx, dy, em) => {
+    const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / (em * 1.2));
+    return [dx / d * k * .072, dy / d * k * .085];
+  };
+  console.assert(sguardo(0, 0, 300).every(v => v === 0));
+  console.assert(Math.abs(sguardo(-5000, 0, 300)[0] + .072) < 1e-9 && sguardo(0, 5000, 300)[1] === .085);
+  let x = 0, y = 0, attesa = 0;
+  const muovi = () => {
+    attesa = 0;
+    const r = occhio.getBoundingClientRect(), em = parseFloat(getComputedStyle(occhio).fontSize);
+    const [sx, sy] = sguardo(x - (r.left + r.width / 2), y - (r.top + em * .705), em);
+    occhio.style.setProperty('--px', (sx * em).toFixed(1) + 'px');
+    occhio.style.setProperty('--py', (sy * em).toFixed(1) + 'px');
+  };
+  const guarda = e => { x = e.clientX; y = e.clientY; if (!attesa) attesa = requestAnimationFrame(muovi); };
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') guarda(e); }, { passive: true });
+  addEventListener('pointerdown', guarda, { passive: true });
+}
+</script>
+</body>
+</html>
