@@ -129,7 +129,7 @@
 </script>
 <style>
 /* Rifatta sulle misure di Atelier September (riferimenti/misure/atelier-september): stessa testa, quattro righe di foto
-   a lati alterni, stesso piede a colonne. Il blu diventa il bordeaux dell'insegna, il testo è più grande dell'originale.
+   a lati alterni. Il blu diventa il bordeaux dell'insegna, il testo è più grande dell'originale.
    Ogni foto ha accanto la frase che la racconta, con la prima riga sullo stesso filo del bordo alto della foto;
    sotto la volta le foto sono tutte 4 a 5.
    Proposta C, stessa altezza: ogni foto ha la stessa altezza e tiene il suo formato, le 4 a 5 più strette, la facciata intera
@@ -221,20 +221,20 @@ html { scroll-padding-bottom: var(--banner, 0px); }
 .bottone::after { content: ""; position: absolute; inset: 0; transition: box-shadow .1s; }
 .bottone:hover::after { box-shadow: 0 0 0 1px var(--fondo), 0 0 0 2px var(--pieno); }
 
-/* Piede a colonne: orari con la frase di adesso, poi Instagram */
-.piede { padding: 36px 0 27px; }
-.piede-alto { max-width: 1350px; margin: 0 auto; padding: 0 34px 27px; }
-.colonne { display: flex; flex-direction: column; gap: 40px; }
-.piede h2 { margin-bottom: 14px; color: var(--pieno); font-size: 14px; line-height: 18px; letter-spacing: .08em; text-transform: uppercase; }
+/* Piede: una fascia bordeaux con la riga legale e i link di servizio, come nei siti curati */
+.piede { padding: 27px 0 calc(27px + env(safe-area-inset-bottom) + var(--banner, 0px)); background: var(--pieno); color: rgba(255, 255, 255, .88); font-size: 15px; }
 .piede p { margin: 0; }
-.piede .adesso { margin-bottom: 10px; font-style: italic; }
 .orari p + p { margin-top: 4px; }
 .orari .oggi { color: var(--pieno); font-weight: 500; }
 /* il link resta alto 44px per il dito senza spostare il testo */
 .social { display: inline-block; margin: -8px 0; padding: 8px 0; text-underline-offset: 4px; }
 .social:hover { text-decoration-thickness: 2px; }
-.piede-basso { max-width: 1350px; margin: 18px auto 0; padding: 0 34px; font-size: 16px; display: flex; justify-content: space-between; gap: 16px; }
-.piede h2.dopo { margin-top: 32px; }
+.piede-basso { max-width: 1350px; margin: 0 auto; padding: 0 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.piede a, .piede button { color: inherit; text-decoration-color: rgba(255, 255, 255, .5); }
+.piede a:hover, .piede button:hover { text-decoration-color: currentColor; }
+.piede :focus-visible { outline-color: #fff; }
+/* contatti: telefono, email e Instagram sotto la frase, come la colonna Contact di Monmouth */
+.recapiti { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; }
 
 /* Recensioni: un box che manda alla scheda Google del negozio, per leggerle e per lasciarne una.
    Resta nascosto finché non si decide (si vede con ?recensioni) */
@@ -259,14 +259,12 @@ html { scroll-padding-bottom: var(--banner, 0px); }
 .senza .bottone { margin-top: 0; border: 0; cursor: pointer; font-family: inherit; }
 .bottone[hidden] { display: none; }
 
-/* Scelta sui cookie: una fascia fissa in fondo finché non si sceglie, Rifiuta e Accetta uguali; la pagina le lascia il suo spazio */
-.consenso { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; padding: 16px 34px calc(18px + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 1px solid rgba(var(--inchiostro), .2); font-size: 15px; line-height: 24px; }
+/* Scelta sui cookie: come Monmouth, Labour and Wait e Auerbach & Steele un riquadro piccolo in un angolo, testo corto, Rifiuta e Accetta uguali nel bordeaux; la pagina gli lascia il suo spazio */
+.consenso { position: fixed; z-index: 20; left: 24px; bottom: 24px; width: min(400px, calc(100% - 48px)); padding: 22px 24px 24px; background: var(--fondo); border: 1px solid rgba(var(--inchiostro), .2); box-shadow: 0 12px 40px rgba(var(--inchiostro), .14); font-size: 15px; line-height: 24px; }
 .consenso[hidden] { display: none; }
 .consenso-dentro { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 .consenso .scelte { display: flex; gap: 12px; }
-.consenso .bottone { flex: 1; margin-top: 0; min-height: 44px; }
-.bottone.vuoto { background: none; color: var(--pieno); box-shadow: inset 0 0 0 1px var(--pieno); border: 0; cursor: pointer; font-family: inherit; }
-body { padding-bottom: var(--banner, 0px); }
+.consenso .bottone { flex: 1; margin-top: 0; min-height: 44px; border: 0; cursor: pointer; font-family: inherit; }
 .piede-basso .link { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 24px; white-space: nowrap; }
 @media (max-width: 749px) { .piede-basso { flex-direction: column; gap: 6px; } .piede-basso .link { justify-content: flex-start; } }
 .piede-basso button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; cursor: pointer; }
@@ -316,10 +314,6 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
   .modulo { flex: none; width: calc(var(--alta) * 5 / 3); padding: 0; grid-template-columns: 1fr 1fr; column-gap: 18px; }
   .modulo > :nth-child(n+3) { grid-column: 1 / -1; }
   .senza { padding: 36px 40px 40px; }
-  .consenso { padding: 18px 45px; }
-  .consenso-dentro { flex-direction: row; align-items: center; justify-content: space-between; gap: 36px; }
-  .consenso p { max-width: 64ch; }
-  .consenso .bottone { flex: none; }
 }
 
 /* Entrata: i blocchi salgono di 18px in 600 ms quando entrano nello schermo */
@@ -345,13 +339,9 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
   .inversa .testo { padding: 0 63px 63px 0; }
   .frase { font-size: clamp(26px, 4.4vw - 7px, 30px); line-height: 1.22; }
   .frase + p { margin-top: 22px; }
-  .piede { padding: 54px 0 36px; }
-  .piede-alto { padding: 0 45px 36px; }
-  /* Instagram parte dallo stesso bordo del testo della prima riga */
-  .colonne { flex-direction: row; gap: 54px 0; }
+  .piede { padding: 30px 0 calc(30px + var(--banner, 0px)); }
   .orari { width: 50%; }
-  .colonna { padding-left: 63px; }
-  .piede-basso { margin-top: 0; padding: 27px 45px 0; }
+  .piede-basso { padding: 0 45px; }
   .riquadro { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 54px; margin: 0; padding: 36px 40px; }
   .riquadro .link { flex-basis: auto; }
 }
@@ -359,7 +349,6 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
   body { font-size: 17px; line-height: 28px; }
   .testo { padding: 0 0 54px 27px; }
   .inversa .testo, .scrivici .testo { padding: 0 27px 54px 0; }
-  .colonna { padding-left: 27px; }
 }
 @media (min-width: 990px) {
   .testa-dentro { grid-template-areas: "marchio voci icone"; grid-template-columns: auto auto 1fr; column-gap: 18px; padding: 20px 45px 8px; }
@@ -376,15 +365,11 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
   .testa.anima, .cassetto, .icona svg, .bottone::after { transition: none; }
 }
 
-/* Le tre foto del negozio stanno dopo orari e mappa, una per riga, con la frase a sinistra e la foto a destra larga quanto la mappa e il modulo. Gli orari stanno accanto alla facciata, sotto il bottone, e il piede tiene solo email e Instagram. */
+/* Le tre foto del negozio stanno dopo orari e mappa, una per riga, con la frase a sinistra e la foto a destra larga quanto la mappa e il modulo. Gli orari stanno accanto alla facciata, sotto il bottone, e il piede tiene solo la riga legale. */
 .quando p + p { margin-top: 4px; }
 .quando .adesso { margin-bottom: 10px; font-style: italic; }
 .quando .oggi { color: var(--pieno); font-weight: 500; }
 .quando p { text-wrap: pretty; }
-@media (min-width: 750px) {
-  .piede .colonna { padding-left: 0; display: grid; grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 90px; justify-content: start; }
-  .piede h2.dopo { margin-top: 0; }
-}
 @media (min-width: 990px) {
   #dove { margin-top: 36px; }
 }
@@ -403,8 +388,8 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <div class="consenso" id="consenso" role="region" aria-label="Scelta sui cookie" hidden>
   <div class="consenso-dentro">
-    <p>Questo sito usa cookie di terze parti solo con il tuo consenso, per mostrarti la mappa di Google. Puoi cambiare idea quando vuoi dal link Cookie in fondo alla pagina. Leggi la <a href="../privacy/#mappa">cookie policy</a>.</p>
-    <p class="scelte"><button class="bottone vuoto" type="button" data-mappa="no">Rifiuta</button><button class="bottone vuoto" type="button" data-mappa="si">Accetta</button></p>
+    <p>Usiamo cookie di terze parti solo per mostrarti la mappa di Google. <a href="../privacy/#mappa">Cookie policy</a></p>
+    <p class="scelte"><button class="bottone" type="button" data-mappa="no">Rifiuta</button><button class="bottone" type="button" data-mappa="si">Accetta</button></p>
   </div>
 </div>
 
@@ -426,7 +411,7 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
         <li><a href="#dove"><span>Dove siamo</span></a></li>
         <li><a href="#orari"><span>Orari</span></a></li>
         <li><a href="#negozio"><span>Il negozio</span></a></li>
-        <li><a href="#scrivici"><span>Scrivici</span></a></li>
+        <li><a href="#scrivici"><span>Contatti</span></a></li>
       </ul>
     </nav>
   </div>
@@ -436,7 +421,7 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
       <li><a href="#dove">Dove siamo</a></li>
       <li><a href="#orari">Orari</a></li>
       <li><a href="#negozio">Il negozio</a></li>
-      <li><a href="#scrivici">Scrivici</a></li>
+      <li><a href="#scrivici">Contatti</a></li>
     </ul>
   </nav>
 </header>
@@ -504,8 +489,13 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
   <section class="riga sale" id="scrivici" aria-labelledby="t-scrivici">
     <div class="griglia scrivici">
       <div class="testo">
-        <h2 class="frase" id="t-scrivici">Scrivici</h2>
+        <h2 class="frase" id="t-scrivici">Contatti</h2>
         <p>Per una domanda o un appuntamento.</p>
+        <ul class="recapiti">
+          <li><a class="social" href="tel:+39012484713">+39&nbsp;0124&nbsp;84713</a></li>
+          <li><a class="social" href="mailto:info@otticamicheletto.com">info@otticamicheletto.com</a></li>
+          <li><a class="social" href="https://www.instagram.com/otticamicheletto/">@otticamicheletto</a></li>
+        </ul>
       </div>
       <form class="modulo" id="modulo" action="mailto:info@otticamicheletto.com" method="post" enctype="text/plain">
         <p class="campo"><label for="m-nome">Nome</label><input id="m-nome" name="nome" type="text" autocomplete="name" required></p>
@@ -519,18 +509,6 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
 </main>
 
 <footer class="piede">
-  <div class="piede-alto">
-    <div class="colonne">
-      <div class="colonna sale" style="--ordine:2">
-        <h2>Telefono</h2>
-        <a class="social" href="tel:+39012484713">+39&nbsp;0124&nbsp;84713</a>
-        <h2 class="dopo">Email</h2>
-        <a class="social" href="mailto:info@otticamicheletto.com">info@otticamicheletto.com</a>
-        <h2 class="dopo">Instagram</h2>
-        <a class="social" href="https://www.instagram.com/otticamicheletto/">@otticamicheletto</a>
-      </div>
-    </div>
-  </div>
   <div class="piede-basso sale">
     <p>© 2026 Ottica Micheletto, P.&nbsp;IVA&nbsp;08426510015</p>
     <p class="link"><a href="../privacy/">Privacy</a><button type="button" class="preferenze" hidden>Cookie</button><a class="lingua" href="en/" hreflang="en" lang="en">English</a></p>
