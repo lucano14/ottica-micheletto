@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+{
+  // Lingua: chi arriva da fuori con il browser in un'altra lingua va alla versione inglese; chi sceglie con il link in fondo resta dove ha scelto.
+  let scelta = null;
+  try { scelta = localStorage.getItem('lingua'); } catch (e) {}
+  const lingue = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'it'];
+  const vuole = scelta || (lingue.some(l => /^it\b/i.test(l)) ? 'it' : 'en');
+  let interno = false;
+  try { interno = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  if (document.documentElement.lang === 'it' && vuole === 'en' && !interno && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace('en/' + location.search + location.hash);
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.lingua'); if (a) try { localStorage.setItem('lingua', a.hreflang); } catch (e) {} });
+}
+</script>
 <title>Ottica Micheletto</title>
 <meta name="description" content="Ottico e ortottista in via Caviglione 39 a Pont Canavese dal 2001. Esame della vista, occhiali da vista e da sole. Telefono +39 0124 84713.">
 <meta name="theme-color" content="#ffffff">
@@ -170,9 +183,6 @@ html { scroll-padding-bottom: var(--banner, 0px); }
 .icona { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
 .icona svg { width: 20px; height: 20px; flex-shrink: 0; transition: transform .1s; }
 .icona:hover svg { transform: scale(1.07); }
-.lati { grid-area: icone; justify-self: end; display: flex; align-items: center; gap: 8px; }
-.lati .lingua { display: block; margin-right: -10.8px; padding: 13px 10.8px; font-size: 14px; line-height: 18px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
-.lati .lingua:hover { text-decoration: underline; text-underline-offset: 4px; }
 .apri-menu { grid-area: menu; justify-self: start; margin-left: -12px; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
 .apri-menu .chiudi, .aperto .apri-menu .tre { display: none; }
 .aperto .apri-menu .chiudi { display: block; }
@@ -419,9 +429,6 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
         <li><a href="#scrivici"><span>Scrivici</span></a></li>
       </ul>
     </nav>
-    <div class="lati">
-      <a class="lingua" href="en/" hreflang="en" lang="en">English</a>
-    </div>
   </div>
   <div class="velo"></div>
   <nav class="cassetto" id="cassetto" aria-label="Sezioni">
@@ -526,7 +533,7 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
   </div>
   <div class="piede-basso sale">
     <p>© 2026 Ottica Micheletto, P.&nbsp;IVA&nbsp;08426510015</p>
-    <p class="link"><a href="../privacy/">Privacy</a><button type="button" class="preferenze" hidden>Cookie</button></p>
+    <p class="link"><a href="../privacy/">Privacy</a><button type="button" class="preferenze" hidden>Cookie</button><a class="lingua" href="en/" hreflang="en" lang="en">English</a></p>
   </div>
 </footer>
 

@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+{
+  // Lingua: chi arriva da fuori con il browser in un'altra lingua va alla versione inglese; chi sceglie con il link in fondo resta dove ha scelto.
+  let scelta = null;
+  try { scelta = localStorage.getItem('lingua'); } catch (e) {}
+  const lingue = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'it'];
+  const vuole = scelta || (lingue.some(l => /^it\b/i.test(l)) ? 'it' : 'en');
+  let interno = false;
+  try { interno = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  if (document.documentElement.lang === 'it' && vuole === 'en' && !interno && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace('en/' + location.search + location.hash);
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.lingua'); if (a) try { localStorage.setItem('lingua', a.hreflang); } catch (e) {} });
+}
+</script>
 <title>Ottica Micheletto</title>
 <meta name="description" content="Ottico e ortottista in via Caviglione 39 a Pont Canavese dal 2001. Esame della vista, occhiali da vista e da sole. Telefono +39 0124 84713.">
 <meta name="theme-color" content="#FBFAF5">
@@ -151,9 +164,7 @@ a:hover{text-decoration-color:currentColor}
 /* con la fascia dei cookie aperta il nome resta tutto sopra di lei */
 .nome{min-height:calc(100svh - var(--banner, 0px))}
 .nome .segno{grid-column:1/3;grid-row:1}
-.vie a,.lingua{text-decoration-color:var(--sumi)}
-/* la lingua sta in alto a destra, dove all'inizio c'era il telefono */
-.lingua{grid-row:1;grid-column:7/13;justify-self:end;font-size:16px;line-height:1.5;font-weight:500}
+.vie a{text-decoration-color:var(--sumi)}
 h1{grid-column:1/-1;grid-row:3;align-self:end;margin-top:8vh}
 h1 .ottica{display:block;font-size:13px;font-weight:500;line-height:1;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.1em}
 /* il nome sta tutto tra i due margini: è largo 4,05 volte il suo corpo */
@@ -300,7 +311,6 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   .frase{font-size:1.4rem;line-height:1.42}
   .nome{padding-top:24px;padding-bottom:3vh}
   .nome .segno{grid-column:1/4}
-  .lingua{grid-column:4/-1}
   .segno svg{height:38px}
   .contatti{row-gap:4rem}
   .orari,.dove,.scrivici{grid-column:1/-1}
@@ -332,7 +342,6 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 
 <header class="schermo nome">
   <span class="segno" aria-hidden="true"><svg viewBox="0 0 100 114" focusable="false"><use href="#marchio"/></svg></span>
-  <a class="lingua" href="en/" hreflang="en" lang="en">English</a>
   <h1><span class="ottica">Ottica</span> <span class="micheletto">Michelett<span class="occhio">o<span class="pupilla" aria-hidden="true"></span></span></span></h1>
 </header>
 
@@ -423,6 +432,7 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   </p>
   <div class="legale"><p>© 2026 Ottica Micheletto, P.&nbsp;IVA&nbsp;08426510015</p><p class="link"><a href="../privacy/">Privacy</a>
     <button type="button" class="preferenze" hidden>Cookie</button>
+    <a class="lingua" href="en/" hreflang="en" lang="en">English</a>
   </p></div>
 </footer>
 
