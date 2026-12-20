@@ -261,6 +261,17 @@ footer :focus-visible{outline-color:var(--su-campo)}
 .social,.mail,.tel{display:inline-flex;align-items:center;gap:.6em;color:var(--sumi);text-decoration-color:var(--sumi);white-space:nowrap}
 .social svg,.mail svg,.tel svg{flex:none;width:22px;height:22px}
 
+/* marchi: i loghi veri in una fascia che scorre piano, come sotto il primo schermo di Ottica Bergomi (40px al secondo, si ferma se la tocchi, ci passi sopra o non si vede); tutti di un colore e dello stesso peso visivo, larghezza per altezza uguale per ogni logo */
+.fascia{overflow:hidden;margin-top:var(--binario);padding:2.6rem 0;color:var(--sumi)}
+.logo{display:block;width:calc(var(--w)*var(--u,1px));height:calc(var(--h)*var(--u,1px));background:currentColor;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+.nastro{display:flex;width:max-content;animation:nastro var(--durata,40s) linear infinite}
+.fascia:hover .nastro,.fascia:focus-within .nastro,.fascia.ferma .nastro,.fascia.fuori .nastro{animation-play-state:paused}
+.nastro ul{display:flex;align-items:center;gap:5.5rem;margin:0;padding:0 5.5rem 0 0;list-style:none}
+@keyframes nastro{to{transform:translateX(-50%)}}
+@media (max-width:760px){.fascia{--u:.72px;padding:2rem 0}.nastro ul{gap:3.2rem;padding-right:3.2rem}}
+/* chi ha chiesto meno movimento vede i loghi fermi, su più righe */
+@media (prefers-reduced-motion:reduce){.nastro{width:auto;animation:none}.nastro ul{flex-wrap:wrap;justify-content:center;row-gap:2rem;padding:0 var(--lato)}.nastro ul+ul{display:none}}
+
 /* recensioni: un box che manda alla scheda Google del negozio, per leggerle e per lasciarne una; nascosto finché non si decide (si vede con ?recensioni) */
 .recensioni{padding:var(--binario) var(--lato) 0}
 .riquadro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.6rem 4rem;padding:2.4rem 2.6rem;border:1px solid var(--filetto)}
@@ -408,6 +419,9 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   </section>
   <script>if (new URLSearchParams(location.search).has('recensioni')) document.getElementById('recensioni').hidden = false;</script>
 
+  <!-- marchi: nascosti finché il negozio non conferma la lista (si vedono con ?marchi) -->
+  <section class="fascia" id="marchi" aria-label="The brands you will find in the shop" hidden><div class="nastro"><ul><li><span class="logo" role="img" aria-label="Ray-Ban" style="--w:104;--h:56;--src:url(../../loghi/rayban.svg)"></span></li><li><span class="logo" role="img" aria-label="Prada" style="--w:203;--h:32;--src:url(../../loghi/prada.svg)"></span></li><li><span class="logo" role="img" aria-label="Oakley" style="--w:131;--h:49;--src:url(../../loghi/oakley.svg)"></span></li><li><span class="logo" role="img" aria-label="Tom Ford" style="--w:207;--h:31;--src:url(../../loghi/tomford.svg)"></span></li><li><span class="logo" role="img" aria-label="Max Mara" style="--w:183;--h:35;--src:url(../../loghi/maxmara.svg)"></span></li><li><span class="logo" role="img" aria-label="Tiffany &amp; Co." style="--w:230;--h:28;--src:url(../../loghi/tiffany.svg)"></span></li><li><span class="logo" role="img" aria-label="Versace" style="--w:170;--h:38;--src:url(../../loghi/versace.svg)"></span></li><li><span class="logo" role="img" aria-label="Liu Jo" style="--w:142;--h:45;--src:url(../../loghi/liujo.svg)"></span></li></ul><ul aria-hidden="true"><li><span class="logo" role="img" aria-label="Ray-Ban" style="--w:104;--h:56;--src:url(../../loghi/rayban.svg)"></span></li><li><span class="logo" role="img" aria-label="Prada" style="--w:203;--h:32;--src:url(../../loghi/prada.svg)"></span></li><li><span class="logo" role="img" aria-label="Oakley" style="--w:131;--h:49;--src:url(../../loghi/oakley.svg)"></span></li><li><span class="logo" role="img" aria-label="Tom Ford" style="--w:207;--h:31;--src:url(../../loghi/tomford.svg)"></span></li><li><span class="logo" role="img" aria-label="Max Mara" style="--w:183;--h:35;--src:url(../../loghi/maxmara.svg)"></span></li><li><span class="logo" role="img" aria-label="Tiffany &amp; Co." style="--w:230;--h:28;--src:url(../../loghi/tiffany.svg)"></span></li><li><span class="logo" role="img" aria-label="Versace" style="--w:170;--h:38;--src:url(../../loghi/versace.svg)"></span></li><li><span class="logo" role="img" aria-label="Liu Jo" style="--w:142;--h:45;--src:url(../../loghi/liujo.svg)"></span></li></ul></div></section>
+  <script>if (new URLSearchParams(location.search).has('marchi')) document.getElementById('marchi').hidden = false;</script>
   <section class="schermo contatti">
     <div class="orari" id="orari">
       <h2>Opening hours</h2>
@@ -469,6 +483,7 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   });
 }
 </script>
+<script>{const f=document.getElementById('marchi');if(f&&!f.hidden){const n=f.querySelector('.nastro'),v=()=>n.style.setProperty('--durata',n.scrollWidth/2/40+'s');v();addEventListener('resize',v);f.addEventListener('pointerdown',()=>f.classList.toggle('ferma'));new IntersectionObserver(([e])=>f.classList.toggle('fuori',!e.isIntersecting)).observe(f);}}</script>
 <script type="module" src="../../js/mappa.js"></script>
 <script type="module" src="../../js/comune.js"></script>
 <script>
