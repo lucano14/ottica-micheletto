@@ -182,7 +182,8 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 
 /* la volta: l'unica foto, con i servizi accanto (sul telefono stanno sotto il nome).
    Il paragrafo comincia all'altezza della cima dell'arco; aprendosi, la foto lo copre con la sua copia chiara */
-.scena{position:relative;height:100vh;height:100svh;overflow:hidden}
+/* alta come lo schermo con la barra del telefono ritirata (lvh): con svh, quando la barra si ritira scorrendo, sotto la foto restava una striscia di carta */
+.scena{position:relative;height:100vh;height:100lvh;overflow:hidden}
 .scena .servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);max-width:33.25rem;hyphens:auto}
 /* giustificato solo quando la colonna ha la sua larghezza piena: misura e corpo sono scelti perché in italiano e in inglese le righe vadano a capo senza buchi anche dove il browser non sillaba */
 @media (min-width:1270px){.scena .servizi{text-align:justify}}
@@ -277,10 +278,11 @@ footer{padding-bottom:calc(1.6rem + env(safe-area-inset-bottom) + var(--banner, 
 .consenso button:active{transform:translateY(1px)}
 html{scroll-padding-bottom:var(--banner, 0px)}
 
-/* movimento legato allo scorrimento, solo se il browser lo sa fare */
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+/* movimento legato allo scorrimento, solo se il browser sa fare anche gli intervalli: senza, l'arco si aprirebbe mentre la volta entra ed esce dallo schermo */
+@supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){@media (prefers-reduced-motion:no-preference){
   /* la scena resta ferma solo finché l'arco si apre: con la rotella un tratto fermo a volta aperta dava l'idea di pagina bloccata */
-  .js .palco{height:160vh;height:160svh;view-timeline:--palco block;view-timeline-inset:0}
+  /* il tratto fermo resta 60svh qualunque sia la barra del telefono */
+  .js .palco{height:160vh;height:calc(100lvh + 60svh);view-timeline:--palco block;view-timeline-inset:0}
   .js .scena{position:sticky;top:0}
   .js .arco,.js .dentro{will-change:transform}
   .js .arco{animation:apri linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
@@ -290,6 +292,12 @@ html{scroll-padding-bottom:var(--banner, 0px)}
     .js .arco{animation-name:apri-tel;animation-range:contain 0% contain 62%}
     .js .dentro{animation-name:fermo-tel;animation-range:contain 0% contain 62%}
     .js .dentro::after{animation-range:contain 0% contain 50%}
+  }
+  /* sul telefono la volta resta ferma, come fanno sul telefono Café Cecilia, Deyrolle e Auerbach & Steele: lì l'apertura aggiungeva solo uno schermo di mattoni */
+  @media (max-width:760px){
+    .js .palco{height:auto}
+    .js .scena{position:relative}
+    .js .arco,.js .dentro,.js .dentro::after{animation:none;will-change:auto}
   }
 }}
 /* L'arco cresce fino a 5,2 volte (1,8 sul telefono): quanto basta per coprire tutto lo schermo.
@@ -319,7 +327,12 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   body{font-size:20px}
   .schermo{grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:10vh}
   .frase{font-size:1.75rem;line-height:1.22}
-  .nome{padding-top:24px;padding-bottom:3vh}
+  /* come Café Cecilia sul telefono: il nome prende meno di metà schermo e il testo dei servizi comincia subito sotto */
+  .nome{min-height:46svh;padding-top:24px;padding-bottom:2rem}
+  .servizi-tel{padding-top:2.4rem}
+  /* la volta ferma dopo i servizi, l'arco in 4 a 5 */
+  .palco{--binario:2.6rem}
+  .scena{height:calc(118vw + 2.6rem)}
   .nome .segno{grid-column:1/4}
   .segno svg{height:38px}
   .contatti{row-gap:4rem}
