@@ -137,8 +137,10 @@
   /* il colore pieno del nome, della volta e del piede, come l'ocra di Del Cambio: qui il bordeaux dell'insegna.
      La variante miele (uno-miele/, generata da strumenti/inglese.py) mette solo la classe miele su html e cambia queste righe */
   --campo:var(--bordeaux); --su-campo:var(--carta); --su-campo-2:rgba(251,250,245,.78); --azione:var(--bordeaux); --su-azione:var(--carta);
+  /* la volta: nel bordeaux sta sul colore pieno, nel miele torna sulla carta (il miele resta solo in apertura e nel piede) */
+  --scena:var(--campo); --su-scena:var(--su-campo); --su-scena-2:var(--su-campo-2);
 }
-.miele{--campo:#C99440; --su-campo:#231C17; --su-campo-2:#3B2D20; --azione:#231C17; --su-azione:var(--carta)}
+.miele{--campo:#C99440; --su-campo:#231C17; --su-campo-2:#3B2D20; --azione:#231C17; --su-azione:var(--carta); --scena:var(--carta); --su-scena:var(--sumi); --su-scena-2:var(--keshi)}
 *{box-sizing:border-box}
 html{background:var(--carta);color:var(--sumi);-webkit-text-size-adjust:100%}
 body{margin:0;font:400 18px/1.7 var(--sans);font-kerning:normal;text-rendering:optimizeLegibility}
@@ -161,10 +163,11 @@ a:hover{text-decoration-color:currentColor}
 /* con la fascia dei cookie aperta il nome resta tutto sopra di lei */
 .nome{min-height:calc(100svh - var(--banner, 0px))}
 .nome .segno{grid-column:1/3;grid-row:1}
-/* nome, servizi e volta stanno sul colore pieno */
-.nome,.palco,.scena,.servizi-tel{background:var(--campo);color:var(--su-campo)}
+/* il nome sta sul colore pieno; servizi e volta sul colore della scena */
+.nome{background:var(--campo);color:var(--su-campo)}
+.palco,.scena,.servizi-tel{background:var(--scena);color:var(--su-scena)}
 .nome .segno{color:var(--su-campo)}
-.scena>.servizi p,.servizi-tel .servizi p{color:var(--su-campo-2)}
+.scena>.servizi p,.servizi-tel .servizi p{color:var(--su-scena-2)}
 .vie a{text-decoration-color:var(--sumi)}
 h1{grid-column:1/-1;grid-row:3;align-self:end;margin-top:8vh}
 h1 .ottica{display:block;font-size:13px;font-weight:500;line-height:1;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.1em}
@@ -175,11 +178,14 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 .occhio{position:relative}
 .pupilla{position:absolute;left:50%;top:.705em;width:.118em;height:.118em;margin:-.059em 0 0 -.059em;border-radius:50%;background:currentColor;transform:translate(var(--px,0),var(--py,0));transition:transform .35s cubic-bezier(.2,.7,.3,1)}
 
-/* la volta: l'unica foto, con i servizi accanto (sul telefono stanno sotto il nome) */
+/* la volta: l'unica foto, con i servizi accanto (sul telefono stanno sotto il nome).
+   I servizi sono un indice come quello di Auerbach & Steele accanto al disegno del negozio: un filetto sopra ogni voce,
+   le tre voci distribuite dall'imposta dell'arco fino in basso, così il testo segue l'altezza della volta */
 .scena{position:relative;height:100vh;height:100svh;overflow:hidden}
-.scena .servizi{position:absolute;top:var(--binario);left:50%;right:var(--lato);max-width:34rem}
-.servizi h3{font:400 clamp(1.8rem,2.8vw,3.2rem)/1.08 var(--serif);letter-spacing:-.01em;text-wrap:balance}
-.servizi p{max-width:30em;margin-top:.7rem;font-size:16px;line-height:1.6;color:var(--keshi);text-wrap:pretty}
+.scena .servizi{position:absolute;top:var(--binario);bottom:10vh;left:50%;right:var(--lato);max-width:30rem;display:flex;flex-direction:column;justify-content:space-between}
+.servizi h3{font:400 clamp(1.7rem,2.3vw,2.6rem)/1.08 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.servizi p{max-width:36ch;margin-top:.7rem;font-size:16px;line-height:1.6;color:var(--keshi);text-wrap:pretty}
+.servizi li{padding-top:1rem;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
 .servizi li+li{margin-top:2.2rem}
 .servizi-tel{display:none}
 /* L'arco è una finestra che si ingrandisce. Quello che c'è dentro si rimpicciolisce di altrettanto, quindi foto e scritte restano ferme
@@ -196,7 +202,7 @@ h1 .micheletto{display:block;font:300 min(calc(100cqw / 4.08),42vh)/.74 var(--se
 
 /* orari, dove e contatti sulla stessa riga; nei contatti telefono, email e Instagram come nella colonna Contact di Monmouth, poi il modulo */
 .contatti{min-height:calc(100svh - var(--piede));column-gap:3rem;row-gap:4.5rem}
-.contatti h2{font-size:16px;font-weight:500;line-height:1.5;margin-bottom:1.8rem}
+.contatti h2{padding-top:1rem;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:16px;font-weight:500;line-height:1.5;margin-bottom:1.8rem}
 .modulo{margin-top:-.4rem}
 .orari{grid-column:1/5}
 .dove{grid-column:5/9}
