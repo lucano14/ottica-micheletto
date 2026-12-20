@@ -313,7 +313,9 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 /* volta sul telefono e sui tablet in verticale: i servizi sotto il nome e l'arco largo, da solo */
 @media (max-width:760px),(max-width:1100px) and (orientation:portrait){
   .scena .servizi{display:none}
-  .servizi-tel{display:block;padding:var(--binario) var(--lato) 0}
+  /* come Café Cecilia sul telefono: il nome prende meno di metà schermo e il testo dei servizi comincia subito sotto, anche sul tablet in verticale */
+  .nome{min-height:46svh;padding-bottom:2rem}
+  .servizi-tel{display:block;padding:2.4rem var(--lato) 0}
   /* sul telefono la colonna è stretta: a bandiera, senza i buchi della giustificazione */
   .servizi-tel .servizi{max-width:34rem}
   .servizi-tel h3,.servizi-tel p{font-size:1.35rem}
@@ -327,9 +329,7 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   body{font-size:20px}
   .schermo{grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:10vh}
   .frase{font-size:1.75rem;line-height:1.22}
-  /* come Café Cecilia sul telefono: il nome prende meno di metà schermo e il testo dei servizi comincia subito sotto */
-  .nome{min-height:46svh;padding-top:24px;padding-bottom:2rem}
-  .servizi-tel{padding-top:2.4rem}
+  .nome{padding-top:24px}
   /* la volta ferma dopo i servizi, l'arco in 4 a 5 */
   .palco{--binario:2.6rem}
   .scena{height:calc(118vw + 2.6rem)}
