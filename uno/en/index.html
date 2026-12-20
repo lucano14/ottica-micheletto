@@ -254,6 +254,8 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   /* la scena resta ferma solo finché l'arco si apre: con la rotella un tratto fermo a volta aperta dava l'idea di pagina bloccata */
   .js .palco{height:160vh;height:160svh;view-timeline:--palco block}
   .js .scena{position:sticky;top:0}
+  /* fuori dalla foto le descrizioni tengono il loro posto ma non si vedono: le scopre la foto aprendosi, così le due copie restano allineate */
+  .js .scena>.servizi p{opacity:0}
   .js .arco,.js .dentro{will-change:transform}
   .js .arco{animation:apri linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
   .js .dentro{animation:fermo linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
@@ -317,7 +319,7 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 </defs></svg>
 
 <div class="consenso" id="consenso" role="region" aria-label="Cookie choice" hidden>
-  <p>This site uses third-party cookies only with your consent, to show you the Google map. You can change your mind at any time from Cookie settings. Read our <a href="../../privacy/en/#mappa">cookie policy</a>.</p>
+  <p>This site uses third-party cookies only with your consent, to show you the Google map. You can change your mind at any time from the Cookies link at the bottom of the page. Read our <a href="../../privacy/en/#mappa">cookie policy</a>.</p>
   <p class="scelte"><button type="button" data-mappa="no">Reject</button><button type="button" data-mappa="si">Accept</button></p>
 </div>
 
@@ -412,7 +414,9 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   <a class="mail" href="mailto:info@otticamicheletto.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 7 12 13l8.2-6"/></svg>info@otticamicheletto.com</a>
   <a class="social" href="https://www.instagram.com/otticamicheletto/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Follow us on Instagram</a>
   </p>
-  <div class="legale"><p>© 2026 Ottica Micheletto, VAT&nbsp;no.&nbsp;08426510015</p><p class="link"><a href="../../privacy/en/">Privacy</a><button type="button" class="preferenze" hidden>Cookie settings</button></p></div>
+  <div class="legale"><p>© 2026 Ottica Micheletto, VAT&nbsp;no.&nbsp;08426510015</p><p class="link"><a href="../../privacy/en/">Privacy</a>
+    <button type="button" class="preferenze" hidden>Cookies</button>
+  </p></div>
 </footer>
 
 
@@ -456,5 +460,8 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   addEventListener('pointerdown', guarda, { passive: true });
 }
 </script>
+<!-- impeccable-live-start -->
+<script src="http://localhost:8400/live.js?token=c5787e68-0ac4-4c22-a70a-4a5c485b1c88"></script>
+<!-- impeccable-live-end -->
 </body>
 </html>

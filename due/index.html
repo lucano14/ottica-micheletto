@@ -202,6 +202,7 @@ html { scroll-padding-bottom: var(--banner, 0px); }
 .frase { color: var(--pieno); font-size: min(28px, 8.9vw - 7px); line-height: 1.25; letter-spacing: 0; text-box: trim-start cap alphabetic; }
 .frase span { display: block; }
 .frase + p { max-width: 30em; margin-top: 18px; }
+.frase + p + p { max-width: 30em; margin-top: 12px; }
 
 .bottone {
   position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 108px; min-height: 48px;
@@ -392,7 +393,7 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <div class="consenso" id="consenso" role="region" aria-label="Scelta sui cookie" hidden>
   <div class="consenso-dentro">
-    <p>Questo sito usa cookie di terze parti solo con il tuo consenso, per mostrarti la mappa di Google. Puoi cambiare idea quando vuoi da Preferenze cookie. Leggi la <a href="../privacy/#mappa">cookie policy</a>.</p>
+    <p>Questo sito usa cookie di terze parti solo con il tuo consenso, per mostrarti la mappa di Google. Puoi cambiare idea quando vuoi dal link Cookie in fondo alla pagina. Leggi la <a href="../privacy/#mappa">cookie policy</a>.</p>
     <p class="scelte"><button class="bottone vuoto" type="button" data-mappa="no">Rifiuta</button><button class="bottone vuoto" type="button" data-mappa="si">Accetta</button></p>
   </div>
 </div>
@@ -485,11 +486,11 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
     </div></div>
     <div class="riga inversa sale"><div class="griglia">
       <figure class="foto"><img src="../foto/riga-poltrona-1600.webp" srcset="../foto/riga-poltrona-800.webp 800w, ../foto/riga-poltrona-1600.webp 1600w" sizes="(min-width: 990px) min(733px, 50vw), (min-width: 750px) 44.2vw, calc(100vw - 27px)" width="1600" height="960" loading="lazy" decoding="async" alt="La sala dell'esame della vista, con la poltrona blu, il forottero sul suo braccio e gli strumenti per misurare la vista"></figure>
-      <div class="testo"><p class="frase"><span>Esame della vista</span> <span>e visite ortottiche</span> <span>per i bambini.</span></p></div>
+      <div class="testo"><p class="frase"><span>Esame della vista</span> <span>e visite ortottiche</span> <span>per i bambini.</span></p><p>Un controllo approfondito della vista, con strumenti moderni, per trovare la correzione adatta a come usi gli occhi ogni giorno.</p></div>
     </div></div>
     <div class="riga inversa sale"><div class="griglia">
       <figure class="foto"><img src="../foto/riga-montature-1600.webp" srcset="../foto/riga-montature-800.webp 800w, ../foto/riga-montature-1600.webp 1600w" sizes="(min-width: 990px) min(733px, 50vw), (min-width: 750px) 44.2vw, calc(100vw - 27px)" width="1600" height="960" loading="lazy" decoding="async" alt="Una parete del negozio con un diploma, una vecchia foto dell'Albergo Corona Grossa e la vetrinetta di legno con le montature"></figure>
-      <div class="testo"><p class="frase"><span>Occhiali da vista</span> <span>e da sole.</span></p></div>
+      <div class="testo"><p class="frase"><span>Occhiali da vista</span> <span>e da sole,</span> <span>lenti a contatto.</span></p><p>Ti aiutiamo a scegliere la montatura guardando la forma del viso, i tuoi colori, il peso dell'occhiale e le lenti da montare, perché ti stia bene e sia comoda.</p><p>Scegliamo insieme le lenti adatte ai tuoi occhi e alle tue abitudini, giornaliere, mensili o toriche per l'astigmatismo, e ci occupiamo noi dell'applicazione.</p></div>
     </div></div>
   </section>
 
@@ -525,7 +526,7 @@ a, button, input, textarea { scroll-margin-bottom: 10px; }
   </div>
   <div class="piede-basso sale">
     <p>© 2026 Ottica Micheletto, P.&nbsp;IVA&nbsp;08426510015</p>
-    <p class="link"><a href="../privacy/">Privacy</a><button type="button" class="preferenze" hidden>Preferenze cookie</button></p>
+    <p class="link"><a href="../privacy/">Privacy</a><button type="button" class="preferenze" hidden>Cookie</button></p>
   </div>
 </footer>
 

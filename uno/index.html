@@ -261,6 +261,8 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   /* la scena resta ferma solo finché l'arco si apre: con la rotella un tratto fermo a volta aperta dava l'idea di pagina bloccata */
   .js .palco{height:160vh;height:160svh;view-timeline:--palco block}
   .js .scena{position:sticky;top:0}
+  /* fuori dalla foto le descrizioni tengono il loro posto ma non si vedono: le scopre la foto aprendosi, così le due copie restano allineate */
+  .js .scena>.servizi p{opacity:0}
   .js .arco,.js .dentro{will-change:transform}
   .js .arco{animation:apri linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
   .js .dentro{animation:fermo linear both;animation-timeline:--palco;animation-range:contain 0% contain 100%}
@@ -324,7 +326,7 @@ html{scroll-padding-bottom:var(--banner, 0px)}
 </defs></svg>
 
 <div class="consenso" id="consenso" role="region" aria-label="Scelta sui cookie" hidden>
-  <p>Questo sito usa cookie di terze parti solo con il tuo consenso, per mostrarti la mappa di Google. Puoi cambiare idea quando vuoi da Preferenze cookie. Leggi la <a href="../privacy/#mappa">cookie policy</a>.</p>
+  <p>Questo sito usa cookie di terze parti solo con il tuo consenso, per mostrarti la mappa di Google. Puoi cambiare idea quando vuoi dal link Cookie in fondo alla pagina. Leggi la <a href="../privacy/#mappa">cookie policy</a>.</p>
   <p class="scelte"><button type="button" data-mappa="no">Rifiuta</button><button type="button" data-mappa="si">Accetta</button></p>
 </div>
 
@@ -419,7 +421,9 @@ html{scroll-padding-bottom:var(--banner, 0px)}
   <a class="mail" href="mailto:info@otticamicheletto.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 7 12 13l8.2-6"/></svg>info@otticamicheletto.com</a>
   <a class="social" href="https://www.instagram.com/otticamicheletto/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Seguici su Instagram</a>
   </p>
-  <div class="legale"><p>© 2026 Ottica Micheletto, P.&nbsp;IVA&nbsp;08426510015</p><p class="link"><a href="../privacy/">Privacy</a><button type="button" class="preferenze" hidden>Preferenze cookie</button></p></div>
+  <div class="legale"><p>© 2026 Ottica Micheletto, P.&nbsp;IVA&nbsp;08426510015</p><p class="link"><a href="../privacy/">Privacy</a>
+    <button type="button" class="preferenze" hidden>Cookie</button>
+  </p></div>
 </footer>
 
 
