@@ -240,6 +240,8 @@ a,button,input,textarea{scroll-margin-bottom:10px}
 .modulo button{min-height:44px;padding:0 1.6em;border:1px solid var(--azione);border-radius:0;background:transparent;color:var(--azione);font:600 18px/1 var(--serif);cursor:pointer;transition:background-color .2s,color .2s}
 .modulo button:hover{background:var(--azione);color:var(--su-azione)}
 .modulo button:active{transform:translateY(1px)}
+/* sul computer nome ed email sulla stessa riga, come sui tablet: la colonna dei contatti si accorcia e resta meno vuoto sotto orari e dove */
+@media (min-width:1101px){.scrivici .modulo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.5rem}.scrivici .modulo>:nth-child(n+3){grid-column:1/-1}}
 /* sui tablet orari e dove affiancati, il modulo sotto per tutta la riga con nome ed email allineati alle due colonne */
 @media (min-width:761px) and (max-width:1100px){.orari{grid-column:1/7}.dove{grid-column:7/13}.scrivici{grid-column:1/13}.scrivici .modulo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3rem}.modulo>:nth-child(n+3){grid-column:1/-1}.settimana div{grid-template-columns:minmax(0,1fr)}}
 .vie{display:flex;gap:2.4em;margin-top:1.8em;font-size:16px;font-weight:500}
@@ -413,7 +415,7 @@ html{scroll-padding-bottom:var(--banner, 0px)}
       <p class="frase stato" data-stato>We're open from Monday afternoon to Saturday.</p>
       <dl class="settimana">
         <div data-giorni="1"><dt>Monday</dt><dd><span class="unito">from 3pm to 7pm</span></dd></div>
-        <div data-giorni="23456"><dt>Tuesday to Saturday</dt><dd><span class="unito">from 9.30am to 12.30pm</span> and <span class="unito">from 3pm to 7pm</span></dd></div>
+        <div data-giorni="23456"><dt>Tuesday to Saturday</dt><dd><span class="unito">from 9.30am to 12.30pm</span> <span class="unito">and from 3pm to 7pm</span></dd></div>
         <div data-giorni="0"><dt>Sunday</dt><dd>closed</dd></div>
       </dl>
     </div>
